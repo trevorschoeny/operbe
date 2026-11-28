@@ -8,8 +8,8 @@
 //   names the behavior it carries out (chosen when the record is made); the code never repeats it.
 //   Whether the code really does what the behavior says is matched by a person or an agent.
 //
-// How strict to be is the host's choice, through `enforce`: checks and stage refuse, main warns
-// (Trevor, 2026-11-28), so a stale list never takes a running system down.
+// How strict to be is the host's choice, through `enforce`. Chugg only warns (Trevor, 2026-11-28),
+// so a stale list never takes a running system down; refuse is there for a project that wants it.
 import type { Project, Operation, ClientAction } from "./read.ts";
 import type { Findings } from "./check.ts";
 

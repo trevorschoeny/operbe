@@ -47,7 +47,7 @@ None of that is operbe's. It belongs to the first architecture, "operbe on Mycel
 
 ## How Chugg Graph might use it
 
-- At start, the graph reads Chugg Spec's lists through the SDK and binds its handlers. If the code and the list disagree, it says so, and refuses to start in checks.
+- The graph reads Chugg Spec's lists through the SDK and binds the operations its layers define. If the code and the list disagree, it warns and goes on (Trevor, 2026-11-28).
 - Its MCP tools are listed from the bound operations, instead of from a separate list in `surface/mcp.ts`.
 - Chugg's cells and doors are kept in the architecture's own files in the repo, and the map reads them through the hooks.
 
@@ -65,8 +65,8 @@ None of that is operbe's. It belongs to the first architecture, "operbe on Mycel
 4. Hooks, with "operbe on Mycelium" as the first architecture (cells and doors), and the map reading it.
 5. Bind for client actions, when a UI is plugged in.
 
-## Questions for Trevor
+## Decided (Trevor, 2026-11-28)
 
-1. **Does `check.py` go away** once the SDK's check agrees with it? Lead's suggestion: yes, so there is one checker, but then running the check needs Node instead of Python.
-2. **Does an architecture's file live in the project repo** (Lead's suggestion: yes, next to `operbe.md`, declared there), or in Chugg as Dev data?
-3. **Is "refuse to start when the code and the list disagree"** right for production too, or only in checks? Lead's suggestion: checks and stage refuse, main warns, so a stale list never takes Chugg down.
+1. **`check.py` goes** once the SDK's check agrees with it. It agrees today on 374 worlds (`sdk/checks/parity.ts`), so the check needs Node from now on.
+2. **An architecture's files live in the project's repo,** declared in `operbe.md` with `architectures: [name]`. Its fields on operbe's records carry its prefix (`mycelium.cell`).
+3. **The code and the lists disagreeing only warns,** in checks and in production.
