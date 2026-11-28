@@ -23,7 +23,8 @@ Each part only uses the one before it.
 2. **Check.** It takes the model and gives findings. It does what `scripts/check.py` does today, so it could replace it later: both run on the same cases until they agree.
 3. **Bind.** Code declares what implements each record, by name.
    - **An operation:** the server registers a handler under the operation's name. At start the SDK confirms every record has exactly one handler and every handler has a record. Then it hands the host the record's facts (class, needs, risk, safe-to-repeat, taken-back-by) so the host can use them: to list MCP tools, to retry only what's safe to repeat, or to offer undo.
-   - **A client action:** a UI registers its handler the same way. The SDK checks that its class (show, prepare or do) and its behavior match the record.
+   - **A client action:** a UI registers its handler under the client action's name, the same way. The client action's record names the behavior it carries out, chosen from the full behavior list when the record is made (a picker in a tool, a lookup for an agent). The choice is kept only in the record, never repeated in code.
+   - **Matching is manual for now (Trevor, 2026-11-28).** The SDK checks only the mechanical part: the behavior exists, isn't retired, and applies to that UI. Whether the code does what the behavior says is checked by a person or an agent. There is no surface language, so behaviors stay the designer's plain words.
    - The SDK never decides anything at runtime. It confirms the match and hands over facts. What the host does with them is the host's choice.
 4. **Hooks.** This is where an architecture attaches. An architecture (Dev's word: a pack, for example "operbe on Mycelium") could:
    - add its own record kinds in its own folder, such as cells with a kind (client, logic or keeper) and the doors each one calls;
