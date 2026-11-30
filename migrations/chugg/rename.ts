@@ -1,0 +1,58 @@
+// Chugg Spec onto operbe 1: one reviewed, mechanical edit. Run it on a Spec checkout:
+//   node migrations/chugg/rename.ts <spec root>
+// It changes headers only, line by line, so every comment and alignment stays as written:
+//   1. operbe.md says `operbe: 1`.
+//   2. Chugg's unprefixed fields take the `chugg.` prefix: on operations blocks, expands-to,
+//      offline, done-at, approve, tells and rooms; on behaviors kind and ribbon (C3, Trevor).
+//   3. Quotes come off header values (`chugg.op: "*.copy"` -> `chugg.op: *.copy`); the v1
+//      grammar has none, and a quoted name would never match the graph's.
+//   4. `approve: yes, to widen` becomes `chugg.approve: yes  # only to widen` (C4).
+//   5. chugg/architecture.md is written from the draft beside this script.
+// Running it twice changes nothing the second time. It never touches section text.
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = process.argv[2];
+if (!root) { console.error("usage: node rename.ts <spec root>"); process.exit(2); }
+const RENAME: Record<string, string[]> = {
+  operations: ["blocks", "expands-to", "offline", "done-at", "approve", "tells", "rooms"],
+  behaviors: ["kind", "ribbon"],
+};
+const tally: Record<string, number> = {};
+const count = (what: string) => { tally[what] = (tally[what] ?? 0) + 1; };
+
+// Edit each header line of a file with `edit`; the rest of the file is left byte for byte.
+function editHeader(path: string, edit: (line: string) => string) {
+  const text = readFileSync(path, "utf8");
+  const lines = text.split("\n");
+  if (lines[0].replace(/\r$/, "") !== "---") return;
+  for (let i = 1; i < lines.length && lines[i].replace(/\r$/, "") !== "---"; i++) lines[i] = edit(lines[i]);
+  const out = lines.join("\n");
+  if (out !== text) writeFileSync(path, out);
+}
+const unquote = (line: string) => {
+  // key: "value"  /  key: ["a", "b"]   (any comment after stays)
+  const m = line.match(/^([a-z0-9.-]+:\s*)(.*?)(\s+#\s.*|\s+#)?(\r?)$/);
+  if (!m) return line;
+  const [, key, value, comment = "", cr] = m;
+  const bare = value.replace(/"([^",]*)"/g, "$1");
+  if (bare === value) return line;
+  count("quotes removed");
+  return key + bare + comment + cr;
+};
+
+editHeader(join(root, "operbe.md"), (l) => (/^operbe: *0\.2\b/.test(l) ? (count("profile version"), l.replace(/^operbe: *0\.2/, "operbe: 1")) : l));
+for (const [dir, fields] of Object.entries(RENAME)) {
+  const re = new RegExp(`^(${fields.join("|")}):`);
+  for (const f of readdirSync(join(root, dir)).filter((f) => f.endsWith(".md"))) editHeader(join(root, dir, f), (l) => {
+    if (l.startsWith("approve: yes, to widen")) { count("approve: yes, to widen"); l = l.replace("approve: yes, to widen", "approve: yes  # only to widen"); }
+    const m = l.match(re);
+    if (m) { count(`${dir}: ${m[1]}`); l = "chugg." + l; }
+    return unquote(l);
+  });
+}
+for (const f of readdirSync(join(root, "client-actions")).filter((f) => f.endsWith(".md"))) editHeader(join(root, "client-actions", f), unquote);
+copyFileSync(join(dirname(fileURLToPath(import.meta.url)), "architecture.md"), join(root, "chugg/architecture.md"));
+for (const [k, n] of Object.entries(tally).sort()) console.log(`${String(n).padStart(4)}  ${k}`);
+console.log("wrote chugg/architecture.md");

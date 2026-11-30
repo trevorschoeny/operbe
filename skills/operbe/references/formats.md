@@ -9,8 +9,9 @@
 - 3. A behavior
 - 4. A client action
 - 5. Coverage
-- 6. The command line
-- 7. Generated files (operbe 0.2)
+- 6. Architecture declarations
+- 7. The command line
+- 8. Generated files (operbe 0.2)
 
 All files are plain text: a short header between `---` lines, then sections that each start with `## `.
 
@@ -79,7 +80,7 @@ Rules of operbe this project doesn't yet follow, one per line. This list may onl
 
 | Field | Rule |
 |---|---|
-| `operbe` | The version of the method the project follows. |
+| `operbe` | The version of the method the project follows: `1`. A build of operbe reports any version it doesn't read. |
 | `operations`, `behaviors` | Folders, relative to this file. |
 | `client-actions` | Optional. A folder, relative to this file. A project without the line keeps no client actions, and nothing about them is checked. |
 | `uis` | Names of the project's UIs. Other front ends are not listed: they have no behaviors. |
@@ -116,7 +117,7 @@ The conversation is not already archived.
 | `class` | Exactly one of `query`, `change`, `signal`. |
 | `named-because` | Changes only. Leave empty for a generic change. Otherwise one of: `side-effect`, `different-right`, `together`, `restricted-state`, `intent`. |
 | `needs` | The one right it requires, in the project's own words. `nothing` if open to all callers. |
-| `safe-to-repeat` | `yes` if sending it twice has the effect of once. |
+| `safe-to-repeat` | `yes` if sending it twice has the effect of once. A query is always `yes`. |
 | `taken-back-by` | The operation that undoes it, `itself` if calling it again with the old value undoes it, or `nothing`. |
 | `risk` | Exactly one. A query is always `reads`. |
 | `many-at-once` | `none` unless this operation is the batch form. |
@@ -241,7 +242,52 @@ One file per UI, named as in the profile.
 | `form` | For `honours`, `differs` and `limited`: the form the UI was built against. |
 | `note` | Required for `differs`, `limited` and `not-here`. |
 
-## 6. The command line
+## 6. Architecture declarations: `<arch>/architecture.md`
+
+An architecture (Chugg, Mycelium) adds fields to records under its own prefix (`chugg.op`). With no declaration file, operbe takes those fields as written and checks nothing about them. A project that writes `<arch>/architecture.md` (a folder relative to the project root, one per name in the profile's `architectures`) has operbe check them:
+
+```
+---
+architecture: chugg           # the same as the folder
+format: 1
+---
+
+## Fields
+
+| field | on | required | values |
+|---|---|---|---|
+| chugg.op | operation | no | |
+| chugg.approve | operation | when class is change | [yes, no] |
+| chugg.tells | operation | when class is [change, signal] | |
+
+## Diff rules
+
+| field | change | level |
+|---|---|---|
+| chugg.approve | changed | breaking |
+```
+
+| Column | Rule |
+|---|---|
+| `field` | With its prefix. |
+| `on` | `operation`, `behavior` or `client-action`. |
+| `required` | `yes`, `no`, `when <field> is <value>` or `when <field> is [a, b]`. `<field>` may be operbe's (`class`, `named-because`, `status`) or the architecture's. |
+| `values` | Optional. A list of the values allowed; with none, the value is free text. A list field's every item must be one of them. |
+| Diff rules: `change` | `added`, `removed` or `changed`. |
+| Diff rules: `level` | `breaking`, `warning` or `info`. |
+
+What check then reports:
+
+| Rule | When |
+|---|---|
+| `<arch>/field-missing` | a required field is missing or empty. A gap on a `rough` record, otherwise an error. |
+| `<arch>/field-value` | a value isn't in `values`. |
+| `operbe/undeclared-field` | a field under the prefix that the declaration doesn't list for that kind of record. |
+| `operbe/declaration` | a row of the declaration that can't be read; it is left out. |
+
+Anything a table can't say is a check in code, which the host runs itself.
+
+## 7. The command line
 
 `npx operbe <command> [root]`; the root defaults to the current folder. What it prints and its exit codes are API: tools may run it as a subprocess and read them.
 
@@ -253,6 +299,17 @@ One file per UI, named as in the profile.
 
 `operbe check` prints one line per finding, `file:line: level rule: message` (the line is left out when the problem is something missing), then a summary line such as `0 errors · 18 gaps · behaviors 0/240 firm · client actions 0/162 firm`. Firm counts leave retired records out. With `--json` it prints `{"findings": [...], "counts": {...}}`, each finding being `{rule, level, file, line?, record?, field?, message}`. Rule ids are stable: a rule keeps its id, and an id is never reused.
 
-## 7. Generated files (operbe 0.2)
+`operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|->` compares the records with the names the code has. The names are a JSON array of strings or one per line; `-` reads them from standard input. A record answers for the names its `--via` field lists (`chugg.op: room.send`), or else for its own name. Client actions need `--ui`, and only those that apply to that UI and aren't retired take part. Names are compared exactly: `*.archive` is a name, not a pattern.
+
+| Rule | Level | When |
+|---|---|---|
+| `operbe/reconcile-unlisted` | error | a name in the code that no record answers for |
+| `operbe/reconcile-absent` | error | a name a record's `--via` field lists that the code doesn't have |
+| `operbe/reconcile-claimed-twice` | error | a name two records list |
+| `operbe/reconcile-unbuilt` | gap | a record no name in the code matches |
+
+It prints the same way as `check`, with `--json` too; the summary has no status counts.
+
+## 8. Generated files (operbe 0.2)
 
 `check.py --write` produces `behaviors/INDEX.md` (every behavior: id, name, status, form), `behaviors/COVERAGE.md` (behavior by UI) and, where the project keeps client actions, `client-actions/INDEX.md` (every action: name, class, status, behaviors, and each UI). Never edit them by hand.
