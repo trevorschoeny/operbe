@@ -6,6 +6,7 @@ operbe becomes an npm package, `operbe`: one TypeScript core (read, check, recon
 - **The header grammar is written down** (formats.md), and its traps are errors with line numbers: duplicate keys, ` #` cutting a value, quoted values, bad lists, non-NFC text, unknown unprefixed fields.
 - **Architectures** declare their fields in `<arch>/architecture.md` (required, required-when, allowed values, diff rules); operbe checks them.
 - **The description:** one JSON object with a hashed body (RFC 8785, SHA-256), a JSON Schema and conformance cases. **Diff** ranks every change as breaking, warning or info.
+- **Known deviations have keys:** start each with the backticked name it is about; `diff` matches by it, so a reworded deviation is a `profile.deviation-changed` warning, not a breaking addition.
 - **reconcile** compares the records with the names the code has.
 - New rules: a query is always `safe-to-repeat: yes`; the profile says `operbe: 1`.
 

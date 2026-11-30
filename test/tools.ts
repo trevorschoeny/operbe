@@ -40,4 +40,9 @@ try {
 const skillExample = join(repo, "skills/operbe/example");
 for (const f of ["behaviors/INDEX.md", "behaviors/COVERAGE.md", "client-actions/INDEX.md"]) assert.ok(!existsSync(join(skillExample, f)), `${f} is generated; operbe index prints it`);
 assert.equal(digestOf(body(read(folderSource(skillExample)))), readFileSync(join(repo, "conformance/describe/example/digest"), "utf8").trim());
+// --help and -h print the usage and exit 0, alone and on every command.
+for (const a of [["--help"], ["-h"], ...["check", "describe", "diff", "reconcile", "index", "new", "schema"].flatMap((c) => [[c, "--help"], [c, "-h"]])]) {
+  const r = op(...a);
+  assert.equal(r.status, 0, a.join(" ")); assert.match(r.stdout, /^usage: operbe/); assert.equal(r.stderr, "");
+}
 console.log("tools: ok");

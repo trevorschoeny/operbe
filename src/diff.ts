@@ -146,12 +146,25 @@ export function diff(a: Description, b: Description): Change[] {
     add({ kind: "profile.field-changed", record: "profile", field: f, before: P[f], after: Q[f], level: "info", message: `${show(P[f])} -> ${show(Q[f])}` });
   for (const ui of P.uis ?? []) if (!(Q.uis ?? []).includes(ui)) add({ kind: "profile.ui-removed", record: "profile", field: ui, level: "warning", message: `UI '${ui}' was removed` });
   for (const ui of Q.uis ?? []) if (!(P.uis ?? []).includes(ui)) add({ kind: "profile.ui-added", record: "profile", field: ui, level: "info", message: `UI '${ui}' was added` });
-  // Known deviations, line by line: the list may only shrink.
-  const deviations = (p: Obj) => new Set<string>(((p.sections ?? []).find((s: Obj) => s.title === "Known deviations")?.text ?? "")
-    .split("\n").map((l: string) => l.replace(/^[-*]\s+/, "").trim()).filter(Boolean));
+  // Known deviations: the list may only shrink. A deviation is matched across the two sides by its
+  // key (formats.md, "Known deviations"): the backticked name it starts with, when no other line on
+  // the same side starts with that name. A keyed deviation whose text changed was reworded, not
+  // added: a warning, since a rewording can widen it. A line with no key is matched by its whole text.
+  const deviations = (p: Obj): Map<string, string> => {
+    const lines: string[] = ((p.sections ?? []).find((s: Obj) => s.title === "Known deviations")?.text ?? "")
+      .split("\n").map((l: string) => l.replace(/^[-*]\s+/, "").trim()).filter(Boolean);
+    const name = (l: string) => /^`[^`]+`/.exec(l)?.[0];
+    const count = new Map<string, number>();
+    for (const l of lines) { const n = name(l); if (n) count.set(n, (count.get(n) ?? 0) + 1); }
+    return new Map(lines.map((l) => { const n = name(l); return [n && count.get(n) === 1 ? n : l, l]; }));
+  };
   const da = deviations(P), db = deviations(Q);
-  for (const d of [...db].sort()) if (!da.has(d)) add({ kind: "profile.deviation-added", record: "profile", field: "Known deviations", after: d, level: "breaking", message: `a known deviation was added; the list may only shrink: ${d}` });
-  for (const d of [...da].sort()) if (!db.has(d)) add({ kind: "profile.deviation-removed", record: "profile", field: "Known deviations", before: d, level: "info", message: `a known deviation was fixed: ${d}` });
+  for (const k of [...db.keys()].sort()) {
+    const d = db.get(k)!;
+    if (!da.has(k)) add({ kind: "profile.deviation-added", record: "profile", field: "Known deviations", after: d, level: "breaking", message: `a known deviation was added; the list may only shrink: ${d}` });
+    else if (da.get(k) !== d) add({ kind: "profile.deviation-changed", record: "profile", field: `Known deviations:${k}`, before: da.get(k), after: d, level: "warning", message: `the known deviation ${k} was reworded; check it did not widen` });
+  }
+  for (const k of [...da.keys()].sort()) if (!db.has(k)) add({ kind: "profile.deviation-removed", record: "profile", field: "Known deviations", before: da.get(k), level: "info", message: `a known deviation was fixed: ${da.get(k)}` });
   const decisions = (p: Obj) => (p.sections ?? []).find((s: Obj) => s.title === "Decisions")?.text;
   if (decisions(P) !== decisions(Q)) add({ kind: "profile.section-changed", record: "profile", field: "section:Decisions", before: decisions(P), after: decisions(Q), level: "info", message: "Decisions changed" });
 

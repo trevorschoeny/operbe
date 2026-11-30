@@ -36,6 +36,11 @@ has("behavior.form-up", "B-0002", "warning");
 has("behavior.section-changed", "B-0003", "info");                              // rough: never worse
 has("coverage.worse", "B-0001", "warning");
 has("profile.deviation-added", "profile", "breaking");
+// A reworded deviation is matched by its leading backticked name: changed, at warning, never added.
+const rw = JSON.parse(readFileSync(join(cases, "reworded/changes.json"), "utf8")) as typeof core;
+assert.ok(rw.some((x) => x.kind === "profile.deviation-changed" && x.field === "Known deviations:`undo`" && x.level === "warning"));
+assert.ok(!rw.some((x) => x.kind === "profile.deviation-added" && String(x.after).startsWith("`undo`")));
+assert.ok(rw.some((x) => x.kind === "profile.deviation-added" && String(x.after).startsWith("Undo isn't")));  // no key: whole text
 const declared = JSON.parse(readFileSync(join(cases, "declared/changes.json"), "utf8")) as typeof core;
 assert.ok(declared.some((x) => x.kind === "operation.field-removed" && x.level === "breaking"));       // ranked by the declared rule
 assert.ok(declared.some((x) => x.kind === "operation.field-unclassified" && x.level === "info"));      // no rule: reported anyway

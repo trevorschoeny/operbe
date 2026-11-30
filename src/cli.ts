@@ -43,6 +43,8 @@ const OPTIONS: Record<string, { flags: string[]; values: string[] }> = {
   new: { flags: [], values: [] },
 };
 const [cmd, ...args] = process.argv.slice(2);
+// --help or -h anywhere, on any command (or alone): the usage, on stdout, exit 0.
+if ([cmd, ...args].some((a) => a === "--help" || a === "-h")) { console.log(USAGE); process.exit(0); }
 const allowed = OPTIONS[cmd ?? ""] ?? fail(cmd ? `unknown command '${cmd}'` : "no command");
 const flags = new Set<string>(), values: Record<string, string> = {}, positional: string[] = [];
 // diff's sides, in the order written: a path, or a revision (--at). --at may come twice only for diff.

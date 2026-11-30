@@ -55,7 +55,7 @@ After your yes, the migration would also:
 ## Open items for Chugg Lead
 
 1. **GraphOp graph names.** The Swift app's `GraphOp` sends bare verbs (`"send"`), and its graph names (`room.send`) exist only in comments. The app can be reconciled once each case exposes its graph name as data, for example a `graphName`.
-2. **13 known deviations were added** between `be881b4` and `1ecd864` (the "partial fits" commit). The method says this list may only shrink, so `operbe diff --fail-on breaking` flags it.
+2. **13 known deviations were added** between `be881b4` (an empty list) and `1ecd864`, over four commits (`e3a849e` 3, `21bce16` 5, `9492305` 4, `cfc7b88` 1). The method says this list may only shrink, so `operbe diff --fail-on breaking` flags them. Three more edits on the way were rewordings of existing deviations (`c90f0cc` 2, `8f8eea6` 1): `diff` matches a deviation by the backticked name it starts with, so these show as `profile.deviation-changed` warnings, not breaking additions.
 3. **A `chugg.op` diff rule.** 46 new `chugg.op` bindings show up as unclassified. The likely fix is a `chugg.op | added | info` row in `chugg/architecture.md`.
 4. **The Graph and the Spec disagree on names.** Neither the migration nor v1 created these; they are carried over.
    - 4 names cross in the Graph with no record: `call`, `*.follow`, `agent.set-works-on`, `chart.add-position`.

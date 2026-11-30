@@ -76,6 +76,8 @@ What this project chose where operbe leaves the choice open.
 Rules of operbe this project doesn't yet follow, one per line. This list may only shrink.
 ```
 
+Start each deviation with the backticked name it is about, e.g. `` `*.make-when` (Chugg Graph) takes … ``. That name is the deviation's key: `operbe diff` matches deviations across two versions by it, so rewording one is a change, not a removal plus an addition. A line with no leading backticked name, or one whose name starts another line too, is matched by its whole text.
+
 | Field | Rule |
 |---|---|
 | `operbe` | The version of the method the project follows: `1`. A build of operbe reports any version it doesn't read. |
@@ -348,7 +350,8 @@ The JSON Schema is `schema/description.schema.json` in the package, and `operbe 
 | `behavior.removed` | warning (retire a behavior instead; ids are never reused) |
 | `<kind>.form-up` | warning: UIs built against the old form are stale |
 | `coverage.worse` | warning: a lower value (honours, limited, differs, not-here, then no row), unless the record itself left |
-| `profile.deviation-added` | breaking: Known deviations, compared line by line, may only shrink |
+| `profile.deviation-added` | breaking: Known deviations, matched by key (§1), may only shrink |
+| `profile.deviation-changed` | warning: a deviation with the same key was reworded; check it did not widen |
 | `profile.ui-removed` | warning |
 | `finding.appeared` | an error: warning. A gap: info. |
 | `<kind>.added`, `coverage.better`, `finding.resolved`, and everything else | info |

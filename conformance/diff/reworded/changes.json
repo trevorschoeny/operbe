@@ -1,0 +1,43 @@
+[
+  {
+    "kind": "profile.deviation-added",
+    "record": "profile",
+    "field": "Known deviations",
+    "after": "Undo isn't offered on the command line or the phone yet.",
+    "level": "breaking",
+    "message": "a known deviation was added; the list may only shrink: Undo isn't offered on the command line or the phone yet."
+  },
+  {
+    "kind": "profile.deviation-added",
+    "record": "profile",
+    "field": "Known deviations",
+    "after": "`import` (command line) reads CSV only.",
+    "level": "breaking",
+    "message": "a known deviation was added; the list may only shrink: `import` (command line) reads CSV only."
+  },
+  {
+    "kind": "profile.deviation-changed",
+    "record": "profile",
+    "field": "Known deviations:`undo`",
+    "before": "`undo` (command line) takes back only the last change, in the same record as the change, oldest first.",
+    "after": "`undo` (command line) takes back only the last change, in the keeper's own entry, round robin by maker.",
+    "level": "warning",
+    "message": "the known deviation `undo` was reworded; check it did not widen"
+  },
+  {
+    "kind": "profile.deviation-removed",
+    "record": "profile",
+    "field": "Known deviations",
+    "before": "Undo isn't offered on the command line yet.",
+    "level": "info",
+    "message": "a known deviation was fixed: Undo isn't offered on the command line yet."
+  },
+  {
+    "kind": "profile.deviation-removed",
+    "record": "profile",
+    "field": "Known deviations",
+    "before": "`export` (command line) writes CSV only.",
+    "level": "info",
+    "message": "a known deviation was fixed: `export` (command line) writes CSV only."
+  }
+]
