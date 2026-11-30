@@ -8,6 +8,6 @@ Waiting for Trevor's approval of the operbe package; nothing here has been run o
 Proven on /tmp clones (Spec 1ecd864, Graph 37c8a4f), 2026-11-30:
 - Spec check: 1,021 errors before; 82 after, all `chugg/field-missing` (offline, done-at, approve 15 each; expands-to 18; rooms 16; tells 3), plus 29 rough behaviors missing `chugg.ribbon` as gaps.
 - Graph: the same 4 unlisted graph names and the same 57 unbuilt records as the 0.2 check.
-- Diff (step 4): Spec be881b4 against 1ecd864, both migrated: 22 breaking · 89 warning · 396 info (9 operations removed, 13 known deviations added).
+- Diff (step 4): Spec be881b4 against 1ecd864, both migrated: 22 breaking · 89 warning · 396 info (rc.2: 22 · 90 · 395; a behavior's `operations` changing is now a warning) (9 operations removed, 13 known deviations added).
 
 **Chugg Graph is becoming Chugg Runtime** (`engine/` → `language/`, the `Graph` class renamed). `graph/checks/operbe.ts` imports `../engine/engine.ts` and `Graph`, so that import changes with the rename. Chugg's Runtime agent owns that file once it lands in Chugg; this copy is left as it is until then.

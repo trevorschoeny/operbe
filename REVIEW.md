@@ -1,6 +1,19 @@
-# operbe 1.0.0-rc.1: for your review
+# operbe 1.0.0-rc.2: for your review
 
 Branch `v1`, not pushed, not published. Nothing in Chugg has been changed.
+
+## What changed since rc.1
+
+Chugg Lead reviewed rc.1 independently and found 13 problems; all are fixed, each with a test (`test/review.ts`, `test/rename.ts`). The ones that mattered:
+- **One header line could break the host process.** `constructor.keys: x` overwrote `Object.keys`. Every map built from a file now has no prototype.
+- **A change could loosen its own CI gate.** diff now judges every change by the old version's rules. Loosening a rule is itself reported, and is breaking when the rule was. Demoting a firm behavior to rough no longer hides its changes.
+- **The digest could change with no change reported.** Profile sections and fields are now reported, and a catch-all (`description.changed`) covers anything else. A test checks the rule on every conformance case and a set of mutations.
+- **Description files were trusted.** diff now recomputes the digest and refuses a file whose body was edited.
+- **A mistyped path printed a real-looking digest.** Every command now exits 2 when the folder has no `operbe.md`.
+
+Testing on fake repos found one more: a merge conflict left in a file showed up only as confusing header errors. It is now `operbe/conflict`. The full results are in the team drive, `research/fake-repo-tests.md`.
+
+The CHANGELOG has the full list.
 
 ## What v1 is
 
@@ -21,8 +34,8 @@ Architectures such as Chugg declare their own fields in `chugg/architecture.md`,
 ## Try it in 3 commands
 
 ```
-cd ~/Code/operbe && npm install && npm run check        # all 8 checks
-npx -y --package ./release/operbe-1.0.0-rc.1.tgz operbe index skills/operbe/example
+cd ~/Code/operbe && npm install && npm run check        # all 10 checks
+npx -y --package ./release/operbe-1.0.0-rc.2.tgz operbe index skills/operbe/example
 sh migrations/chugg/prove.sh                            # the Chugg migration, on /tmp copies
 ```
 
@@ -55,7 +68,7 @@ After your yes, the migration would also:
 ## Open items for Chugg Lead
 
 1. **GraphOp graph names.** The Swift app's `GraphOp` sends bare verbs (`"send"`), and its graph names (`room.send`) exist only in comments. The app can be reconciled once each case exposes its graph name as data, for example a `graphName`.
-2. **13 known deviations were added** between `be881b4` (an empty list) and `1ecd864`, over four commits (`e3a849e` 3, `21bce16` 5, `9492305` 4, `cfc7b88` 1). The method says this list may only shrink, so `operbe diff --fail-on breaking` flags them. Three more edits on the way were rewordings of existing deviations (`c90f0cc` 2, `8f8eea6` 1): `diff` matches a deviation by the backticked name it starts with, so these show as `profile.deviation-changed` warnings, not breaking additions.
+2. **13 known deviations were added** between `be881b4` (an empty list) and `1ecd864` (the whole diff under rc.2: 22 breaking · 90 warning · 395 info), over four commits (`e3a849e` 3, `21bce16` 5, `9492305` 4, `cfc7b88` 1). The method says this list may only shrink, so `operbe diff --fail-on breaking` flags them. Three more edits on the way were rewordings of existing deviations (`c90f0cc` 2, `8f8eea6` 1): `diff` matches a deviation by the backticked name it starts with, so these show as `profile.deviation-changed` warnings, not breaking additions.
 3. **A `chugg.op` diff rule.** 46 new `chugg.op` bindings show up as unclassified. The likely fix is a `chugg.op | added | info` row in `chugg/architecture.md`.
 4. **The Graph and the Spec disagree on names.** Neither the migration nor v1 created these; they are carried over.
    - 4 names cross in the Graph with no record: `call`, `*.follow`, `agent.set-works-on`, `chart.add-position`.
