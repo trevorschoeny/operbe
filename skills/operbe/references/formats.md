@@ -9,9 +9,38 @@
 - 3. A behavior
 - 4. A client action
 - 5. Coverage
-- 6. Generated files
+- 6. The command line
+- 7. Generated files (operbe 0.2)
 
-All files are plain text: a short header between `---` lines, then sections that each start with `## `. Header lines are `key: value`. A list is written `[a, b, c]`. Text after ` #` on a header line is a comment.
+All files are plain text: a short header between `---` lines, then sections that each start with `## `.
+
+### The header grammar
+
+The header is the lines between a first line `---` and the next line `---`. Each line is one of:
+
+| Line | Meaning |
+|---|---|
+| blank | nothing |
+| `key: value` | a field. The value is the rest of the line, trimmed. It may be empty. |
+| `key: [a, b, c]` | a list field. Items are split at every comma and trimmed, so an item can't hold a comma. `[]` is the empty list. |
+
+- **A key** is lowercase words joined by hyphens (`taken-back-by`). An architecture's field takes its prefix: one lowercase label and a dot (`chugg.op`). Unprefixed keys are operbe's own; `operbe.` is reserved.
+- **A comment** starts at ` #` followed by a space or the line's end, and runs to the end of the line.
+- **Nothing else.** No quotes (a value is taken as written), no indentation, no value over several lines.
+- Line endings may be LF or CRLF; they are read as LF. Text should be Unicode NFC.
+
+Each of these is an error, reported with its line, and is never silently read some other way:
+
+| Rule | What it catches |
+|---|---|
+| `operbe/header-line` | a line that isn't blank or `key: value` with a valid key (an indented line, a `# note` line) |
+| `operbe/duplicate-key` | a key set twice; the first is kept |
+| `operbe/comment-cuts-value` | ` #` followed by something other than a space (`issue #12`): it still starts a comment, so the value is cut there |
+| `operbe/list-syntax` | a value starting `[` that doesn't end `]` (often a comment cut it), or an empty list item |
+| `operbe/quoted-value` | a value or list item in quotes; quotes would be kept as part of it |
+| `operbe/not-nfc` | a line that isn't Unicode NFC |
+| `operbe/unknown-field` | an unprefixed key that operbe doesn't define for that kind of file |
+| `operbe/undeclared-architecture` | a prefixed key whose architecture isn't listed in the profile's `architectures` |
 
 ## Where things live
 
@@ -54,6 +83,7 @@ Rules of operbe this project doesn't yet follow, one per line. This list may onl
 | `operations`, `behaviors` | Folders, relative to this file. |
 | `client-actions` | Optional. A folder, relative to this file. A project without the line keeps no client actions, and nothing about them is checked. |
 | `uis` | Names of the project's UIs. Other front ends are not listed: they have no behaviors. |
+| `architectures` | Optional. A list of the architectures whose prefixed fields the project's records carry, e.g. `[chugg]`. |
 | Decisions | Required section; may be empty. |
 | Known deviations | Required section; may be empty. |
 
@@ -211,6 +241,18 @@ One file per UI, named as in the profile.
 | `form` | For `honours`, `differs` and `limited`: the form the UI was built against. |
 | `note` | Required for `differs`, `limited` and `not-here`. |
 
-## 6. Generated files
+## 6. The command line
+
+`npx operbe <command> [root]`; the root defaults to the current folder. What it prints and its exit codes are API: tools may run it as a subprocess and read them.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | no errors (gaps never fail) |
+| 1 | the project has errors |
+| 2 | the command was wrong: an unknown command or option |
+
+`operbe check` prints one line per finding, `file:line: level rule: message` (the line is left out when the problem is something missing), then a summary line such as `0 errors · 18 gaps · behaviors 0/240 firm · client actions 0/162 firm`. Firm counts leave retired records out. With `--json` it prints `{"findings": [...], "counts": {...}}`, each finding being `{rule, level, file, line?, record?, field?, message}`. Rule ids are stable: a rule keeps its id, and an id is never reused.
+
+## 7. Generated files (operbe 0.2)
 
 `check.py --write` produces `behaviors/INDEX.md` (every behavior: id, name, status, form), `behaviors/COVERAGE.md` (behavior by UI) and, where the project keeps client actions, `client-actions/INDEX.md` (every action: name, class, status, behaviors, and each UI). Never edit them by hand.

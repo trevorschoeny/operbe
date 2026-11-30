@@ -1,0 +1,32 @@
+// The package as users get it: packed, installed into an empty project, run with npx, imported.
+// Catches what a symlink or a source checkout hides (a missing file in "files", a bin that isn't
+// executable, an export that points nowhere). Run: node test/pack.ts (after build).
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const dir = mkdtempSync(join(tmpdir(), "operbe-pack-"));
+try {
+  const tgz = execFileSync("npm", ["pack", "--silent", "--pack-destination", dir], { cwd: repo, encoding: "utf8" }).trim().split("\n").at(-1)!;
+  writeFileSync(join(dir, "package.json"), '{"name":"consumer","private":true,"type":"module"}');
+  execFileSync("npm", ["install", "--silent", "--no-audit", "--no-fund", join(dir, tgz)], { cwd: dir });
+  const npx = (...args: string[]) => spawnSync("npx", ["--no-install", "operbe", ...args], { cwd: dir, encoding: "utf8" });
+  const example = join(dir, "node_modules/operbe/skills/operbe/example");     // the skill ships inside
+
+  const ok = npx("check", example);
+  assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+  assert.match(ok.stdout, /^0 errors · \d+ gaps · behaviors \d+\/\d+ firm · client actions \d+\/\d+ firm$/m);
+  const json = JSON.parse(npx("check", example, "--json").stdout);
+  assert.equal(json.counts.errors, 0);
+  assert.equal(npx("check", dir).status, 1);                                  // no operbe.md: an error, not a crash
+  assert.equal(npx("nonsense").status, 2);
+
+  writeFileSync(join(dir, "use.js"), `import { read, check, folderSource } from "operbe";
+    console.log(check(read(folderSource(${JSON.stringify(example)}))).length);`);
+  assert.match(execFileSync("node", ["use.js"], { cwd: dir, encoding: "utf8" }), /^\d+\n$/);
+  console.log(`pack: ok (${tgz})`);
+} finally { rmSync(dir, { recursive: true, force: true }); }
