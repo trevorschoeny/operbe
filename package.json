@@ -9,7 +9,7 @@
   "engines": { "node": ">=22" },
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
   "bin": { "operbe": "dist/cli.js" },
-  "files": ["dist", "skills"],
+  "files": ["dist", "skills", "!**/__pycache__"],
   "scripts": {
     "build": "rm -rf dist && tsc",
     "check": "npm run build && node --disable-warning=ExperimentalWarning test/read.ts && node --disable-warning=ExperimentalWarning test/parity.ts && node --disable-warning=ExperimentalWarning test/pack.ts"
