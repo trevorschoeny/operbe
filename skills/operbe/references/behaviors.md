@@ -144,8 +144,8 @@ A written list drifts unless people check it on purpose. These practices help, a
 - Let the list show only what is true now. How it got there is history, and belongs somewhere else.
 - Treat the list as a gate. A UI change that alters a behavior isn't finished until the record and that UI's coverage line are updated.
 - When a UI differs from a record, decide which one is wrong and fix it.
-- Let a script check the form of the records (required fields, allowed values, unique ids, operations that exist) and generate the index and the coverage table. People write the statements; never generate a statement from a UI.
-- Build from one record at a time, plus the index. Have someone other than the builder do the check.
+- Let `operbe check` check the form of the records (required fields, allowed values, unique ids, operations that exist), and `operbe index` print the index and the coverage table. People write the statements; never generate a statement from a UI.
+- Build from one record at a time, plus the index (`operbe index`). Have someone other than the builder do the check.
 
 ## 10. Checklist for adding a behavior
 
@@ -156,7 +156,7 @@ A written list drifts unless people check it on purpose. These practices help, a
 5. Write the examples: the usual case, then the edges.
 6. Say which UIs it applies to.
 7. Name the operations it ends in, if any. If one is missing, that is a finding for the operation list.
-8. Give it the next id, with status `rough` and form 1.
+8. Give it the next id, with status `rough` and form 1. `operbe new behavior "<name>"` does both.
 
 A behavior that a palette, a shortcut or an assistant could ask a UI to do is carried out by one or more client actions, where the project keeps them. See `client-actions.md`.
 

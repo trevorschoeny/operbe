@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0-rc.1 (2026-11-30)
+operbe becomes an npm package, `operbe`: one TypeScript core (read, check, reconcile, describe, diff), the `operbe` command, and the skill. `check.py` is gone.
+- **The command:** `operbe check | index | new | describe | diff | reconcile | schema`, with `--at <rev>` (jj) on check, describe, index and diff. Output and exit codes are API (formats.md, "The command line").
+- **The header grammar is written down** (formats.md), and its traps are errors with line numbers: duplicate keys, ` #` cutting a value, quoted values, bad lists, non-NFC text, unknown unprefixed fields.
+- **Architectures** declare their fields in `<arch>/architecture.md` (required, required-when, allowed values, diff rules); operbe checks them.
+- **The description:** one JSON object with a hashed body (RFC 8785, SHA-256), a JSON Schema and conformance cases. **Diff** ranks every change as breaking, warning or info.
+- **reconcile** compares the records with the names the code has.
+- New rules: a query is always `safe-to-repeat: yes`; the profile says `operbe: 1`.
+
+What a project on 0.2 does: set `operbe: 1`; put each architecture's fields under its prefix (`chugg.op`) and list it in `architectures`; take the quotes off header values; delete the generated `INDEX.md` and `COVERAGE.md` files; run `npx operbe check`.
+
 ## 0.2.1 (2026-11-23)
 - Fixed: the guide let a project class a view that also sends a change as a `show` by recorded decision, but the format and the check forbade it. A `show` may now list a change when its `show-because` says why; the check refuses `show-because` anywhere else.
 

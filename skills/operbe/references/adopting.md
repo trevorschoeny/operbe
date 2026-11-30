@@ -4,10 +4,10 @@
 
 ## A new project
 
-1. Copy `templates/operbe.md` to the project's root. Set the version and name the UIs.
+1. Copy `templates/operbe.md` to the project's root. Name the UIs.
 2. Create the two folders it names.
 3. Work the first feature through the loop in `tandem.md`. Don't try to list everything up front. The lists grow as the features do.
-4. Run `scripts/check.py <project root> --write`.
+4. Run `npx operbe check`.
 5. Make the check part of finishing work: a change isn't done until the check passes.
 
 ## A project that already exists
@@ -35,7 +35,7 @@ One person may hold all three roles. They still matter, because they say whose w
 - Give a building agent one behavior record and the index. Don't give it the whole list.
 - Have a different agent, or a person, check the result against the examples.
 - An agent that finds a UI doing something off the list raises it. It doesn't add or remove it.
-- Put anything that must hold every time in the check script or the project's own checks. Instructions are advice, and agents sometimes skip advice.
+- Put anything that must hold every time in `operbe check`, an architecture's declaration, or the project's own checks. Instructions are advice, and agents sometimes skip advice.
 
 ## Keeping up with the method
 

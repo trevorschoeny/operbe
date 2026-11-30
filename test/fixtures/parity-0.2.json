@@ -1,0 +1,1949 @@
+{
+ "example": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: drop first header line": [
+  "error behaviors/B-0001.md: id '' doesn't match the file name",
+  "error behaviors/B-0001.md: id must be B- and a number",
+  "error behaviors/B-0001.md: missing header field 'id'",
+  "error behaviors/coverage/desktop.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/desktop.md: B-0001 is not a behavior or a client action",
+  "error behaviors/coverage/phone.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: B-0001 is not a behavior or a client action",
+  "error client-actions/archive-conversation.md: behavior 'B-0001' is not in the behavior list",
+  "error client-actions/unarchive-conversation.md: behavior 'B-0001' is not in the behavior list",
+  "gap ?:  'Archive a conversation' is firm, sends a change or a signal, and no client action carries it out (or mark it 'client-actions: none')",
+  "gap behaviors/coverage/desktop.md:  'Archive a conversation' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md:  'Archive a conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: drop last header line": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: status wrong": [
+  "error behaviors/B-0001.md: status must be one of ['firm', 'retired', 'rough']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: status retired": [
+  "error behaviors/B-0001.md: a retired behavior must say what replaced it",
+  "error client-actions/archive-conversation.md: behavior 'B-0001' is retired",
+  "error client-actions/unarchive-conversation.md: behavior 'B-0001' is retired",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: form zero": [
+  "error behaviors/B-0001.md: form must be a whole number, 1 or more",
+  "error behaviors/coverage/desktop.md: B-0001: form 1 is newer than the record (form 0)",
+  "error behaviors/coverage/phone.md: B-0001: form 1 is newer than the record (form 0)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: form text": [
+  "error behaviors/B-0001.md: form must be a whole number, 1 or more",
+  "error behaviors/coverage/desktop.md: B-0001: form 1 is newer than the record (form 0)",
+  "error behaviors/coverage/phone.md: B-0001: form 1 is newer than the record (form 0)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: operations not a list": [
+  "error behaviors/B-0001.md: operations must be a list: [a, b]",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: operations ghost": [
+  "error behaviors/B-0001.md: operation 'fly-away' is not in the operation list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: applies-to ghost ui": [
+  "error behaviors/B-0001.md: applies-to names 'watch', which is not a UI in operbe.md",
+  "error behaviors/coverage/desktop.md: B-0001 doesn't apply to desktop",
+  "error behaviors/coverage/phone.md: B-0001 doesn't apply to phone",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: applies-to phone": [
+  "error behaviors/coverage/desktop.md: B-0001 doesn't apply to desktop",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: replaced-by set": [
+  "error behaviors/B-0001.md: replaced-by is only for a retired behavior",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: client-actions none": [
+  "error client-actions/archive-conversation.md: behavior 'B-0001' says 'client-actions: none', but this action carries it out",
+  "error client-actions/unarchive-conversation.md: behavior 'B-0001' says 'client-actions: none', but this action carries it out",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: drop first section": [
+  "error behaviors/B-0001.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: empty first section": [
+  "error behaviors/B-0001.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: extra section": [
+  "error behaviors/B-0001.md: section 'Notes' is not allowed",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: sections swapped": [
+  "error behaviors/B-0001.md: sections are out of order",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: one example": [
+  "error behaviors/B-0001.md: a firm behavior needs at least two examples",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: duplicate name": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: drop first header line": [
+  "error behaviors/B-0002.md: id '' doesn't match the file name",
+  "error behaviors/B-0002.md: id must be B- and a number",
+  "error behaviors/B-0002.md: missing header field 'id'",
+  "error behaviors/coverage/desktop.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: B-0002 is not a behavior or a client action",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md:  'Swipe to archive' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: drop last header line": [
+  "gap ?: B-0002 'Swipe to archive' is firm, sends a change or a signal, and no client action carries it out (or mark it 'client-actions: none')",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: status wrong": [
+  "error behaviors/B-0002.md: status must be one of ['firm', 'retired', 'rough']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: status retired": [
+  "error behaviors/B-0002.md: a retired behavior must say what replaced it",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: form zero": [
+  "error behaviors/B-0002.md: form must be a whole number, 1 or more",
+  "error behaviors/coverage/phone.md: B-0002: form 1 is newer than the record (form 0)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: form text": [
+  "error behaviors/B-0002.md: form must be a whole number, 1 or more",
+  "error behaviors/coverage/phone.md: B-0002: form 1 is newer than the record (form 0)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: operations not a list": [
+  "error behaviors/B-0002.md: operations must be a list: [a, b]",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: operations ghost": [
+  "error behaviors/B-0002.md: operation 'fly-away' is not in the operation list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: applies-to ghost ui": [
+  "error behaviors/B-0002.md: applies-to names 'watch', which is not a UI in operbe.md",
+  "error behaviors/coverage/phone.md: B-0002 doesn't apply to phone",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: replaced-by set": [
+  "error behaviors/B-0002.md: replaced-by is only for a retired behavior",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: client-actions none": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: drop first section": [
+  "error behaviors/B-0002.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: empty first section": [
+  "error behaviors/B-0002.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: extra section": [
+  "error behaviors/B-0002.md: section 'Notes' is not allowed",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: sections swapped": [
+  "error behaviors/B-0002.md: sections are out of order",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: one example": [
+  "error behaviors/B-0002.md: a firm behavior needs at least two examples",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: duplicate name": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: profile empty client-actions": [
+  "gap ?: B-0002 'Swipe to archive' is firm, sends a change or a signal, and no client action carries it out (or mark it 'client-actions: none')",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: profile same folder": [
+  "gap ?: B-0002 'Swipe to archive' is firm, sends a change or a signal, and no client action carries it out (or mark it 'client-actions: none')",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: profile no client-actions": [
+  "gap ?: B-0002 'Swipe to archive' is firm, sends a change or a signal, and no client action carries it out (or mark it 'client-actions: none')",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: drop first header line": [
+  "error behaviors/B-0003.md: id '' doesn't match the file name",
+  "error behaviors/B-0003.md: id must be B- and a number",
+  "error behaviors/B-0003.md: missing header field 'id'",
+  "error behaviors/coverage/desktop.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: : a coverage line has four cells: id, value, form, note",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: drop last header line": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: status wrong": [
+  "error behaviors/B-0003.md: status must be one of ['firm', 'retired', 'rough']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: status retired": [
+  "error behaviors/B-0003.md: a retired behavior must say what replaced it",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: status firm": [
+  "error behaviors/B-0003.md: a firm behavior needs at least two examples",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: B-0003 'Archived looks dimmed' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: B-0003 'Archived looks dimmed' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: form zero": [
+  "error behaviors/B-0003.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: form text": [
+  "error behaviors/B-0003.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: operations not a list": [
+  "error behaviors/B-0003.md: operations must be a list: [a, b]",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: operations ghost": [
+  "error behaviors/B-0003.md: operation 'fly-away' is not in the operation list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: applies-to ghost ui": [
+  "error behaviors/B-0003.md: applies-to names 'watch', which is not a UI in operbe.md",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: applies-to phone": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: replaced-by set": [
+  "error behaviors/B-0003.md: replaced-by is only for a retired behavior",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: client-actions none": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: drop first section": [
+  "error behaviors/B-0003.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: empty first section": [
+  "error behaviors/B-0003.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: extra section": [
+  "error behaviors/B-0003.md: section 'Notes' is not allowed",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: sections swapped": [
+  "error behaviors/B-0003.md: sections are out of order",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: duplicate name": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: profile empty client-actions": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: profile same folder": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: profile no client-actions": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: drop first header line": [
+  "error behaviors/B-0004.md: id '' doesn't match the file name",
+  "error behaviors/B-0004.md: id must be B- and a number",
+  "error behaviors/B-0004.md: missing header field 'id'",
+  "error behaviors/coverage/desktop.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: B-0004 is not a behavior or a client action",
+  "error client-actions/start-retitle.md: behavior 'B-0004' is not in the behavior list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: drop last header line": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: status wrong": [
+  "error behaviors/B-0004.md: status must be one of ['firm', 'retired', 'rough']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: status retired": [
+  "error behaviors/B-0004.md: a retired behavior must say what replaced it",
+  "error client-actions/start-retitle.md: behavior 'B-0004' is retired",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: status firm": [
+  "error behaviors/B-0004.md: a firm behavior needs at least two examples",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: B-0004 'Rename a conversation' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: form zero": [
+  "error behaviors/B-0004.md: form must be a whole number, 1 or more",
+  "error behaviors/coverage/phone.md: B-0004: form 1 is newer than the record (form 0)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: form text": [
+  "error behaviors/B-0004.md: form must be a whole number, 1 or more",
+  "error behaviors/coverage/phone.md: B-0004: form 1 is newer than the record (form 0)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: operations not a list": [
+  "error behaviors/B-0004.md: operations must be a list: [a, b]",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: operations ghost": [
+  "error behaviors/B-0004.md: operation 'fly-away' is not in the operation list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: applies-to ghost ui": [
+  "error behaviors/B-0004.md: applies-to names 'watch', which is not a UI in operbe.md",
+  "error behaviors/coverage/phone.md: B-0004 doesn't apply to phone",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: applies-to phone": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: replaced-by set": [
+  "error behaviors/B-0004.md: replaced-by is only for a retired behavior",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: client-actions none": [
+  "error client-actions/start-retitle.md: behavior 'B-0004' says 'client-actions: none', but this action carries it out",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: drop first section": [
+  "error behaviors/B-0004.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: empty first section": [
+  "error behaviors/B-0004.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: extra section": [
+  "error behaviors/B-0004.md: section 'Notes' is not allowed",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: sections swapped": [
+  "error behaviors/B-0004.md: sections are out of order",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: duplicate name": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: drop first header line": [
+  "error behaviors/B-0005.md: id '' doesn't match the file name",
+  "error behaviors/B-0005.md: id must be B- and a number",
+  "error behaviors/B-0005.md: missing header field 'id'",
+  "error behaviors/coverage/desktop.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/desktop.md: B-0005 is not a behavior or a client action",
+  "error behaviors/coverage/phone.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: B-0005 is not a behavior or a client action",
+  "error client-actions/show-conversations.md: behavior 'B-0005' is not in the behavior list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: drop last header line": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: status wrong": [
+  "error behaviors/B-0005.md: status must be one of ['firm', 'retired', 'rough']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: status retired": [
+  "error behaviors/B-0005.md: a retired behavior must say what replaced it",
+  "error client-actions/show-conversations.md: behavior 'B-0005' is retired",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: status firm": [
+  "error behaviors/B-0005.md: a firm behavior needs at least two examples",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: form zero": [
+  "error behaviors/B-0005.md: form must be a whole number, 1 or more",
+  "error behaviors/coverage/desktop.md: B-0005: form 1 is newer than the record (form 0)",
+  "error behaviors/coverage/phone.md: B-0005: form 1 is newer than the record (form 0)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: form text": [
+  "error behaviors/B-0005.md: form must be a whole number, 1 or more",
+  "error behaviors/coverage/desktop.md: B-0005: form 1 is newer than the record (form 0)",
+  "error behaviors/coverage/phone.md: B-0005: form 1 is newer than the record (form 0)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: operations not a list": [
+  "error behaviors/B-0005.md: operations must be a list: [a, b]",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: operations ghost": [
+  "error behaviors/B-0005.md: operation 'fly-away' is not in the operation list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: applies-to ghost ui": [
+  "error behaviors/B-0005.md: applies-to names 'watch', which is not a UI in operbe.md",
+  "error behaviors/coverage/desktop.md: B-0005 doesn't apply to desktop",
+  "error behaviors/coverage/phone.md: B-0005 doesn't apply to phone",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: applies-to phone": [
+  "error behaviors/coverage/desktop.md: B-0005 doesn't apply to desktop",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: replaced-by set": [
+  "error behaviors/B-0005.md: replaced-by is only for a retired behavior",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: client-actions none": [
+  "error client-actions/show-conversations.md: behavior 'B-0005' says 'client-actions: none', but this action carries it out",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: drop first section": [
+  "error behaviors/B-0005.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: empty first section": [
+  "error behaviors/B-0005.md: missing or empty section 'Statement'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: extra section": [
+  "error behaviors/B-0005.md: section 'Notes' is not allowed",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: sections swapped": [
+  "error behaviors/B-0005.md: sections are out of order",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: duplicate name": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/desktop.md: extra section": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/desktop.md: coverage bad value": [
+  "error behaviors/coverage/desktop.md: B-0005: value must be one of ['differs', 'honours', 'limited', 'not-here']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/desktop.md: coverage no note": [
+  "error behaviors/coverage/desktop.md: B-0001: 'differs' needs a note",
+  "gap behaviors/coverage/desktop.md: B-0001 differs ()",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/desktop.md: coverage newer form": [
+  "error behaviors/coverage/desktop.md: B-0005: form 9 is newer than the record (form 1)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/desktop.md: coverage old form": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: B-0005 was built against form 0; the record is now form 1",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/desktop.md: coverage ghost": [
+  "error behaviors/coverage/desktop.md: B-0999 is not a behavior or a client action",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/desktop.md: coverage twice": [
+  "error behaviors/coverage/desktop.md: B-0001 has more than one line",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/desktop.md: coverage short": [
+  "error behaviors/coverage/desktop.md: B-0001: a coverage line has four cells: id, value, form, note",
+  "gap behaviors/coverage/desktop.md: B-0001 'Archive a conversation' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'archive-conversation' is built, but B-0001 which it carries out has no coverage line",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/desktop.md: coverage differs": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: B-0005 differs (slower)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/phone.md: extra section": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/phone.md: coverage bad value": [
+  "error behaviors/coverage/phone.md: B-0001: value must be one of ['differs', 'honours', 'limited', 'not-here']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/phone.md: coverage newer form": [
+  "error behaviors/coverage/phone.md: B-0001: form 9 is newer than the record (form 1)",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/phone.md: coverage old form": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: B-0001 was built against form 0; the record is now form 1"
+ ],
+ "behaviors/coverage/phone.md: coverage ghost": [
+  "error behaviors/coverage/phone.md: B-0999 is not a behavior or a client action",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/phone.md: coverage twice": [
+  "error behaviors/coverage/phone.md: B-0001 has more than one line",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/coverage/phone.md: coverage short": [
+  "error behaviors/coverage/phone.md: B-0001: a coverage line has four cells: id, value, form, note",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: B-0001 'Archive a conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action 'archive-conversation' is built, but B-0001 which it carries out has no coverage line",
+  "gap behaviors/coverage/phone.md: client action 'unarchive-conversation' is built, but B-0001 which it carries out has no coverage line"
+ ],
+ "behaviors/coverage/phone.md: coverage differs": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: B-0001 differs (slower)"
+ ],
+ "client-actions/archive-conversation.md: drop first header line": [
+  "error behaviors/coverage/desktop.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/desktop.md: archive-conversation is not a behavior or a client action",
+  "error behaviors/coverage/phone.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: archive-conversation is not a behavior or a client action",
+  "error client-actions/archive-conversation.md: missing header field 'name'",
+  "error client-actions/archive-conversation.md: name '' doesn't match the file name",
+  "error client-actions/archive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action '' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action '' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: drop last header line": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: class wrong": [
+  "error client-actions/archive-conversation.md: class must be one of ['do', 'prepare', 'show']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: status wrong": [
+  "error client-actions/archive-conversation.md: status must be one of ['firm', 'retired', 'rough']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: status retired": [
+  "error client-actions/archive-conversation.md: a retired client action must say what replaced it",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: form zero": [
+  "error behaviors/coverage/desktop.md: archive-conversation: form 1 is newer than the record (form 0)",
+  "error behaviors/coverage/phone.md: archive-conversation: form 1 is newer than the record (form 0)",
+  "error client-actions/archive-conversation.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: form text": [
+  "error behaviors/coverage/desktop.md: archive-conversation: form 1 is newer than the record (form 0)",
+  "error behaviors/coverage/phone.md: archive-conversation: form 1 is newer than the record (form 0)",
+  "error client-actions/archive-conversation.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: operations not a list": [
+  "error client-actions/archive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/archive-conversation.md: operations must be a list: [a, b]",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: operations ghost": [
+  "error client-actions/archive-conversation.md: operation 'fly-away' is not in the operation list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: behaviors ghost": [
+  "error client-actions/archive-conversation.md: behavior 'B-9999' is not in the behavior list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: behaviors empty": [
+  "error client-actions/archive-conversation.md: a client action must name at least one behavior it carries out",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: applies-to ghost ui": [
+  "error behaviors/coverage/desktop.md: archive-conversation doesn't apply to desktop",
+  "error behaviors/coverage/phone.md: archive-conversation doesn't apply to phone",
+  "error client-actions/archive-conversation.md: applies-to names 'watch', which is not a UI in operbe.md",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: applies-to phone": [
+  "error behaviors/coverage/desktop.md: archive-conversation doesn't apply to desktop",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: replaced-by set": [
+  "error client-actions/archive-conversation.md: replaced-by 'B-0001' is not a client action",
+  "error client-actions/archive-conversation.md: replaced-by is only for a retired client action",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: show-because": [
+  "error client-actions/archive-conversation.md: 'show-because' is only for a show that lists a change",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: class show": [
+  "error client-actions/archive-conversation.md: a show may send only queries, but lists ['archive-conversation']; if the project decided this change is already agreed to, say why in 'show-because'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: class prepare": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap client-actions/archive-conversation.md: a prepare that lists ['archive-conversation']; make sure nobody else can see or is bound by what it sends"
+ ],
+ "client-actions/archive-conversation.md: available-when empty": [
+  "error client-actions/archive-conversation.md: available-when is empty; write 'always' if there is no condition",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: drop first section": [
+  "error client-actions/archive-conversation.md: Inputs lists 'conversation', which is not in the sentence",
+  "error client-actions/archive-conversation.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: empty first section": [
+  "error client-actions/archive-conversation.md: Inputs lists 'conversation', which is not in the sentence",
+  "error client-actions/archive-conversation.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: extra section": [
+  "error client-actions/archive-conversation.md: section 'Notes' is not allowed",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: sections swapped": [
+  "error client-actions/archive-conversation.md: sections are out of order",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: hidden input": [
+  "error client-actions/archive-conversation.md: input '{extra}' in the sentence has no line under Inputs",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: stated input": [
+  "error client-actions/archive-conversation.md: Inputs lists 'ghost', which is not in the sentence",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: odd result": [
+  "error client-actions/archive-conversation.md: result 'maybe' must be one of ['done', 'refused', 'started', 'unknown', 'waiting']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: no done": [
+  "error client-actions/archive-conversation.md: Result must say what 'done' reports",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: bad name": [
+  "error behaviors/coverage/desktop.md: archive-conversation is not a behavior or a client action",
+  "error behaviors/coverage/phone.md: archive-conversation is not a behavior or a client action",
+  "error client-actions/archive-conversation.md: name 'Archive' doesn't match the file name",
+  "error client-actions/archive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'Archive' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action 'Archive' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: duplicate name": [
+  "error behaviors/coverage/desktop.md: archive-conversation is not a behavior or a client action",
+  "error behaviors/coverage/phone.md: archive-conversation is not a behavior or a client action",
+  "error client-actions/archive-conversation.md: name 'Conversation list' doesn't match the file name",
+  "error client-actions/archive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'Conversation list' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action 'Conversation list' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: drop first header line": [
+  "error behaviors/coverage/desktop.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/desktop.md: show-conversations is not a behavior or a client action",
+  "error behaviors/coverage/phone.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: show-conversations is not a behavior or a client action",
+  "error client-actions/show-conversations.md: missing header field 'name'",
+  "error client-actions/show-conversations.md: name '' doesn't match the file name",
+  "error client-actions/show-conversations.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action '' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action '' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: drop last header line": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: class wrong": [
+  "error client-actions/show-conversations.md: class must be one of ['do', 'prepare', 'show']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: status wrong": [
+  "error client-actions/show-conversations.md: status must be one of ['firm', 'retired', 'rough']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: status retired": [
+  "error client-actions/show-conversations.md: a retired client action must say what replaced it",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: form zero": [
+  "error behaviors/coverage/desktop.md: show-conversations: form 1 is newer than the record (form 0)",
+  "error behaviors/coverage/phone.md: show-conversations: form 1 is newer than the record (form 0)",
+  "error client-actions/show-conversations.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: form text": [
+  "error behaviors/coverage/desktop.md: show-conversations: form 1 is newer than the record (form 0)",
+  "error behaviors/coverage/phone.md: show-conversations: form 1 is newer than the record (form 0)",
+  "error client-actions/show-conversations.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: operations not a list": [
+  "error client-actions/show-conversations.md: operations must be a list: [a, b]",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: operations ghost": [
+  "error client-actions/show-conversations.md: operation 'fly-away' is not in the operation list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: behaviors ghost": [
+  "error client-actions/show-conversations.md: behavior 'B-9999' is not in the behavior list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: behaviors empty": [
+  "error client-actions/show-conversations.md: a client action must name at least one behavior it carries out",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: applies-to ghost ui": [
+  "error behaviors/coverage/desktop.md: show-conversations doesn't apply to desktop",
+  "error behaviors/coverage/phone.md: show-conversations doesn't apply to phone",
+  "error client-actions/show-conversations.md: applies-to names 'watch', which is not a UI in operbe.md",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: applies-to phone": [
+  "error behaviors/coverage/desktop.md: show-conversations doesn't apply to desktop",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: replaced-by set": [
+  "error client-actions/show-conversations.md: replaced-by 'B-0001' is not a client action",
+  "error client-actions/show-conversations.md: replaced-by is only for a retired client action",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: show-because": [
+  "error client-actions/show-conversations.md: 'show-because' is only for a show that lists a change",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: local yes": [
+  "error client-actions/show-conversations.md: 'local: yes' is only for a do",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: class do": [
+  "error client-actions/show-conversations.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: class prepare": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: available-when empty": [
+  "error client-actions/show-conversations.md: available-when is empty; write 'always' if there is no condition",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: drop first section": [
+  "error client-actions/show-conversations.md: Inputs lists 'which', which is not in the sentence",
+  "error client-actions/show-conversations.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: empty first section": [
+  "error client-actions/show-conversations.md: Inputs lists 'which', which is not in the sentence",
+  "error client-actions/show-conversations.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: extra section": [
+  "error client-actions/show-conversations.md: section 'Notes' is not allowed",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: sections swapped": [
+  "error client-actions/show-conversations.md: sections are out of order",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: hidden input": [
+  "error client-actions/show-conversations.md: input '{extra}' in the sentence has no line under Inputs",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: stated input": [
+  "error client-actions/show-conversations.md: Inputs lists 'ghost', which is not in the sentence",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: odd result": [
+  "error client-actions/show-conversations.md: result 'maybe' must be one of ['done', 'refused', 'started', 'unknown', 'waiting']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: no done": [
+  "error client-actions/show-conversations.md: Result must say what 'done' reports",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: bad name": [
+  "error behaviors/coverage/desktop.md: show-conversations is not a behavior or a client action",
+  "error behaviors/coverage/phone.md: show-conversations is not a behavior or a client action",
+  "error client-actions/show-conversations.md: name 'Archive' doesn't match the file name",
+  "error client-actions/show-conversations.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'Archive' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action 'Archive' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: duplicate name": [
+  "error behaviors/coverage/desktop.md: show-conversations is not a behavior or a client action",
+  "error behaviors/coverage/phone.md: show-conversations is not a behavior or a client action",
+  "error client-actions/show-conversations.md: name 'Conversation list' doesn't match the file name",
+  "error client-actions/show-conversations.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'Conversation list' is firm and not yet built",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action 'Conversation list' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: drop first header line": [
+  "error behaviors/coverage/desktop.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: start-retitle is not a behavior or a client action",
+  "error client-actions/start-retitle.md: missing header field 'name'",
+  "error client-actions/start-retitle.md: name '' doesn't match the file name",
+  "error client-actions/start-retitle.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action '' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: drop last header line": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: class wrong": [
+  "error client-actions/start-retitle.md: class must be one of ['do', 'prepare', 'show']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: status wrong": [
+  "error client-actions/start-retitle.md: status must be one of ['firm', 'retired', 'rough']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: status retired": [
+  "error client-actions/start-retitle.md: a retired client action must say what replaced it",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: form zero": [
+  "error behaviors/coverage/phone.md: start-retitle: form 1 is newer than the record (form 0)",
+  "error client-actions/start-retitle.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: form text": [
+  "error behaviors/coverage/phone.md: start-retitle: form 1 is newer than the record (form 0)",
+  "error client-actions/start-retitle.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: operations not a list": [
+  "error client-actions/start-retitle.md: operations must be a list: [a, b]",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: operations ghost": [
+  "error client-actions/start-retitle.md: operation 'fly-away' is not in the operation list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: behaviors ghost": [
+  "error client-actions/start-retitle.md: behavior 'B-9999' is not in the behavior list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: behaviors empty": [
+  "error client-actions/start-retitle.md: a client action must name at least one behavior it carries out",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: applies-to ghost ui": [
+  "error behaviors/coverage/phone.md: start-retitle doesn't apply to phone",
+  "error client-actions/start-retitle.md: applies-to names 'watch', which is not a UI in operbe.md",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: replaced-by set": [
+  "error client-actions/start-retitle.md: replaced-by 'B-0001' is not a client action",
+  "error client-actions/start-retitle.md: replaced-by is only for a retired client action",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: show-because": [
+  "error client-actions/start-retitle.md: 'show-because' is only for a show that lists a change",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: local yes": [
+  "error client-actions/start-retitle.md: 'local: yes' is only for a do",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: class show": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: class do": [
+  "error client-actions/start-retitle.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: available-when empty": [
+  "error client-actions/start-retitle.md: available-when is empty; write 'always' if there is no condition",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: drop first section": [
+  "error client-actions/start-retitle.md: Inputs lists 'conversation', which is not in the sentence",
+  "error client-actions/start-retitle.md: Inputs lists 'text', which is not in the sentence",
+  "error client-actions/start-retitle.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: empty first section": [
+  "error client-actions/start-retitle.md: Inputs lists 'conversation', which is not in the sentence",
+  "error client-actions/start-retitle.md: Inputs lists 'text', which is not in the sentence",
+  "error client-actions/start-retitle.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: extra section": [
+  "error client-actions/start-retitle.md: section 'Notes' is not allowed",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: sections swapped": [
+  "error client-actions/start-retitle.md: sections are out of order",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: hidden input": [
+  "error client-actions/start-retitle.md: input '{extra}' in the sentence has no line under Inputs",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: stated input": [
+  "error client-actions/start-retitle.md: Inputs lists 'ghost', which is not in the sentence",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: odd result": [
+  "error client-actions/start-retitle.md: result 'maybe' must be one of ['done', 'refused', 'started', 'unknown', 'waiting']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: no done": [
+  "error client-actions/start-retitle.md: Result must say what 'done' reports",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: bad name": [
+  "error behaviors/coverage/phone.md: start-retitle is not a behavior or a client action",
+  "error client-actions/start-retitle.md: name 'Archive' doesn't match the file name",
+  "error client-actions/start-retitle.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action 'Archive' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: duplicate name": [
+  "error behaviors/coverage/phone.md: start-retitle is not a behavior or a client action",
+  "error client-actions/start-retitle.md: name 'Conversation list' doesn't match the file name",
+  "error client-actions/start-retitle.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action 'Conversation list' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: drop first header line": [
+  "error behaviors/coverage/desktop.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: : a coverage line has four cells: id, value, form, note",
+  "error behaviors/coverage/phone.md: unarchive-conversation is not a behavior or a client action",
+  "error client-actions/unarchive-conversation.md: missing header field 'name'",
+  "error client-actions/unarchive-conversation.md: name '' doesn't match the file name",
+  "error client-actions/unarchive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action '' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action '' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: drop last header line": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: class wrong": [
+  "error client-actions/unarchive-conversation.md: class must be one of ['do', 'prepare', 'show']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: status wrong": [
+  "error client-actions/unarchive-conversation.md: status must be one of ['firm', 'retired', 'rough']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)"
+ ],
+ "client-actions/unarchive-conversation.md: status retired": [
+  "error client-actions/unarchive-conversation.md: a retired client action must say what replaced it",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)"
+ ],
+ "client-actions/unarchive-conversation.md: form zero": [
+  "error behaviors/coverage/phone.md: unarchive-conversation: form 1 is newer than the record (form 0)",
+  "error client-actions/unarchive-conversation.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: form text": [
+  "error behaviors/coverage/phone.md: unarchive-conversation: form 1 is newer than the record (form 0)",
+  "error client-actions/unarchive-conversation.md: form must be a whole number, 1 or more",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: operations not a list": [
+  "error client-actions/unarchive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/unarchive-conversation.md: operations must be a list: [a, b]",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: operations ghost": [
+  "error client-actions/unarchive-conversation.md: operation 'fly-away' is not in the operation list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: behaviors ghost": [
+  "error client-actions/unarchive-conversation.md: behavior 'B-9999' is not in the behavior list",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: behaviors empty": [
+  "error client-actions/unarchive-conversation.md: a client action must name at least one behavior it carries out",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: applies-to ghost ui": [
+  "error behaviors/coverage/phone.md: unarchive-conversation doesn't apply to phone",
+  "error client-actions/unarchive-conversation.md: applies-to names 'watch', which is not a UI in operbe.md",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)"
+ ],
+ "client-actions/unarchive-conversation.md: applies-to phone": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)"
+ ],
+ "client-actions/unarchive-conversation.md: replaced-by set": [
+  "error client-actions/unarchive-conversation.md: replaced-by 'B-0001' is not a client action",
+  "error client-actions/unarchive-conversation.md: replaced-by is only for a retired client action",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: show-because": [
+  "error client-actions/unarchive-conversation.md: 'show-because' is only for a show that lists a change",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: class show": [
+  "error client-actions/unarchive-conversation.md: a show may send only queries, but lists ['unarchive-conversation']; if the project decided this change is already agreed to, say why in 'show-because'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: class prepare": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built",
+  "gap client-actions/unarchive-conversation.md: a prepare that lists ['unarchive-conversation']; make sure nobody else can see or is bound by what it sends"
+ ],
+ "client-actions/unarchive-conversation.md: available-when empty": [
+  "error client-actions/unarchive-conversation.md: available-when is empty; write 'always' if there is no condition",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: drop first section": [
+  "error client-actions/unarchive-conversation.md: Inputs lists 'conversation', which is not in the sentence",
+  "error client-actions/unarchive-conversation.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: empty first section": [
+  "error client-actions/unarchive-conversation.md: Inputs lists 'conversation', which is not in the sentence",
+  "error client-actions/unarchive-conversation.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: extra section": [
+  "error client-actions/unarchive-conversation.md: section 'Notes' is not allowed",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: sections swapped": [
+  "error client-actions/unarchive-conversation.md: sections are out of order",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: hidden input": [
+  "error client-actions/unarchive-conversation.md: input '{extra}' in the sentence has no line under Inputs",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: stated input": [
+  "error client-actions/unarchive-conversation.md: Inputs lists 'ghost', which is not in the sentence",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: odd result": [
+  "error client-actions/unarchive-conversation.md: result 'maybe' must be one of ['done', 'refused', 'started', 'unknown', 'waiting']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: no done": [
+  "error client-actions/unarchive-conversation.md: Result must say what 'done' reports",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: bad name": [
+  "error behaviors/coverage/phone.md: unarchive-conversation is not a behavior or a client action",
+  "error client-actions/unarchive-conversation.md: name 'Archive' doesn't match the file name",
+  "error client-actions/unarchive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'Archive' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action 'Archive' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: duplicate name": [
+  "error behaviors/coverage/phone.md: unarchive-conversation is not a behavior or a client action",
+  "error client-actions/unarchive-conversation.md: name 'Conversation list' doesn't match the file name",
+  "error client-actions/unarchive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'Conversation list' is firm and not yet built",
+  "gap behaviors/coverage/phone.md: client action 'Conversation list' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: drop first header line": [
+  "error behaviors/B-0001.md: operation 'archive-conversation' is not in the operation list",
+  "error behaviors/B-0002.md: operation 'archive-conversation' is not in the operation list",
+  "error client-actions/archive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/archive-conversation.md: operation 'archive-conversation' is not in the operation list",
+  "error operations/archive-conversation.md: missing header field 'name'",
+  "error operations/archive-conversation.md: name '' doesn't match the file name",
+  "error operations/archive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "error operations/unarchive-conversation.md: taken-back-by 'archive-conversation' is not an operation",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: drop last header line": [
+  "error operations/archive-conversation.md: many-at-once must be one of ['all-or-nothing', 'none', 'per-item']",
+  "error operations/archive-conversation.md: missing header field 'many-at-once'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: class wrong": [
+  "error client-actions/archive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error operations/archive-conversation.md: class must be one of ['change', 'query', 'signal']",
+  "error operations/archive-conversation.md: only a change can be named-because",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: risk wrong": [
+  "error operations/archive-conversation.md: risk must be one of ['changes', 'changes-rights', 'destroys', 'reads']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: risk reads": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: safe-to-repeat maybe": [
+  "error operations/archive-conversation.md: safe-to-repeat must be yes or no",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: taken-back-by ghost": [
+  "error operations/archive-conversation.md: taken-back-by 'unmake-ghost' is not an operation",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: named-because odd": [
+  "error operations/archive-conversation.md: named-because must be empty or one of ['different-right', 'intent', 'restricted-state', 'side-effect', 'together']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: many-at-once odd": [
+  "error operations/archive-conversation.md: many-at-once must be one of ['all-or-nothing', 'none', 'per-item']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: drop first section": [
+  "error operations/archive-conversation.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: empty first section": [
+  "error operations/archive-conversation.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: extra section": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: sections swapped": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: hidden input": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: bad name": [
+  "error behaviors/B-0001.md: operation 'archive-conversation' is not in the operation list",
+  "error behaviors/B-0002.md: operation 'archive-conversation' is not in the operation list",
+  "error client-actions/archive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/archive-conversation.md: operation 'archive-conversation' is not in the operation list",
+  "error operations/archive-conversation.md: name 'Archive' doesn't match the file name",
+  "error operations/archive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "error operations/unarchive-conversation.md: taken-back-by 'archive-conversation' is not an operation",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: duplicate name": [
+  "error behaviors/B-0001.md: operation 'archive-conversation' is not in the operation list",
+  "error behaviors/B-0002.md: operation 'archive-conversation' is not in the operation list",
+  "error client-actions/archive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/archive-conversation.md: operation 'archive-conversation' is not in the operation list",
+  "error operations/archive-conversation.md: name 'Conversation list' doesn't match the file name",
+  "error operations/archive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "error operations/unarchive-conversation.md: taken-back-by 'archive-conversation' is not an operation",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: drop first header line": [
+  "error behaviors/B-0001.md: operation 'list-conversations' is not in the operation list",
+  "error behaviors/B-0005.md: operation 'list-conversations' is not in the operation list",
+  "error client-actions/show-conversations.md: operation 'list-conversations' is not in the operation list",
+  "error operations/list-conversations.md: missing header field 'name'",
+  "error operations/list-conversations.md: name '' doesn't match the file name",
+  "error operations/list-conversations.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: drop last header line": [
+  "error operations/list-conversations.md: many-at-once must be one of ['all-or-nothing', 'none', 'per-item']",
+  "error operations/list-conversations.md: missing header field 'many-at-once'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: class wrong": [
+  "error operations/list-conversations.md: class must be one of ['change', 'query', 'signal']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: risk wrong": [
+  "error operations/list-conversations.md: a query's risk is always 'reads'",
+  "error operations/list-conversations.md: risk must be one of ['changes', 'changes-rights', 'destroys', 'reads']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: safe-to-repeat maybe": [
+  "error operations/list-conversations.md: safe-to-repeat must be yes or no",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: taken-back-by ghost": [
+  "error operations/list-conversations.md: taken-back-by 'unmake-ghost' is not an operation",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: named-because odd": [
+  "error operations/list-conversations.md: named-because must be empty or one of ['different-right', 'intent', 'restricted-state', 'side-effect', 'together']",
+  "error operations/list-conversations.md: only a change can be named-because",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: many-at-once odd": [
+  "error operations/list-conversations.md: many-at-once must be one of ['all-or-nothing', 'none', 'per-item']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: drop first section": [
+  "error operations/list-conversations.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: empty first section": [
+  "error operations/list-conversations.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: extra section": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: sections swapped": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: hidden input": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: bad name": [
+  "error behaviors/B-0001.md: operation 'list-conversations' is not in the operation list",
+  "error behaviors/B-0005.md: operation 'list-conversations' is not in the operation list",
+  "error client-actions/show-conversations.md: operation 'list-conversations' is not in the operation list",
+  "error operations/list-conversations.md: name 'Archive' doesn't match the file name",
+  "error operations/list-conversations.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: duplicate name": [
+  "error behaviors/B-0001.md: operation 'list-conversations' is not in the operation list",
+  "error behaviors/B-0005.md: operation 'list-conversations' is not in the operation list",
+  "error client-actions/show-conversations.md: operation 'list-conversations' is not in the operation list",
+  "error operations/list-conversations.md: name 'Conversation list' doesn't match the file name",
+  "error operations/list-conversations.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: drop first header line": [
+  "error behaviors/B-0004.md: operation 'set-conversation-title' is not in the operation list",
+  "error operations/set-conversation-title.md: missing header field 'name'",
+  "error operations/set-conversation-title.md: name '' doesn't match the file name",
+  "error operations/set-conversation-title.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: drop last header line": [
+  "error operations/set-conversation-title.md: many-at-once must be one of ['all-or-nothing', 'none', 'per-item']",
+  "error operations/set-conversation-title.md: missing header field 'many-at-once'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: class wrong": [
+  "error operations/set-conversation-title.md: class must be one of ['change', 'query', 'signal']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: risk wrong": [
+  "error operations/set-conversation-title.md: risk must be one of ['changes', 'changes-rights', 'destroys', 'reads']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: risk reads": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: safe-to-repeat maybe": [
+  "error operations/set-conversation-title.md: safe-to-repeat must be yes or no",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: taken-back-by ghost": [
+  "error operations/set-conversation-title.md: taken-back-by 'unmake-ghost' is not an operation",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: named-because odd": [
+  "error operations/set-conversation-title.md: named-because must be empty or one of ['different-right', 'intent', 'restricted-state', 'side-effect', 'together']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: many-at-once odd": [
+  "error operations/set-conversation-title.md: many-at-once must be one of ['all-or-nothing', 'none', 'per-item']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: drop first section": [
+  "error operations/set-conversation-title.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: empty first section": [
+  "error operations/set-conversation-title.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: extra section": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: sections swapped": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: hidden input": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: bad name": [
+  "error behaviors/B-0004.md: operation 'set-conversation-title' is not in the operation list",
+  "error operations/set-conversation-title.md: name 'Archive' doesn't match the file name",
+  "error operations/set-conversation-title.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: duplicate name": [
+  "error behaviors/B-0004.md: operation 'set-conversation-title' is not in the operation list",
+  "error operations/set-conversation-title.md: name 'Conversation list' doesn't match the file name",
+  "error operations/set-conversation-title.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: drop first header line": [
+  "error behaviors/B-0001.md: operation 'unarchive-conversation' is not in the operation list",
+  "error client-actions/unarchive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/unarchive-conversation.md: operation 'unarchive-conversation' is not in the operation list",
+  "error operations/archive-conversation.md: taken-back-by 'unarchive-conversation' is not an operation",
+  "error operations/unarchive-conversation.md: missing header field 'name'",
+  "error operations/unarchive-conversation.md: name '' doesn't match the file name",
+  "error operations/unarchive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: drop last header line": [
+  "error operations/unarchive-conversation.md: many-at-once must be one of ['all-or-nothing', 'none', 'per-item']",
+  "error operations/unarchive-conversation.md: missing header field 'many-at-once'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: class wrong": [
+  "error client-actions/unarchive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error operations/unarchive-conversation.md: class must be one of ['change', 'query', 'signal']",
+  "error operations/unarchive-conversation.md: only a change can be named-because",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: risk wrong": [
+  "error operations/unarchive-conversation.md: risk must be one of ['changes', 'changes-rights', 'destroys', 'reads']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: risk reads": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: safe-to-repeat maybe": [
+  "error operations/unarchive-conversation.md: safe-to-repeat must be yes or no",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: taken-back-by ghost": [
+  "error operations/unarchive-conversation.md: taken-back-by 'unmake-ghost' is not an operation",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: named-because odd": [
+  "error operations/unarchive-conversation.md: named-because must be empty or one of ['different-right', 'intent', 'restricted-state', 'side-effect', 'together']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: many-at-once odd": [
+  "error operations/unarchive-conversation.md: many-at-once must be one of ['all-or-nothing', 'none', 'per-item']",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: drop first section": [
+  "error operations/unarchive-conversation.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: empty first section": [
+  "error operations/unarchive-conversation.md: missing or empty section 'Sentence'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: extra section": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: sections swapped": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: hidden input": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: bad name": [
+  "error behaviors/B-0001.md: operation 'unarchive-conversation' is not in the operation list",
+  "error client-actions/unarchive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/unarchive-conversation.md: operation 'unarchive-conversation' is not in the operation list",
+  "error operations/archive-conversation.md: taken-back-by 'unarchive-conversation' is not an operation",
+  "error operations/unarchive-conversation.md: name 'Archive' doesn't match the file name",
+  "error operations/unarchive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: duplicate name": [
+  "error behaviors/B-0001.md: operation 'unarchive-conversation' is not in the operation list",
+  "error client-actions/unarchive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/unarchive-conversation.md: operation 'unarchive-conversation' is not in the operation list",
+  "error operations/archive-conversation.md: taken-back-by 'unarchive-conversation' is not an operation",
+  "error operations/unarchive-conversation.md: name 'Conversation list' doesn't match the file name",
+  "error operations/unarchive-conversation.md: name must be lowercase words joined by hyphens: a verb, then the thing",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: drop first header line": [
+  "error operbe.md: missing header field 'operbe'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: drop last header line": [
+  "error behaviors/B-0002.md: applies-to names 'phone', which is not a UI in operbe.md",
+  "error client-actions/start-retitle.md: applies-to names 'phone', which is not a UI in operbe.md",
+  "error operbe.md: missing header field 'uis'"
+ ],
+ "operbe.md: show-because": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: local yes": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: drop first section": [
+  "error operbe.md: missing section 'Decisions'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: empty first section": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: extra section": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: sections swapped": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: coverage ghost": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: profile no decisions": [
+  "error operbe.md: missing section 'Decisions'",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: profile ghost folder": [
+  "error behaviors/B-0001.md: operation 'archive-conversation' is not in the operation list",
+  "error behaviors/B-0001.md: operation 'list-conversations' is not in the operation list",
+  "error behaviors/B-0001.md: operation 'unarchive-conversation' is not in the operation list",
+  "error behaviors/B-0002.md: operation 'archive-conversation' is not in the operation list",
+  "error behaviors/B-0004.md: operation 'set-conversation-title' is not in the operation list",
+  "error behaviors/B-0005.md: operation 'list-conversations' is not in the operation list",
+  "error client-actions/archive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/archive-conversation.md: operation 'archive-conversation' is not in the operation list",
+  "error client-actions/show-conversations.md: operation 'list-conversations' is not in the operation list",
+  "error client-actions/unarchive-conversation.md: a do must list at least one operation that is a change or a signal, or say 'local: yes'",
+  "error client-actions/unarchive-conversation.md: operation 'unarchive-conversation' is not in the operation list",
+  "error operbe.md: the folder 'ops' it names does not exist",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operbe.md: profile empty client-actions": [
+  "error operbe.md: client-actions is empty; name the folder, or remove the line",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)"
+ ],
+ "operbe.md: profile same folder": [
+  "error operbe.md: client-actions must be a folder of its own",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)"
+ ],
+ "operbe.md: profile no client-actions": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)"
+ ],
+ "operbe.md: profile declares mycelium": [
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0001.md: renamed": [
+  "error behaviors/B-0777.md: id 'B-0001' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0002.md: renamed": [
+  "error behaviors/B-0777.md: id 'B-0002' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0003.md: renamed": [
+  "error behaviors/B-0777.md: id 'B-0003' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0004.md: renamed": [
+  "error behaviors/B-0777.md: id 'B-0004' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "behaviors/B-0005.md: renamed": [
+  "error behaviors/B-0777.md: id 'B-0005' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/archive-conversation.md: renamed": [
+  "error client-actions/renamed-thing.md: name 'archive-conversation' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/show-conversations.md: renamed": [
+  "error client-actions/renamed-thing.md: name 'show-conversations' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/start-retitle.md: renamed": [
+  "error client-actions/renamed-thing.md: name 'start-retitle' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "client-actions/unarchive-conversation.md: renamed": [
+  "error client-actions/renamed-thing.md: name 'unarchive-conversation' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/archive-conversation.md: renamed": [
+  "error operations/renamed-thing.md: name 'archive-conversation' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/list-conversations.md: renamed": [
+  "error operations/renamed-thing.md: name 'list-conversations' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/set-conversation-title.md: renamed": [
+  "error operations/renamed-thing.md: name 'set-conversation-title' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ],
+ "operations/unarchive-conversation.md: renamed": [
+  "error operations/renamed-thing.md: name 'unarchive-conversation' doesn't match the file name",
+  "gap behaviors/coverage/desktop.md: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)",
+  "gap behaviors/coverage/desktop.md: client action 'unarchive-conversation' is firm and not yet built"
+ ]
+}

@@ -1,10 +1,10 @@
-// Parity: v1's check against operbe 0.2's check.py, on real projects and on broken copies of the
-// example. For every rule the two share, both must report the same findings (order aside).
-// Rules new in v1 (the grammar traps, unknown fields) are left out of the comparison.
-// Run: node test/parity.ts [more project roots]   (after build; needs python3)
+// Parity: v1's check against operbe 0.2's check.py, on the example and on broken copies of it.
+// For every rule the two share, both must report the same findings (order aside). Rules new in v1
+// (the grammar traps, unknown fields) are left out of the comparison.
 //
-// ponytail: check.py is the oracle while it still ships in skills/. When it goes, freeze its
-// output for these worlds into a fixture first, or this check loses its reference.
+// check.py left the skill in v1. Its output for every world is frozen in
+// test/fixtures/parity-0.2.json, made with `node test/parity.ts --freeze <path to check.py>`
+// (from git history: `git show 885f99a:skills/operbe/scripts/check.py`). Run: node test/parity.ts
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -13,15 +13,18 @@ import { fileURLToPath } from "node:url";
 import { check, folderSource, read } from "../dist/index.js";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
-const py = join(repo, "skills/operbe/scripts/check.py"), example = join(repo, "skills/operbe/example");
+const example = join(repo, "conformance/describe/example/project");
+const fixture = join(repo, "test/fixtures/parity-0.2.json");
+const freeze = process.argv.indexOf("--freeze"), py = freeze >= 0 ? process.argv[freeze + 1] : null;
+const frozen: Record<string, string[]> = py ? {} : JSON.parse(readFileSync(fixture, "utf8"));
 const V1_ONLY = new Set(["operbe/unknown-field", "operbe/comment-cuts-value", "operbe/header-line", "operbe/duplicate-key",
   "operbe/list-syntax", "operbe/quoted-value", "operbe/not-nfc", "operbe/duplicate-section", "operbe/no-profile",
   "operbe/version", "operbe/query-repeat", "operbe/undeclared-field", "operbe/declaration"]);
 
 // check.py's lines in v1's terms: "level file: message". It prefixed some gaps with a UI's name or
 // "client actions" instead of a file; v1 names the coverage file or the behavior's file.
-function old(root: string): string[] {
-  const r = spawnSync("python3", [py, root], { encoding: "utf8" });
+function runOld(root: string): string[] {
+  const r = spawnSync("python3", [py!, root], { encoding: "utf8" });
   const behDir = /^behaviors: *(\S+)/m.exec(readFileSync(join(root, "operbe.md"), "utf8"))?.[1] ?? "behaviors";
   const uis = /^uis: *\[(.*)\]/m.exec(readFileSync(join(root, "operbe.md"), "utf8"))?.[1].split(",").map((x) => x.trim()) ?? [];
   return (r.stdout + r.stderr).split("\n").flatMap((l) => {
@@ -39,7 +42,9 @@ const now = (root: string) => check(read(folderSource(root))).filter((f) => !V1_
 
 let same = 0, differ = 0;
 function compare(label: string, root: string) {
-  const a = old(root), b = now(root);
+  if (py) { frozen[label] = runOld(root); return same++; }
+  const a = frozen[label], b = now(root);
+  if (!a) { differ++; return console.log(`NO FROZEN OUTPUT for ${label}`); }
   if (JSON.stringify(a) === JSON.stringify(b)) return same++;
   differ++;
   console.log(`DIFFERS ${label}`);
@@ -47,8 +52,7 @@ function compare(label: string, root: string) {
   for (const x of b.filter((x) => !a.includes(x))) console.log(`  only v1:       ${x}`);
 }
 
-const projects = [example, ...process.argv.slice(2)];
-for (const p of projects) compare(p, p);
+compare("example", example);
 
 // Broken copies: one file of the example, one edit each. An edit returns the broken text, or null to skip.
 const edits: Record<string, (t: string) => string | null> = {
@@ -126,5 +130,6 @@ for (const f of files.filter((f) => /^(operations|client-actions|behaviors\/B-)/
   compare(`${f}: renamed`, d);
   rmSync(d, { recursive: true, force: true });
 }
-console.log(`parity: ${same} same, ${differ} differ (${projects.length} project(s), ${worlds} broken worlds)`);
+if (py) { writeFileSync(fixture, JSON.stringify(frozen, null, 1) + "\n"); console.log(`parity: froze check.py's output for ${worlds + 1} worlds`); process.exit(0); }
+console.log(`parity: ${same} same, ${differ} differ (the example and ${worlds} broken worlds, against check.py's frozen output)`);
 process.exit(differ ? 1 : 0);

@@ -2,7 +2,7 @@
 
 operbe is the operations and behaviors method: a software development method for any project with a server and one or more front ends.
 
-Version 0.2. Everything in it is experimental until it has been proven on two projects.
+Version 1.0.0-rc.1. Everything in it is experimental until it has been proven on two projects.
 
 ## What it is
 
@@ -64,11 +64,15 @@ In Claude Code, install it as a plugin:
 
 In any other agent that reads skills, copy the `skills/operbe` folder into that agent's skills folder.
 
-You can also use operbe with no agent at all. Read the references below, copy the templates into your project, and run the check with Python 3:
+The `operbe` command is on npm (Node.js 22 or later). Agents and people use the same one:
 
 ```
-python3 skills/operbe/scripts/check.py <your project> --write
+npx operbe check <your project>      # the records, checked
+npx operbe index <your project>      # the behavior index and the coverage table
+npx operbe new behavior "Pin a conversation" <your project>
 ```
+
+`npx operbe describe` gives tools everything as one JSON object, and `npx operbe diff` says what changed between two versions and how much it matters. In TypeScript, `import { read, check, describe, diff, reconcile, folderSource } from "operbe"`.
 
 ## What's here
 
@@ -80,7 +84,8 @@ python3 skills/operbe/scripts/check.py <your project> --write
 | In tandem | How the two lists are worked out together, with an example | `skills/operbe/references/tandem.md` |
 | Formats | The exact form of each file | `skills/operbe/references/formats.md` |
 | Adopting | Starting a project, or bringing operbe into one | `skills/operbe/references/adopting.md` |
-| Check | A script that checks the records and builds the tables | `skills/operbe/scripts/check.py` |
+| The command | check, index, new, describe, diff, reconcile, schema | `npx operbe` (`src/`) |
+| Description schema and conformance cases | For tools in other languages | `schema/`, `conformance/` |
 | Example | A small project done this way | `skills/operbe/example/` |
 
 `skills/operbe/SKILL.md` is the short file an AI agent loads. It points the agent to the reference a task needs.

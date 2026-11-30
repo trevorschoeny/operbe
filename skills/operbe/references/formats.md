@@ -1,6 +1,6 @@
 # Formats
 
-*Part of operbe. This is the exact form of every file operbe asks a project to keep. These are the only parts of operbe that a script checks (`scripts/check.py`). Blank copies are in `templates/`.*
+*Part of operbe. This is the exact form of every file operbe asks a project to keep, and of what the `operbe` command reads and prints. These are the only parts of operbe that are checked (`operbe check`). Blank copies are in `templates/`; `operbe new` fills them in.*
 
 ## Contents
 - Where things live
@@ -13,7 +13,6 @@
 - 7. The description
 - 8. Diff
 - 9. The command line
-- 10. Generated files (operbe 0.2)
 
 All files are plain text: a short header between `---` lines, then sections that each start with `## `.
 
@@ -54,10 +53,7 @@ operbe.md                    the project's profile
 operations/<name>.md         one file per operation
 behaviors/<id>.md            one file per behavior
 behaviors/coverage/<ui>.md   one file per UI
-behaviors/INDEX.md           generated
-behaviors/COVERAGE.md        generated
 client-actions/<name>.md     one file per client action (optional list)
-client-actions/INDEX.md      generated
 ```
 
 A project may move the folders; it says where in `operbe.md`.
@@ -379,9 +375,13 @@ Two descriptions of different formats can't be compared.
 
 `operbe diff <a> <b>` compares two sides; each is a description file (`operbe describe`'s output) or a project folder, which it describes. It prints one line per change, `level kind record field: message`, then `2 breaking · 1 warning · 14 info`. `--json` prints `{"from": digest, "to": digest, "changes": [...]}`. `--fail-on breaking` exits 1 when there is a breaking change, `--fail-on warning` when there is a breaking change or a warning; without it, diff exits 0. A side that isn't a description, or two different formats, exits 2.
 
-**`--at <rev>`** (`check`, `describe`, and `diff`, where each `--at` is one side) reads the project as it was at a jj revision instead of from the folder. It needs jj on PATH and a jj repo (for a git repo: `jj git init --colocate`); the project may be a subfolder of the repo. The revision must name exactly one commit. It never touches the working copy (`--ignore-working-copy`), so it writes no jj operation. A file with a conflict at that revision is an error, `operbe/conflict`. The output is exactly what the same command prints for a plain checkout of that commit; the jj ids go beside it: to stderr (`operbe: --at main is commit …, change …`), and in `diff --json` as `at.from` and `at.to`. They never go into the description. For `diff`, `--at` sides read the project at `--root` (default: the current folder). jj missing, not a jj repo, or a revision naming no commit or several: exit 2.
+**`--at <rev>`** (`check`, `describe`, `index`, and `diff`, where each `--at` is one side) reads the project as it was at a jj revision instead of from the folder. It needs jj on PATH and a jj repo (for a git repo: `jj git init --colocate`); the project may be a subfolder of the repo. The revision must name exactly one commit. It never touches the working copy (`--ignore-working-copy`), so it writes no jj operation. A file with a conflict at that revision is an error, `operbe/conflict`. The output is exactly what the same command prints for a plain checkout of that commit; the jj ids go beside it: to stderr (`operbe: --at main is commit …, change …`), and in `diff --json` as `at.from` and `at.to`. They never go into the description. For `diff`, `--at` sides read the project at `--root` (default: the current folder). jj missing, not a jj repo, or a revision naming no commit or several: exit 2.
 
 In TypeScript, `import { jjSource } from "operbe/jj"` gives `{source, commit, change, findings}` for a revision. The core (`operbe`) never loads it, so it never needs jj.
+
+`operbe index [root]` prints the behavior index (id, name, status, form), the coverage table (behavior by UI) and, where the project keeps client actions, the client action index (name, class, status, behaviors, each UI). They are never committed: a project from operbe 0.2 deletes its `behaviors/INDEX.md`, `behaviors/COVERAGE.md` and `client-actions/INDEX.md`.
+
+`operbe new operation|client-action <name> [root]` and `operbe new behavior "<behavior name>" [root]` write a record from its template into the folder the profile names. A behavior gets the next free `B-` number in this working copy; if a parallel change took the same number, the merge conflicts and the one not yet merged is renumbered (an id isn't published until it lands). It refuses a name that is taken or malformed (exit 2).
 
 `operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|->` compares the records with the names the code has. The names are a JSON array of strings or one per line; `-` reads them from standard input. A record answers for the names its `--via` field lists (`chugg.op: room.send`), or else for its own name. Client actions need `--ui`, and only those that apply to that UI and aren't retired take part. Names are compared exactly: `*.archive` is a name, not a pattern.
 
@@ -393,7 +393,3 @@ In TypeScript, `import { jjSource } from "operbe/jj"` gives `{source, commit, ch
 | `operbe/reconcile-unbuilt` | gap | a record no name in the code matches |
 
 It prints the same way as `check`, with `--json` too; the summary has no status counts.
-
-## 10. Generated files (operbe 0.2)
-
-`check.py --write` produces `behaviors/INDEX.md` (every behavior: id, name, status, form), `behaviors/COVERAGE.md` (behavior by UI) and, where the project keeps client actions, `client-actions/INDEX.md` (every action: name, class, status, behaviors, and each UI). Never edit them by hand.

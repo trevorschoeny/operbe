@@ -17,3 +17,4 @@ export { jcs } from "./jcs.ts";
 export { VERSION } from "./version.ts";
 export type { Change, Level } from "./diff.ts";
 export { diff, diffSummary } from "./diff.ts";
+export { renderIndex } from "./indexes.ts";

@@ -1,9 +1,9 @@
 ---
 name: operbe
 description: The operations and behaviors method (operbe) for projects with a server and front ends (UI, MCP, command line, API). Use when a project has an operbe.md file or the user asks to use operbe. Covers adding, sizing or reviewing an operation (a server call or API endpoint, anything that crosses the server membrane), writing or changing a behavior (a UI spec item, anything the designer wants to hold true in a UI), adding a client action (a command a palette, a shortcut or an assistant can ask a UI to run) in an operbe project, building or checking a UI against the behavior list and its coverage, and adopting operbe in a project.
-compatibility: The check script needs python3 (standard library only).
+compatibility: The operbe command needs Node.js 22 or later (npx operbe). --at also needs jj.
 metadata:
-  version: "0.2"
+  version: "1"
 ---
 
 # operbe
@@ -39,7 +39,7 @@ Read what the task needs and leave the rest. `example/` is a small project done 
 
 ## While you work
 
-- Work from one record at a time, plus the index. Don't load the whole list.
+- Work from one record at a time, plus the index (`npx operbe index`). Don't load the whole list.
 - When you change what a UI does, update the behavior record and that UI's coverage line in the same change.
 - If a UI does something the designer would care about and it isn't on the list, stop and raise it. Don't add or remove it yourself.
 - Behaviors belong to the designer. Propose a change to a statement; don't rewrite one to match what was built.
@@ -47,14 +47,23 @@ Read what the task needs and leave the rest. `example/` is a small project done 
 - Don't add a client action of class `do` without asking. Propose it.
 - If a feature needs something the designer didn't ask for (a way to take an action back, say), ask before adding it.
 
+## The operbe command
+
+Run it from the project root (the folder with `operbe.md`), or give the root as the last argument.
+
+| To | Run |
+|---|---|
+| see the behavior index, the coverage table and the client action index | `npx operbe index` |
+| start a new record from its template (a behavior gets the next free id) | `npx operbe new behavior "<name>"`, `npx operbe new operation <name>`, `npx operbe new client-action <name>` |
+| check the records | `npx operbe check` |
+| see what changed between two versions, and how much it matters | `npx operbe diff --at main --at @` (jj), or `npx operbe diff <a> <b>` for two folders |
+| compare the records with the names the code has | `npx operbe reconcile --kind operation --names <file>` |
+| get everything as JSON, for a tool | `npx operbe describe` |
+
+Never write an index or a coverage table into the project: `operbe index` prints them when needed. Exit codes and output are in `references/formats.md`, "The command line".
+
 ## Before you finish
 
-Run the check script (run it, don't read it) and fix every error it reports:
+Run `npx operbe check` (run it, don't read it) and fix every error it reports.
 
-```
-python3 ${CLAUDE_SKILL_DIR}/scripts/check.py <project root>
-```
-
-Outside Claude Code, `${CLAUDE_SKILL_DIR}` is the folder this file was loaded from.
-
-Lines marked `gap` are information: a behavior or a client action some UI hasn't built yet, a UI that differs from a record, or a behavior that sends a change and has no client action. They don't fail the check. Add `--write` to rebuild the behavior index, the coverage table and the client action index.
+Lines marked `gap` are information: a behavior or a client action some UI hasn't built yet, a UI that differs from a record, or a behavior that sends a change and has no client action. They don't fail the check.

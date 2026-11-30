@@ -12,7 +12,10 @@ import { check, counts, summary } from "./check.ts";
 import { bodyBytes, describe, type Description } from "./describe.ts";
 import { diff, diffSummary, type Change } from "./diff.ts";
 import { formatFinding, sortFindings, type Finding } from "./findings.ts";
+import { renderIndex } from "./indexes.ts";
 import { jcs } from "./jcs.ts";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { read, type Model } from "./read.ts";
 import { reconcile } from "./reconcile.ts";
 import { folderSource } from "./source.ts";
@@ -22,6 +25,9 @@ const USAGE = `usage: operbe check [root] [--at <rev>] [--json]
        operbe diff <side> <side> [--root <root>] [--fail-on breaking|warning] [--json]
              a side is a description file, a project folder, or --at <rev> (the project at --root, default .)
        operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|-> [--json]
+       operbe index [root] [--at <rev>]
+       operbe new operation|client-action <name> [root]
+       operbe new behavior "<behavior name>" [root]
        operbe schema`;
 // Usage mistakes print the usage; trouble with a file, jj or a revision prints only what went wrong.
 const fail = (msg: string, usage = true): never => { console.error(usage ? `${msg}\n${USAGE}` : `operbe: ${msg}`); process.exit(2); };
@@ -33,6 +39,8 @@ const OPTIONS: Record<string, { flags: string[]; values: string[] }> = {
   diff: { flags: ["--json"], values: ["--fail-on", "--root", "--at"] },
   reconcile: { flags: ["--json"], values: ["--kind", "--ui", "--via", "--names"] },
   schema: { flags: [], values: [] },
+  index: { flags: [], values: ["--at"] },
+  new: { flags: [], values: [] },
 };
 const [cmd, ...args] = process.argv.slice(2);
 const allowed = OPTIONS[cmd ?? ""] ?? fail(cmd ? `unknown command '${cmd}'` : "no command");
@@ -50,7 +58,8 @@ for (let i = 0; i < args.length; i++) {
   }
   else fail(`unknown option '${a}'`);
 }
-if (cmd === "diff" ? sides.length !== 2 : positional.length > 1) fail(cmd === "diff" ? "diff takes two sides" : "one project root at most");
+const most = cmd === "new" ? 3 : 1;
+if (cmd === "diff" ? sides.length !== 2 : positional.length > most) fail(cmd === "diff" ? "diff takes two sides" : "one project root at most");
 
 // The project, from its folder or (with --at) from a jj revision. jj is loaded only here, so the
 // core and every command without --at run where jj isn't installed.
@@ -69,6 +78,42 @@ const tellAt = (l: Loaded) => { if (l.at) console.error(`operbe: --at ${l.at.rev
 const findingsOf = (l: Loaded) => [...l.findings, ...check(l.model)];
 
 if (cmd === "schema") process.stdout.write(readFileSync(new URL("../schema/description.schema.json", import.meta.url), "utf8"));
+
+// index: the behavior index, the coverage table and the client action index, printed (never committed).
+else if (cmd === "index") {
+  const l = await load(positional[0] ?? ".", values["--at"]);
+  tellAt(l);
+  process.stdout.write(renderIndex(l.model));
+}
+
+// new: a record from the template, in the folder the profile names. A behavior gets the next free
+// B- number in this working copy; if a parallel change took the same number, the merge conflicts
+// and the one not yet merged is renumbered.
+else if (cmd === "new") {
+  const [kind, name, root = "."] = positional;
+  if (kind !== "operation" && kind !== "behavior" && kind !== "client-action") fail("new makes an operation, a behavior or a client-action");
+  if (!name) fail(`new ${kind} needs a name`);
+  if (kind !== "behavior" && !/^[a-z0-9]+(-[a-z0-9]+)+$/.test(name)) fail(`'${name}': a name is lowercase words joined by hyphens, a verb then the thing`, false);
+  const m = read(folderSource(root));
+  if (!m.profile) fail(`${root} has no operbe.md`, false);
+  const folder = kind === "operation" ? m.folders.operations : kind === "behavior" ? m.folders.behaviors : m.folders.clientActions;
+  if (!folder) fail("this project keeps no client actions (operbe.md has no client-actions line)", false);
+  let template = readFileSync(new URL(`../skills/operbe/templates/${kind}.md`, import.meta.url), "utf8");
+  let stem = name;
+  if (kind === "behavior") {
+    if (m.behaviors.some((r) => r.fields.name?.value === name)) fail(`a behavior is already named '${name}'`, false);
+    // The next number, at least four digits like the ones already there.
+    const nums = m.behaviors.map((r) => r.stem.match(/^B-(\d+)$/)?.[1]).filter((x): x is string => !!x);
+    const next = String(Math.max(0, ...nums.map(Number)) + 1).padStart(Math.max(4, ...nums.map((x) => x.length)), "0");
+    stem = `B-${next}`;
+    template = template.replace(/^id:.*$/m, `id: ${stem}`).replace(/^name:.*$/m, `name: ${name}`);
+  } else template = template.replace(/^name:.*$/m, `name: ${name}`);
+  const file = join(root, folder!, `${stem}.md`);
+  if (existsSync(file)) fail(`${file} already exists`, false);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, template);
+  console.log(file);
+}
 
 // describe: prints the description and exits 0 even when it holds errors; check is what fails.
 //   default   the description as JCS (one line, canonical)
