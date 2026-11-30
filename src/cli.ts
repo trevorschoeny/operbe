@@ -21,4 +21,5 @@ const m = read(folderSource(roots[0] ?? "."));
 const findings = sortFindings(check(m)), c = counts(m, findings);
 if (flags.includes("--json")) console.log(JSON.stringify({ findings, counts: c }, null, 2));
 else { for (const f of findings) console.log(formatFinding(f)); console.log(summary(c)); }
-process.exit(c.errors ? 1 : 0);
+// exitCode, not exit(): exit() would cut off output still queued for a pipe (anything past 64 KB).
+process.exitCode = c.errors ? 1 : 0;

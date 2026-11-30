@@ -3,7 +3,7 @@
 // executable, an export that points nowhere). Run: node test/pack.ts (after build).
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,6 +24,16 @@ try {
   assert.equal(json.counts.errors, 0);
   assert.equal(npx("check", dir).status, 1);                                  // no operbe.md: an error, not a crash
   assert.equal(npx("nonsense").status, 2);
+
+  // Big output over a pipe arrives whole (it once stopped at 64 KB).
+  const big = join(dir, "big");
+  mkdirSync(join(big, "operations"), { recursive: true });
+  writeFileSync(join(big, "operbe.md"), "---\noperbe: 1\noperations: operations\nbehaviors: operations\nuis: []\n---\n## Decisions\n## Known deviations\n");
+  for (let i = 0; i < 300; i++) writeFileSync(join(big, "operations", `op-${i}.md`), `---\nname: op-${i}\nclass: odd\n---\n## Sentence\n`);
+  const out = npx("check", big, "--json");
+  assert.ok(out.stdout.length > 65536, `only ${out.stdout.length} bytes`);
+  assert.equal(JSON.parse(out.stdout).counts.errors, JSON.parse(out.stdout).findings.length);
+  assert.equal(out.status, 1);
 
   writeFileSync(join(dir, "use.js"), `import { read, check, folderSource } from "operbe";
     console.log(check(read(folderSource(${JSON.stringify(example)}))).length);`);
