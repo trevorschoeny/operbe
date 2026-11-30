@@ -1,0 +1,481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://operbe.dev/schema/description-1.json",
+  "title": "operbe description, format 1",
+  "description": "What `operbe describe` prints. `body` is hashed (SHA-256 of its RFC 8785 bytes, in `digest`); `derived` and `findings` are not. See formats.md, \"The description\".",
+  "type": "object",
+  "required": [
+    "format",
+    "body",
+    "digest",
+    "derived",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "operbe.description/1"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "operbe": {
+              "type": "string"
+            },
+            "uis": {
+              "$ref": "#/$defs/names"
+            },
+            "architectures": {
+              "$ref": "#/$defs/names"
+            },
+            "sections": {
+              "$ref": "#/$defs/sections"
+            },
+            "ext": {
+              "$ref": "#/$defs/ext"
+            }
+          }
+        },
+        "operations": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/operation"
+          }
+        },
+        "behaviors": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/behavior"
+          }
+        },
+        "client-actions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/client-action"
+          }
+        },
+        "coverage": {
+          "description": "UI -> behavior id or client action name -> its row. A UI with no coverage file is absent.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "value"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "form": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "architectures": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "fields",
+              "diff-rules"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "field",
+                    "on",
+                    "required"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "on": {
+                      "enum": [
+                        "operation",
+                        "behavior",
+                        "client-action"
+                      ]
+                    },
+                    "required": {
+                      "oneOf": [
+                        {
+                          "enum": [
+                            "yes",
+                            "no"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "when",
+                            "is"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "when": {
+                              "type": "string"
+                            },
+                            "is": {
+                              "$ref": "#/$defs/names"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "values": {
+                      "$ref": "#/$defs/names"
+                    }
+                  }
+                }
+              },
+              "diff-rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "field",
+                    "change",
+                    "level"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "change": {
+                      "enum": [
+                        "added",
+                        "removed",
+                        "changed"
+                      ]
+                    },
+                    "level": {
+                      "enum": [
+                        "breaking",
+                        "warning",
+                        "info"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "used-by": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "behaviors": {
+                "$ref": "#/$defs/names"
+              },
+              "client-actions": {
+                "$ref": "#/$defs/names"
+              }
+            }
+          }
+        },
+        "statuses": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/counts"
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/counts"
+          }
+        },
+        "client-actions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "class",
+              "irreversible"
+            ],
+            "properties": {
+              "class": {
+                "type": "string"
+              },
+              "risk": {
+                "enum": [
+                  "reads",
+                  "changes",
+                  "changes-rights",
+                  "destroys"
+                ]
+              },
+              "irreversible": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "level",
+          "file",
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rule": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+          },
+          "level": {
+            "enum": [
+              "error",
+              "gap"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "record": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/names"
+        }
+      ]
+    },
+    "sections": {
+      "description": "In written order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ext": {
+      "description": "Architecture fields as written: `chugg.op` is ext.chugg.op.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/$defs/value"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "common": {
+      "type": "object",
+      "description": "Header values are as written (operbe's checks say whether they are allowed). An empty value is absent.",
+      "properties": {
+        "sections": {
+          "$ref": "#/$defs/sections"
+        },
+        "ext": {
+          "$ref": "#/$defs/ext"
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/common"
+        }
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "effect": {
+          "description": "From class alone: query reads, change changes, signal passes.",
+          "enum": [
+            "reads",
+            "changes",
+            "passes"
+          ]
+        },
+        "named-because": {
+          "type": "string"
+        },
+        "needs": {
+          "type": "string"
+        },
+        "safe-to-repeat": {
+          "type": "string"
+        },
+        "taken-back-by": {
+          "type": "string"
+        },
+        "risk": {
+          "type": "string"
+        },
+        "many-at-once": {
+          "type": "string"
+        }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/common"
+        }
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "form": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "applies-to": {
+          "$ref": "#/$defs/value"
+        },
+        "operations": {
+          "$ref": "#/$defs/value"
+        },
+        "replaced-by": {
+          "type": "string"
+        },
+        "client-actions": {
+          "type": "string"
+        }
+      }
+    },
+    "client-action": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/common"
+        }
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "form": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "behaviors": {
+          "$ref": "#/$defs/value"
+        },
+        "operations": {
+          "$ref": "#/$defs/value"
+        },
+        "show-because": {
+          "type": "string"
+        },
+        "local": {
+          "type": "string"
+        },
+        "available-when": {
+          "type": "string"
+        },
+        "applies-to": {
+          "$ref": "#/$defs/value"
+        },
+        "replaced-by": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

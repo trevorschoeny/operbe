@@ -22,7 +22,7 @@ const B_ID = /^B-\p{Nd}+$/u;
 
 // The unprefixed fields each kind may carry. Unprefixed names are operbe's namespace, so any other
 // is a typo (`aprove:`) or a field that belongs under an architecture's prefix.
-const KNOWN: Record<Rec["kind"], string[]> = {
+export const KNOWN: Record<Rec["kind"], string[]> = {
   "profile": ["operbe", "operations", "behaviors", "client-actions", "uis", "architectures"],
   "operation": ["name", "class", "named-because", "needs", "safe-to-repeat", "taken-back-by", "risk", "many-at-once"],
   "behavior": ["id", "name", "status", "form", "applies-to", "operations", "replaced-by", "client-actions"],
@@ -83,7 +83,7 @@ export function check(m: Model): Finding[] {
   const fieldsOk = (r: Rec) => {
     for (const k of Object.keys(r.fields)) {
       const dot = k.indexOf(".");
-      if (dot < 0) { if (!KNOWN[r.kind].includes(k)) err(r, "operbe/unknown-field", `'${k}' is not an operbe field; an architecture's field takes its prefix ('chugg.${k}')`, k); }
+      if (dot < 0) { if (!KNOWN[r.kind].includes(k)) err(r, "operbe/unknown-field", `'${k}' is not an operbe field; an architecture's field takes its prefix ('${archs[0] ?? "<architecture>"}.${k}')`, k); }
       else if (!archs.includes(k.slice(0, dot))) err(r, "operbe/undeclared-architecture", `'${k}' belongs to an architecture '${k.slice(0, dot)}' that operbe.md doesn't declare under 'architectures'`, k);
       else {
         const decl = m.architectures.find((a) => a.name === k.slice(0, dot));

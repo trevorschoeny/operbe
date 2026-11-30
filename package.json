@@ -6,16 +6,32 @@
   "author": "Trevor Schoeny",
   "repository": "https://github.com/trevorschoeny/operbe",
   "type": "module",
-  "engines": { "node": ">=22" },
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "bin": { "operbe": "dist/cli.js" },
-  "files": ["dist", "skills", "!**/__pycache__"],
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "operbe": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "schema",
+    "conformance",
+    "!**/__pycache__"
+  ],
   "scripts": {
     "build": "rm -rf dist && tsc",
-    "check": "npm run build && node --disable-warning=ExperimentalWarning test/read.ts && node --disable-warning=ExperimentalWarning test/declare.ts && node --disable-warning=ExperimentalWarning test/parity.ts && node --disable-warning=ExperimentalWarning test/pack.ts"
+    "check": "npm run build && node --disable-warning=ExperimentalWarning test/read.ts && node --disable-warning=ExperimentalWarning test/declare.ts && node --disable-warning=ExperimentalWarning test/describe.ts && node --disable-warning=ExperimentalWarning test/parity.ts && node --disable-warning=ExperimentalWarning test/pack.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
     "typescript": "^7.0.2"
   }
 }

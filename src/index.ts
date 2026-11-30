@@ -11,3 +11,7 @@ export type { Architecture, DeclaredField, DiffRule, Required, RecordKind } from
 export { parseArchitecture } from "./read.ts";
 export type { ReconcileQuery } from "./reconcile.ts";
 export { reconcile } from "./reconcile.ts";
+export type { Description } from "./describe.ts";
+export { describe, body, bodyBytes, digestOf, FORMAT } from "./describe.ts";
+export { jcs } from "./jcs.ts";
+export { VERSION } from "./version.ts";

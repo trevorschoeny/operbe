@@ -10,8 +10,9 @@
 - 4. A client action
 - 5. Coverage
 - 6. Architecture declarations
-- 7. The command line
-- 8. Generated files (operbe 0.2)
+- 7. The description
+- 8. The command line
+- 9. Generated files (operbe 0.2)
 
 All files are plain text: a short header between `---` lines, then sections that each start with `## `.
 
@@ -287,7 +288,48 @@ What check then reports:
 
 Anything a table can't say is a check in code, which the host runs itself.
 
-## 7. The command line
+## 7. The description
+
+`operbe describe` turns the files into one JSON object, for tools and other languages. They read it and never parse the markdown.
+
+```
+{
+  "format":   "operbe.description/1",
+  "body":     {...},          hashed
+  "digest":   "sha256:...",   SHA-256 of the body's RFC 8785 (JCS) bytes
+  "derived":  {...},          not hashed; may change with the tool
+  "findings": [...]           not hashed; what check says
+}
+```
+
+**The digest rule.** The same files give the same body bytes on any machine, from any folder, with any build that writes `operbe.description/1`. Any change to the rules below, even an added optional field, is a new format, and gives a new digest for the same files. A consumer keys on (`format`, `digest`).
+
+**The body** holds what the files say, and nothing else:
+
+| Part | What it holds |
+|---|---|
+| `profile` | `operbe`, `uis`, `architectures` and `sections` (folders are where things are, not what they are, so they are left out). |
+| `operations` | By name. Each operation's header fields, `sections`, `ext`, and `effect`: `reads` for a query, `changes` for a change, `passes` for a signal. |
+| `behaviors` | By id. Header fields, `sections`, `ext`. |
+| `client-actions` | By name. Header fields, `sections`, `ext`. Absent when the profile has no `client-actions` line. |
+| `coverage` | By UI, then by behavior id or client action name: `{value, form?, note?}`. A UI with no coverage file is absent. |
+| `architectures` | By name, each declaration: `fields` sorted by (field, on), `diff-rules` sorted by (field, change). |
+
+How it is normalized:
+
+- **Header values** are kept as written: a string, or a list of strings in written order. `form` is an integer when it is a whole number. An empty value is the same as no field, and is left out.
+- **Unknown unprefixed fields are left out** (check reports them). An architecture's field goes under `ext.<arch>.<rest of the key>`, as written: `chugg.op` is `ext.chugg.op`.
+- **Sections** are a list of `{title, text}` in written order; text has LF line endings and is trimmed.
+- **Records are keyed by name** (id for behaviors), never by file path. A record file with no header is left out.
+- **Coverage rows** are those whose first cell is a behavior id or client action name, with four cells; the first row for an id counts.
+- **Unicode stays as written.** Text that isn't NFC is reported (`operbe/not-nfc`), not changed.
+- **Bytes:** RFC 8785: object keys sorted by UTF-16 code units, no whitespace, integers only, UTF-8.
+
+**`derived`**: `tool` (the build), `used-by` (which behaviors and client actions name each operation), `statuses` (firm, rough, retired per kind), `coverage` (per UI: honours, differs, limited, not-here, and unbuilt for applying, unretired behaviors with no row), and per client action its `class`, the highest `risk` among its operations (reads < changes < changes-rights < destroys) and `irreversible` (one of its changes or signals has `taken-back-by: nothing`).
+
+The JSON Schema is `schema/description.schema.json` in the package, and `operbe schema` prints it. The `conformance/` folder holds project folders with the exact body bytes and digest each must give.
+
+## 8. The command line
 
 `npx operbe <command> [root]`; the root defaults to the current folder. What it prints and its exit codes are API: tools may run it as a subprocess and read them.
 
@@ -298,6 +340,8 @@ Anything a table can't say is a check in code, which the host runs itself.
 | 2 | the command was wrong: an unknown command or option |
 
 `operbe check` prints one line per finding, `file:line: level rule: message` (the line is left out when the problem is something missing), then a summary line such as `0 errors · 18 gaps · behaviors 0/240 firm · client actions 0/162 firm`. Firm counts leave retired records out. With `--json` it prints `{"findings": [...], "counts": {...}}`, each finding being `{rule, level, file, line?, record?, field?, message}`. Rule ids are stable: a rule keeps its id, and an id is never reused.
+
+`operbe describe [root]` prints the description (§7) as JCS on one line; `--pretty` indents it for people; `--body` prints exactly the bytes the digest is over, with no newline, so `operbe describe --body | shasum -a 256` gives the digest. It exits 0 whenever it could describe, errors or not: `check` is what fails. `operbe schema` prints the description's JSON Schema.
 
 `operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|->` compares the records with the names the code has. The names are a JSON array of strings or one per line; `-` reads them from standard input. A record answers for the names its `--via` field lists (`chugg.op: room.send`), or else for its own name. Client actions need `--ui`, and only those that apply to that UI and aren't retired take part. Names are compared exactly: `*.archive` is a name, not a pattern.
 
@@ -310,6 +354,6 @@ Anything a table can't say is a check in code, which the host runs itself.
 
 It prints the same way as `check`, with `--json` too; the summary has no status counts.
 
-## 8. Generated files (operbe 0.2)
+## 9. Generated files (operbe 0.2)
 
 `check.py --write` produces `behaviors/INDEX.md` (every behavior: id, name, status, form), `behaviors/COVERAGE.md` (behavior by UI) and, where the project keeps client actions, `client-actions/INDEX.md` (every action: name, class, status, behaviors, and each UI). Never edit them by hand.

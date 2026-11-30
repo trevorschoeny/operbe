@@ -3,7 +3,8 @@
 // executable, an export that points nowhere). Run: node test/pack.ts (after build).
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,6 +44,17 @@ try {
   assert.ok(out.stdout.length > 65536, `only ${out.stdout.length} bytes`);
   assert.equal(JSON.parse(out.stdout).counts.errors, JSON.parse(out.stdout).findings.length);
   assert.equal(out.status, 1);
+  const bigDescription = npx("describe", big);
+  assert.equal(bigDescription.status, 0);
+  assert.ok(bigDescription.stdout.length > 65536, `describe printed only ${bigDescription.stdout.length} bytes`);
+  assert.equal(JSON.parse(bigDescription.stdout).format, "operbe.description/1");
+
+  // describe --body prints exactly the conformance bytes, and their SHA-256 is the digest.
+  const conf = join(dir, "node_modules/operbe/conformance/example");
+  const bodyOut = spawnSync("npx", ["--no-install", "operbe", "describe", join(conf, "project"), "--body"], { cwd: dir });
+  assert.ok(bodyOut.stdout.equals(readFileSync(join(conf, "body.json"))), "describe --body bytes");
+  assert.equal(`sha256:${createHash("sha256").update(bodyOut.stdout).digest("hex")}`, readFileSync(join(conf, "digest"), "utf8").trim());
+  assert.equal(npx("schema").stdout, readFileSync(join(dir, "node_modules/operbe/schema/description.schema.json"), "utf8"));
 
   writeFileSync(join(dir, "use.js"), `import { read, check, folderSource } from "operbe";
     console.log(check(read(folderSource(${JSON.stringify(example)}))).length);`);
