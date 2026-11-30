@@ -140,14 +140,22 @@ const SEGMENT = /^[^/\\.][^/\\]*$/;
 // --- The project ---------------------------------------------------------------------------------
 export function read(src: Source): Model {
   const findings: Finding[] = [];
+  // Every file goes through here. One left mid-merge (git's or jj's conflict markers in the folder)
+  // says so, rather than surfacing only as header lines that don't parse.
+  const get = (file: string) => {
+    const text = src.read(file);
+    const i = text === null ? -1 : linesOf(text).findIndex((l) => /^<{7}( |$)/.test(l));
+    if (i >= 0) findings.push({ rule: "operbe/conflict", level: "error", file, line: i + 1, message: "this file has conflict markers; resolve the conflict, and check again" });
+    return text;
+  };
   const empty: Model = { profile: null, uis: [], folders: { operations: "operations", behaviors: "behaviors", clientActions: null }, absent: [], operations: [], behaviors: [], clientActions: [], coverage: {}, architectures: [], findings };
-  const raw = src.read("operbe.md");
+  const raw = get("operbe.md");
   if (raw === null) {
     findings.push({ rule: "operbe/no-profile", level: "error", file: "operbe.md", message: "operbe.md not found; see references/adopting.md" });
     return empty;
   }
   const load = (file: string, kind: Kind): Rec | null => {
-    const text = src.read(file);
+    const text = get(file);
     if (text === null) return null;
     const { rec, findings: f } = parseRecord(text, file, kind);
     findings.push(...f);
@@ -168,14 +176,14 @@ export function read(src: Source): Model {
 
   const coverage: Model["coverage"] = dict();
   for (const ui of uis) {
-    const file = `${behs}/coverage/${ui}.md`, text = src.read(file);
+    const file = `${behs}/coverage/${ui}.md`, text = get(file);
     const lines = text === null ? null : linesOf(text);
     if (lines?.at(-1) === "") lines.pop();
     coverage[ui] = { file, lines: lines?.map((l, i) => ({ line: i + 1, cells: cellsOf(l) })) ?? null };
   }
 
   const architectures = named("architectures").flatMap((name) => {
-    const file = `${name}/architecture.md`, text = src.read(file);
+    const file = `${name}/architecture.md`, text = get(file);
     if (text === null) return [];                                  // no declaration: operbe stays hands-off
     const { arch, findings: f } = parseArchitecture(text, file, name);
     findings.push(...f);

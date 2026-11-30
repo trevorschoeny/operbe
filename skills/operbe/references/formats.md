@@ -44,6 +44,7 @@ Each of these is an error, reported with its line, and is never silently read so
 | `operbe/not-nfc` | a line that isn't Unicode NFC |
 | `operbe/unknown-field` | an unprefixed key that operbe doesn't define for that kind of file |
 | `operbe/undeclared-architecture` | a prefixed key whose architecture isn't listed in the profile's `architectures` |
+| `operbe/conflict` | a file with conflict markers (a line starting `<<<<<<<`), from a merge left unresolved |
 | `operbe/path` | a profile folder with `..` or an absolute path, or a UI or architecture name with a slash or starting with a dot: it would be read from outside the project, so it isn't read |
 
 ## Where things live

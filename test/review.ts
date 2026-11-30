@@ -198,4 +198,11 @@ const withArch = (fs: Record<string, string>, decl: string) => {
   const dup = f.find((x) => x.rule === "operbe/duplicate-key")!;
   assert.ok(dup && !/line \d/.test(dup.message), dup?.message);
 }
+// Found on fake repos: a file left mid-merge in the folder says so (it surfaced only as header-line errors).
+{
+  const fs = edit(files(), "operations/archive-conversation.md", (t) => t.replace("risk: changes\n", "<<<<<<< ours\nrisk: changes\n=======\nrisk: destroys\n>>>>>>> theirs\n"));
+  edit(fs, "behaviors/coverage/phone.md", (t) => t + "<<<<<<< conflict 1 of 1\n");
+  const f = check(read(mem(fs))).filter((x) => x.rule === "operbe/conflict");
+  assert.deepEqual(f.map((x) => `${x.file}:${x.line}`), ["behaviors/coverage/phone.md:13", "operations/archive-conversation.md:8"]);
+}
 console.log("review: ok");

@@ -10,6 +10,7 @@ Fixes from Chugg Lead's independent review of rc.1, and from testing on fake rep
 - **check bounds `form`** to a safe integer.
 - Known deviations may wrap onto several lines; several with one name are numbered. A removed or unknown `risk`, and a behavior's `applies-to` or `operations` changing, are warnings.
 - A byte-order mark is dropped; `## ` in a code fence is text; `\|` is a pipe in a coverage cell; a profile can't make operbe read outside the project (`operbe/path`); a `when` field nobody has and a field declared twice are `operbe/declaration` errors; finding messages hold no line numbers.
+- A file with conflict markers in the folder is `operbe/conflict`, as it already was at a jj revision.
 - reconcile: a record with a `--via` field answers only for the names it lists.
 - rename.ts (Chugg): leaves unclosed headers and byte-order-marked files alone and counts them; never overwrites an existing `chugg/architecture.md`.
 
