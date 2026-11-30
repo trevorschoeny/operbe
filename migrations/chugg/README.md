@@ -2,9 +2,10 @@
 
 Waiting for Trevor's approval of the operbe package; nothing here has been run on the real repos.
 
-1. **Spec**: `node migrations/chugg/rename.ts <spec root>`. It sets `operbe: 1`, prefixes Chugg's fields with `chugg.`, unquotes header values, rewrites `approve: yes, to widen`, and writes `chugg/architecture.md` from `architecture.md` here. Headers only; running it twice changes nothing.
+1. **Spec**: `node migrations/chugg/rename.ts <spec root>`. It sets `operbe: 1`, makes sure `architectures` lists `chugg` (Specs before 2026-11-29 had no such line), prefixes Chugg's fields with `chugg.`, unquotes header values, rewrites `approve: yes, to widen`, and writes `chugg/architecture.md` from `architecture.md` here. Headers only; running it twice changes nothing.
 2. **Graph**: depend on the published `operbe` instead of `file:`, and replace `checks/operbe.ts` with `graph/checks/operbe.ts` here (one `reconcile` call).
 
 Proven on /tmp clones (Spec 1ecd864, Graph 37c8a4f), 2026-11-30:
 - Spec check: 1,021 errors before; 82 after, all `chugg/field-missing` (offline, done-at, approve 15 each; expands-to 18; rooms 16; tells 3), plus 29 rough behaviors missing `chugg.ribbon` as gaps.
 - Graph: the same 4 unlisted graph names and the same 57 unbuilt records as the 0.2 check.
+- Diff (step 4): Spec be881b4 against 1ecd864, both migrated: 22 breaking · 89 warning · 396 info (9 operations removed, 13 known deviations added).

@@ -1,7 +1,8 @@
 // Chugg Spec onto operbe 1: one reviewed, mechanical edit. Run it on a Spec checkout:
 //   node migrations/chugg/rename.ts <spec root>
 // It changes headers only, line by line, so every comment and alignment stays as written:
-//   1. operbe.md says `operbe: 1`.
+//   1. operbe.md says `operbe: 1`, and lists `chugg` under `architectures` (older Specs had no
+//      such line, and a prefixed field needs its architecture declared).
 //   2. Chugg's unprefixed fields take the `chugg.` prefix: on operations blocks, expands-to,
 //      offline, done-at, approve, tells and rooms; on behaviors kind and ribbon (C3, Trevor).
 //   3. Quotes come off header values (`chugg.op: "*.copy"` -> `chugg.op: *.copy`); the v1
@@ -43,6 +44,16 @@ const unquote = (line: string) => {
 };
 
 editHeader(join(root, "operbe.md"), (l) => (/^operbe: *0\.2\b/.test(l) ? (count("profile version"), l.replace(/^operbe: *0\.2/, "operbe: 1")) : l));
+{
+  // `architectures:` must name chugg: add it to the list, or add the line after `uis:`.
+  const p = join(root, "operbe.md"), text = readFileSync(p, "utf8");
+  const header = text.slice(0, text.indexOf("\n---", 3));
+  const line = header.match(/^architectures: *\[([^\]]*)\]/m);
+  if (!line) { writeFileSync(p, text.replace(/^(uis:.*)$/m, "$1\narchitectures: [chugg]")); count("profile architectures added"); }
+  else if (!line[1].split(",").map((x) => x.trim()).includes("chugg")) {
+    writeFileSync(p, text.replace(line[0], `architectures: [${[...line[1].split(",").map((x) => x.trim()).filter(Boolean), "chugg"].join(", ")}]`)); count("profile architectures: chugg added");
+  }
+}
 for (const [dir, fields] of Object.entries(RENAME)) {
   const re = new RegExp(`^(${fields.join("|")}):`);
   for (const f of readdirSync(join(root, dir)).filter((f) => f.endsWith(".md"))) editHeader(join(root, dir, f), (l) => {

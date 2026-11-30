@@ -1,0 +1,192 @@
+[
+  {
+    "kind": "operation.field-changed",
+    "record": "archive-conversation",
+    "field": "risk",
+    "before": "changes",
+    "after": "destroys",
+    "level": "breaking",
+    "message": "changes -> destroys"
+  },
+  {
+    "kind": "operation.field-changed",
+    "record": "archive-conversation",
+    "field": "safe-to-repeat",
+    "before": "yes",
+    "after": "no",
+    "level": "breaking",
+    "message": "yes -> no"
+  },
+  {
+    "kind": "operation.field-changed",
+    "record": "list-conversations",
+    "field": "risk",
+    "before": "reads",
+    "after": "changes",
+    "level": "breaking",
+    "message": "reads -> changes"
+  },
+  {
+    "kind": "operation.effect-changed",
+    "record": "list-conversations",
+    "field": "effect",
+    "before": "reads",
+    "after": "changes",
+    "level": "breaking",
+    "message": "class query -> change: its effect was reads and is now changes"
+  },
+  {
+    "kind": "operation.added",
+    "record": "set-conversation-name",
+    "level": "info",
+    "message": "operation 'set-conversation-name' was added"
+  },
+  {
+    "kind": "operation.removed",
+    "record": "set-conversation-title",
+    "level": "breaking",
+    "message": "operation 'set-conversation-title' was removed"
+  },
+  {
+    "kind": "behavior.form-up",
+    "record": "B-0002",
+    "field": "form",
+    "before": 1,
+    "after": 2,
+    "level": "warning",
+    "message": "1 -> 2"
+  },
+  {
+    "kind": "behavior.section-changed",
+    "record": "B-0002",
+    "field": "section:Changes",
+    "before": "- form 1: first version.",
+    "after": "- form 2: the meaning changed.\n- form 1: first version.",
+    "level": "info",
+    "message": "section 'Changes' changed"
+  },
+  {
+    "kind": "behavior.section-changed",
+    "record": "B-0003",
+    "field": "section:Statement",
+    "before": "Wherever an archived conversation is shown (the archive, search results, a link from elsewhere), its row is dimmed and carries the word \"Archived\".",
+    "after": "Reworded. Wherever an archived conversation is shown (the archive, search results, a link from elsewhere), its row is dimmed and carries the word \"Archived\".",
+    "level": "info",
+    "message": "section 'Statement' changed"
+  },
+  {
+    "kind": "behavior.field-changed",
+    "record": "B-0004",
+    "field": "operations",
+    "before": [
+      "set-conversation-title"
+    ],
+    "after": [
+      "set-conversation-name"
+    ],
+    "level": "info",
+    "message": "[set-conversation-title] -> [set-conversation-name]"
+  },
+  {
+    "kind": "client-action.removed",
+    "record": "start-retitle",
+    "level": "breaking",
+    "message": "client-action 'start-retitle' was removed"
+  },
+  {
+    "kind": "coverage.worse",
+    "record": "B-0001",
+    "field": "desktop",
+    "before": {
+      "value": "differs",
+      "form": 1,
+      "note": "Undo is offered for three seconds, not five. Being fixed."
+    },
+    "after": {
+      "value": "not-here",
+      "note": "Dropped on desktop for now."
+    },
+    "level": "warning",
+    "message": "differs -> not-here"
+  },
+  {
+    "kind": "coverage.worse",
+    "record": "start-retitle",
+    "field": "phone",
+    "before": {
+      "value": "honours",
+      "form": 1
+    },
+    "level": "info",
+    "message": "honours -> no row"
+  },
+  {
+    "kind": "profile.deviation-added",
+    "record": "profile",
+    "field": "Known deviations",
+    "after": "Undo isn't offered on the command line yet.",
+    "level": "breaking",
+    "message": "a known deviation was added; the list may only shrink: Undo isn't offered on the command line yet."
+  },
+  {
+    "kind": "finding.appeared",
+    "record": "B-0002",
+    "field": "operbe/coverage-stale",
+    "after": {
+      "rule": "operbe/coverage-stale",
+      "level": "gap",
+      "file": "behaviors/coverage/phone.md",
+      "line": 6,
+      "record": "B-0002",
+      "message": "B-0002 was built against form 1; the record is now form 2"
+    },
+    "level": "info",
+    "message": "gap operbe/coverage-stale: B-0002 was built against form 1; the record is now form 2"
+  },
+  {
+    "kind": "finding.appeared",
+    "record": "start-retitle",
+    "field": "operbe/unknown-reference",
+    "after": {
+      "rule": "operbe/unknown-reference",
+      "level": "error",
+      "file": "behaviors/coverage/phone.md",
+      "line": 10,
+      "record": "start-retitle",
+      "message": "start-retitle is not a behavior or a client action"
+    },
+    "level": "warning",
+    "message": "error operbe/unknown-reference: start-retitle is not a behavior or a client action"
+  },
+  {
+    "kind": "finding.appeared",
+    "record": "show-conversations",
+    "field": "operbe/show-sends",
+    "after": {
+      "rule": "operbe/show-sends",
+      "level": "error",
+      "file": "client-actions/show-conversations.md",
+      "line": 7,
+      "record": "show-conversations",
+      "field": "operations",
+      "message": "a show may send only queries, but lists ['list-conversations']; if the project decided this change is already agreed to, say why in 'show-because'"
+    },
+    "level": "warning",
+    "message": "error operbe/show-sends: a show may send only queries, but lists ['list-conversations']; if the project decided this change is already agreed to, say why in 'show-because'"
+  },
+  {
+    "kind": "finding.resolved",
+    "record": "B-0001",
+    "field": "operbe/coverage-differs",
+    "before": {
+      "rule": "operbe/coverage-differs",
+      "level": "gap",
+      "file": "behaviors/coverage/desktop.md",
+      "line": 5,
+      "record": "B-0001",
+      "message": "B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)"
+    },
+    "level": "info",
+    "message": "gap operbe/coverage-differs: B-0001 differs (Undo is offered for three seconds, not five. Being fixed.)"
+  }
+]

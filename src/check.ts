@@ -139,7 +139,8 @@ export function check(m: Model): Finding[] {
     ops.set(name, cls);
     if (!CLASSES.includes(cls)) err(o, "operbe/class", `class must be one of ${py(sorted(CLASSES))}`, "class");
     // A stub (name and class, no sections) says its facts live in the project's interface language.
-    const stub = Object.keys(o.fields).length <= 2 && !o.sections.length;
+    // Architecture fields don't count: a stub with `chugg.op` is still a stub.
+    const stub = Object.keys(o.fields).filter((k) => !k.includes(".")).length <= 2 && !o.sections.length;
     if (stub) continue;
     need(o, ["needs", "safe-to-repeat", "taken-back-by", "risk", "many-at-once"]);
     const because = str(o, "named-because");

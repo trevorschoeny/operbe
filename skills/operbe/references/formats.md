@@ -11,8 +11,9 @@
 - 5. Coverage
 - 6. Architecture declarations
 - 7. The description
-- 8. The command line
-- 9. Generated files (operbe 0.2)
+- 8. Diff
+- 9. The command line
+- 10. Generated files (operbe 0.2)
 
 All files are plain text: a short header between `---` lines, then sections that each start with `## `.
 
@@ -329,7 +330,40 @@ How it is normalized:
 
 The JSON Schema is `schema/description.schema.json` in the package, and `operbe schema` prints it. The `conformance/` folder holds project folders with the exact body bytes and digest each must give.
 
-## 8. The command line
+## 8. Diff
+
+`diff(a, b)` compares two descriptions (never the files), so the sides may come from anywhere: two commits, a release and a working copy. Each change is `{kind, record, field?, before?, after?, level, message}`. `record` always names the record (an operation's or client action's name, a behavior's id, `profile`, an architecture's name). The levels:
+
+| Level | Meaning |
+|---|---|
+| `breaking` | a caller, a UI or an assistant built against `a` may now be wrong |
+| `warning` | worth a look before it merges |
+| `info` | recorded, nothing more |
+
+| Kind | Level |
+|---|---|
+| `operation.removed` | breaking. A rename is a removal plus an addition: names are identities. |
+| `operation.effect-changed` | breaking, with the effect `before` and `after`. A class change that changes the effect. |
+| `operation.field-changed` | `safe-to-repeat` yes → no, and a higher `risk`: breaking. `needs`, `taken-back-by`, `many-at-once`, and a class change that keeps the effect: warning. Anything else: info. |
+| `operation.section-changed` | `Holds only if`: warning. Other sections: info. |
+| `client-action.removed` | breaking (assistants call it by name) |
+| `client-action.field-changed` | `class`: breaking. `operations`, `behaviors`, `available-when`: warning. |
+| `client-action.retired` | warning |
+| `behavior.removed` | warning (retire a behavior instead; ids are never reused) |
+| `<kind>.form-up` | warning: UIs built against the old form are stale |
+| `coverage.worse` | warning: a lower value (honours, limited, differs, not-here, then no row), unless the record itself left |
+| `profile.deviation-added` | breaking: Known deviations, compared line by line, may only shrink |
+| `profile.ui-removed` | warning |
+| `finding.appeared` | an error: warning. A gap: info. |
+| `<kind>.added`, `coverage.better`, `finding.resolved`, and everything else | info |
+
+**An architecture's fields** (`ext`) are ranked by its declared diff rules (§6): `<kind>.field-added`, `-removed` or `-changed` at the declared level. A field no rule covers is `<kind>.field-unclassified`, at info, and is never dropped.
+
+**Rough records.** A behavior or client action that is `rough` on either side is still being worked out, so all its changes, its own fields, its architecture fields and its coverage, are reported at `info` and never count as worse. Operations have no status, so this never softens an operation's change: `operation.effect-changed` is always breaking.
+
+Two descriptions of different formats can't be compared.
+
+## 9. The command line
 
 `npx operbe <command> [root]`; the root defaults to the current folder. What it prints and its exit codes are API: tools may run it as a subprocess and read them.
 
@@ -343,6 +377,8 @@ The JSON Schema is `schema/description.schema.json` in the package, and `operbe 
 
 `operbe describe [root]` prints the description (§7) as JCS on one line; `--pretty` indents it for people; `--body` prints exactly the bytes the digest is over, with no newline, so `operbe describe --body | shasum -a 256` gives the digest. It exits 0 whenever it could describe, errors or not: `check` is what fails. `operbe schema` prints the description's JSON Schema.
 
+`operbe diff <a> <b>` compares two sides; each is a description file (`operbe describe`'s output) or a project folder, which it describes. It prints one line per change, `level kind record field: message`, then `2 breaking · 1 warning · 14 info`. `--json` prints `{"from": digest, "to": digest, "changes": [...]}`. `--fail-on breaking` exits 1 when there is a breaking change, `--fail-on warning` when there is a breaking change or a warning; without it, diff exits 0. A side that isn't a description, or two different formats, exits 2.
+
 `operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|->` compares the records with the names the code has. The names are a JSON array of strings or one per line; `-` reads them from standard input. A record answers for the names its `--via` field lists (`chugg.op: room.send`), or else for its own name. Client actions need `--ui`, and only those that apply to that UI and aren't retired take part. Names are compared exactly: `*.archive` is a name, not a pattern.
 
 | Rule | Level | When |
@@ -354,6 +390,6 @@ The JSON Schema is `schema/description.schema.json` in the package, and `operbe 
 
 It prints the same way as `check`, with `--json` too; the summary has no status counts.
 
-## 9. Generated files (operbe 0.2)
+## 10. Generated files (operbe 0.2)
 
 `check.py --write` produces `behaviors/INDEX.md` (every behavior: id, name, status, form), `behaviors/COVERAGE.md` (behavior by UI) and, where the project keeps client actions, `client-actions/INDEX.md` (every action: name, class, status, behaviors, and each UI). Never edit them by hand.

@@ -50,10 +50,21 @@ try {
   assert.equal(JSON.parse(bigDescription.stdout).format, "operbe.description/1");
 
   // describe --body prints exactly the conformance bytes, and their SHA-256 is the digest.
-  const conf = join(dir, "node_modules/operbe/conformance/example");
+  const conf = join(dir, "node_modules/operbe/conformance/describe/example");
   const bodyOut = spawnSync("npx", ["--no-install", "operbe", "describe", join(conf, "project"), "--body"], { cwd: dir });
   assert.ok(bodyOut.stdout.equals(readFileSync(join(conf, "body.json"))), "describe --body bytes");
   assert.equal(`sha256:${createHash("sha256").update(bodyOut.stdout).digest("hex")}`, readFileSync(join(conf, "digest"), "utf8").trim());
+  // diff: --fail-on sets the exit code; JSON names both digests.
+  const diffCase = join(dir, "node_modules/operbe/conformance/diff/core");
+  assert.equal(npx("diff", join(diffCase, "a"), join(diffCase, "b")).status, 0);
+  assert.equal(npx("diff", join(diffCase, "a"), join(diffCase, "b"), "--fail-on", "breaking").status, 1);
+  assert.equal(npx("diff", join(diffCase, "a"), join(diffCase, "a"), "--fail-on", "warning").status, 0);
+  const dj = JSON.parse(npx("diff", join(diffCase, "a"), join(diffCase, "b"), "--json").stdout);
+  assert.match(dj.from, /^sha256:/); assert.ok(dj.changes.length > 0);
+  writeFileSync(join(dir, "a.json"), npx("describe", join(diffCase, "a")).stdout);
+  assert.equal(npx("diff", join(dir, "a.json"), join(diffCase, "b"), "--fail-on", "breaking").status, 1);   // a description file as a side
+  assert.equal(npx("diff", join(dir, "package.json"), join(diffCase, "b")).status, 2);                         // not a description
+
   assert.equal(npx("schema").stdout, readFileSync(join(dir, "node_modules/operbe/schema/description.schema.json"), "utf8"));
 
   writeFileSync(join(dir, "use.js"), `import { read, check, folderSource } from "operbe";

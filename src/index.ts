@@ -15,3 +15,5 @@ export type { Description } from "./describe.ts";
 export { describe, body, bodyBytes, digestOf, FORMAT } from "./describe.ts";
 export { jcs } from "./jcs.ts";
 export { VERSION } from "./version.ts";
+export type { Change, Level } from "./diff.ts";
+export { diff, diffSummary } from "./diff.ts";

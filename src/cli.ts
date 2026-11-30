@@ -5,7 +5,9 @@
 //   2  the command itself was wrong (unknown command or option, a names file that can't be read)
 import { readFileSync } from "node:fs";
 import { check, counts, summary } from "./check.ts";
-import { bodyBytes, describe } from "./describe.ts";
+import { bodyBytes, describe, type Description } from "./describe.ts";
+import { diff, diffSummary, type Change } from "./diff.ts";
+import { statSync } from "node:fs";
 import { jcs } from "./jcs.ts";
 import { formatFinding, sortFindings, type Finding } from "./findings.ts";
 import { read } from "./read.ts";
@@ -15,6 +17,7 @@ import { folderSource } from "./source.ts";
 const USAGE = `usage: operbe check [root] [--json]
        operbe describe [root] [--body | --pretty]
        operbe schema
+       operbe diff <a> <b> [--fail-on breaking|warning] [--json]       (each side a description file or a project folder)
        operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|-> [--json]`;
 const fail = (msg: string): never => { console.error(`${msg}\n${USAGE}`); process.exit(2); };
 
@@ -23,6 +26,7 @@ const OPTIONS: Record<string, { flags: string[]; values: string[] }> = {
   check: { flags: ["--json"], values: [] },
   describe: { flags: ["--body", "--pretty"], values: [] },
   schema: { flags: [], values: [] },
+  diff: { flags: ["--json"], values: ["--fail-on"] },
   reconcile: { flags: ["--json"], values: ["--kind", "--ui", "--via", "--names"] },
 };
 const [cmd, ...args] = process.argv.slice(2);
@@ -35,7 +39,7 @@ for (let i = 0; i < args.length; i++) {
   else if (allowed.values.includes(a)) values[a] = args[++i] ?? fail(`${a} needs a value`);
   else fail(`unknown option '${a}'`);
 }
-if (roots.length > 1) fail("one project root at most");
+if (cmd === "diff" ? roots.length !== 2 : roots.length > 1) fail(cmd === "diff" ? "diff takes two sides" : "one project root at most");
 
 // schema: the JSON Schema of the description, shipped beside dist/.
 if (cmd === "schema") {
@@ -50,6 +54,26 @@ else if (cmd === "describe") {
   const m = read(folderSource(roots[0] ?? "."));
   const d = describe(m, check(m));
   process.stdout.write(flags.has("--body") ? bodyBytes(d.body) : flags.has("--pretty") ? JSON.stringify(d, null, 2) + "\n" : jcs(d) + "\n");
+}
+// diff: exit 1 only when --fail-on is given and a change reaches that level.
+else if (cmd === "diff") {
+  const failOn = values["--fail-on"];
+  if (failOn !== undefined && failOn !== "breaking" && failOn !== "warning") fail("--fail-on must be breaking or warning");
+  // A side is a description file (what describe printed) or a project folder, described here.
+  const side = (p: string): Description => {
+    let isDir = false;
+    try { isDir = statSync(p).isDirectory(); } catch { fail(`no such file or folder: ${p}`); }
+    if (isDir) { const m = read(folderSource(p)); return describe(m, check(m)); }
+    try { const d = JSON.parse(readFileSync(p, "utf8")); if (typeof d?.format === "string" && d.body) return d; } catch { /* below */ }
+    return fail(`${p} is not a description (operbe describe's output)`);
+  };
+  const [a, b] = [side(roots[0]), side(roots[1])];
+  let changes: Change[] = [];
+  try { changes = diff(a, b); } catch (e) { fail((e as Error).message); }
+  if (flags.has("--json")) console.log(JSON.stringify({ from: a.digest, to: b.digest, changes }, null, 2));
+  else { for (const c of changes) console.log(`${c.level} ${c.kind} ${c.record}${c.field ? ` ${c.field}` : ""}: ${c.message}`); console.log(diffSummary(changes)); }
+  const worst = failOn === "warning" ? ["breaking", "warning"] : failOn === "breaking" ? ["breaking"] : [];
+  process.exitCode = changes.some((c) => worst.includes(c.level)) ? 1 : 0;
 }
 // Never process.exit() once output is written: it cuts off what a pipe hasn't taken yet (64 KB).
 else report();

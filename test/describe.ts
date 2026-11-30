@@ -19,7 +19,7 @@ assert.throws(() => jcs(1.5));
 assert.equal(VERSION, JSON.parse(readFileSync(join(repo, "package.json"), "utf8")).version);
 
 // Conformance: each case's project gives exactly its body bytes and digest.
-const cases = join(repo, "conformance");
+const cases = join(repo, "conformance/describe");
 for (const c of readdirSync(cases)) {
   const project = join(cases, c, "project"), got = bytesOf(project), digest = digestOf(body(read(folderSource(project))));
   if (update) { writeFileSync(join(cases, c, "body.json"), got); writeFileSync(join(cases, c, "digest"), digest + "\n"); continue; }

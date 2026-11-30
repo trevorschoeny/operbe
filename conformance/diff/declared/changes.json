@@ -1,0 +1,73 @@
+[
+  {
+    "kind": "operation.field-unclassified",
+    "record": "read-note",
+    "field": "acme.route",
+    "after": "read-note",
+    "level": "info",
+    "message": "added: nothing -> read-note (no diff rule covers it)"
+  },
+  {
+    "kind": "operation.field-changed",
+    "record": "send-note",
+    "field": "acme.door.gate",
+    "before": [
+      "a",
+      "b"
+    ],
+    "after": [
+      "a",
+      "c"
+    ],
+    "level": "warning",
+    "message": "changed: [a, b] -> [a, c]"
+  },
+  {
+    "kind": "operation.field-removed",
+    "record": "send-note",
+    "field": "acme.route",
+    "before": "send-note",
+    "level": "breaking",
+    "message": "removed: send-note -> nothing"
+  },
+  {
+    "kind": "behavior.field-changed",
+    "record": "B-7",
+    "field": "name",
+    "before": "Notes",
+    "after": "Notes and more",
+    "level": "info",
+    "message": "Notes -> Notes and more"
+  },
+  {
+    "kind": "coverage.worse",
+    "record": "B-7",
+    "field": "web",
+    "before": {
+      "value": "limited",
+      "form": 1,
+      "note": "slow"
+    },
+    "after": {
+      "value": "not-here",
+      "note": "not on web"
+    },
+    "level": "info",
+    "message": "limited -> not-here"
+  },
+  {
+    "kind": "finding.appeared",
+    "record": "send-note",
+    "field": "acme/field-missing",
+    "after": {
+      "rule": "acme/field-missing",
+      "level": "error",
+      "file": "operations/send-note.md",
+      "record": "send-note",
+      "field": "acme.route",
+      "message": "missing 'acme.route', which acme/architecture.md requires when class is [change, signal]"
+    },
+    "level": "warning",
+    "message": "error acme/field-missing: missing 'acme.route', which acme/architecture.md requires when class is [change, signal]"
+  }
+]
