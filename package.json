@@ -13,6 +13,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./jj": {
+      "types": "./dist/jj.d.ts",
+      "default": "./dist/jj.js"
     }
   },
   "bin": {
@@ -27,7 +31,7 @@
   ],
   "scripts": {
     "build": "rm -rf dist && tsc",
-    "check": "npm run build && node --disable-warning=ExperimentalWarning test/read.ts && node --disable-warning=ExperimentalWarning test/declare.ts && node --disable-warning=ExperimentalWarning test/describe.ts && node --disable-warning=ExperimentalWarning test/diff.ts && node --disable-warning=ExperimentalWarning test/parity.ts && node --disable-warning=ExperimentalWarning test/pack.ts"
+    "check": "npm run build && node --disable-warning=ExperimentalWarning test/read.ts && node --disable-warning=ExperimentalWarning test/declare.ts && node --disable-warning=ExperimentalWarning test/describe.ts && node --disable-warning=ExperimentalWarning test/diff.ts && node --disable-warning=ExperimentalWarning test/jj.ts && node --disable-warning=ExperimentalWarning test/parity.ts && node --disable-warning=ExperimentalWarning test/pack.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

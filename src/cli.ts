@@ -1,101 +1,136 @@
 #!/usr/bin/env node
 // The operbe command line. Its output and exit codes are API (formats.md, "The command line"):
 //   0  no errors (gaps never fail)
-//   1  the project has errors
-//   2  the command itself was wrong (unknown command or option, a names file that can't be read)
-import { readFileSync } from "node:fs";
+//   1  the project has errors (check, reconcile), or a change at the --fail-on level (diff)
+//   2  the command itself was wrong: an unknown command or option, a file that can't be read,
+//      jj missing or a revision that doesn't name exactly one commit (--at)
+//
+// Never process.exit() once output is written: it cuts off what a pipe hasn't taken yet (64 KB).
+// Each command sets process.exitCode and returns.
+import { readFileSync, statSync } from "node:fs";
 import { check, counts, summary } from "./check.ts";
 import { bodyBytes, describe, type Description } from "./describe.ts";
 import { diff, diffSummary, type Change } from "./diff.ts";
-import { statSync } from "node:fs";
-import { jcs } from "./jcs.ts";
 import { formatFinding, sortFindings, type Finding } from "./findings.ts";
-import { read } from "./read.ts";
+import { jcs } from "./jcs.ts";
+import { read, type Model } from "./read.ts";
 import { reconcile } from "./reconcile.ts";
 import { folderSource } from "./source.ts";
 
-const USAGE = `usage: operbe check [root] [--json]
-       operbe describe [root] [--body | --pretty]
-       operbe schema
-       operbe diff <a> <b> [--fail-on breaking|warning] [--json]       (each side a description file or a project folder)
-       operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|-> [--json]`;
-const fail = (msg: string): never => { console.error(`${msg}\n${USAGE}`); process.exit(2); };
+const USAGE = `usage: operbe check [root] [--at <rev>] [--json]
+       operbe describe [root] [--at <rev>] [--body | --pretty]
+       operbe diff <side> <side> [--root <root>] [--fail-on breaking|warning] [--json]
+             a side is a description file, a project folder, or --at <rev> (the project at --root, default .)
+       operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|-> [--json]
+       operbe schema`;
+// Usage mistakes print the usage; trouble with a file, jj or a revision prints only what went wrong.
+const fail = (msg: string, usage = true): never => { console.error(usage ? `${msg}\n${USAGE}` : `operbe: ${msg}`); process.exit(2); };
 
 // Options: --flag (on/off) or --key value. Which are allowed depends on the command.
 const OPTIONS: Record<string, { flags: string[]; values: string[] }> = {
-  check: { flags: ["--json"], values: [] },
-  describe: { flags: ["--body", "--pretty"], values: [] },
-  schema: { flags: [], values: [] },
-  diff: { flags: ["--json"], values: ["--fail-on"] },
+  check: { flags: ["--json"], values: ["--at"] },
+  describe: { flags: ["--body", "--pretty"], values: ["--at"] },
+  diff: { flags: ["--json"], values: ["--fail-on", "--root", "--at"] },
   reconcile: { flags: ["--json"], values: ["--kind", "--ui", "--via", "--names"] },
+  schema: { flags: [], values: [] },
 };
 const [cmd, ...args] = process.argv.slice(2);
 const allowed = OPTIONS[cmd ?? ""] ?? fail(cmd ? `unknown command '${cmd}'` : "no command");
-const flags = new Set<string>(), values: Record<string, string> = {}, roots: string[] = [];
+const flags = new Set<string>(), values: Record<string, string> = {}, positional: string[] = [];
+// diff's sides, in the order written: a path, or a revision (--at). --at may come twice only for diff.
+const sides: ({ path: string } | { at: string })[] = [];
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
-  if (!a.startsWith("--")) roots.push(a);
+  if (!a.startsWith("--")) { positional.push(a); sides.push({ path: a }); }
   else if (allowed.flags.includes(a)) flags.add(a);
-  else if (allowed.values.includes(a)) values[a] = args[++i] ?? fail(`${a} needs a value`);
+  else if (allowed.values.includes(a)) {
+    const v = args[++i] ?? fail(`${a} needs a value`);
+    if (a === "--at") { if (cmd !== "diff" && values[a]) fail("--at may be given once"); sides.push({ at: v }); }
+    values[a] = v;
+  }
   else fail(`unknown option '${a}'`);
 }
-if (cmd === "diff" ? roots.length !== 2 : roots.length > 1) fail(cmd === "diff" ? "diff takes two sides" : "one project root at most");
+if (cmd === "diff" ? sides.length !== 2 : positional.length > 1) fail(cmd === "diff" ? "diff takes two sides" : "one project root at most");
 
-// schema: the JSON Schema of the description, shipped beside dist/.
-if (cmd === "schema") {
-  process.stdout.write(readFileSync(new URL("../schema/description.schema.json", import.meta.url), "utf8"));
+// The project, from its folder or (with --at) from a jj revision. jj is loaded only here, so the
+// core and every command without --at run where jj isn't installed.
+interface Loaded { model: Model; findings: Finding[]; at?: { rev: string; commit: string; change: string } }
+async function load(root: string, rev?: string): Promise<Loaded> {
+  if (rev === undefined) return { model: read(folderSource(root)), findings: [] };
+  const { jjSource, JjError } = await import("./jj.ts");
+  try {
+    const j = jjSource(root, rev);
+    return { model: read(j.source), findings: j.findings, at: { rev: j.rev, commit: j.commit, change: j.change } };
+  } catch (e) { if (e instanceof JjError) fail(e.message, false); throw e; }
 }
+// The jj ids go beside the output (stderr), never into it: describe --at prints exactly what
+// describe prints for a plain checkout of that commit.
+const tellAt = (l: Loaded) => { if (l.at) console.error(`operbe: --at ${l.at.rev} is commit ${l.at.commit}, change ${l.at.change}`); };
+const findingsOf = (l: Loaded) => [...l.findings, ...check(l.model)];
+
+if (cmd === "schema") process.stdout.write(readFileSync(new URL("../schema/description.schema.json", import.meta.url), "utf8"));
+
 // describe: prints the description and exits 0 even when it holds errors; check is what fails.
 //   default   the description as JCS (one line, canonical)
 //   --body    exactly the bytes the digest is over, no newline: `operbe describe --body | shasum -a 256`
 //   --pretty  indented, for people
 else if (cmd === "describe") {
   if (flags.has("--body") && flags.has("--pretty")) fail("--body and --pretty don't go together");
-  const m = read(folderSource(roots[0] ?? "."));
-  const d = describe(m, check(m));
+  const l = await load(positional[0] ?? ".", values["--at"]);
+  tellAt(l);
+  const d = describe(l.model, findingsOf(l));
   process.stdout.write(flags.has("--body") ? bodyBytes(d.body) : flags.has("--pretty") ? JSON.stringify(d, null, 2) + "\n" : jcs(d) + "\n");
 }
+
 // diff: exit 1 only when --fail-on is given and a change reaches that level.
 else if (cmd === "diff") {
   const failOn = values["--fail-on"];
   if (failOn !== undefined && failOn !== "breaking" && failOn !== "warning") fail("--fail-on must be breaking or warning");
-  // A side is a description file (what describe printed) or a project folder, described here.
-  const side = (p: string): Description => {
+  // A side is a description file (what describe printed), a project folder, or a revision.
+  const side = async (s: { path: string } | { at: string }): Promise<{ d: Description; at?: Loaded["at"] }> => {
+    if ("at" in s) { const l = await load(values["--root"] ?? ".", s.at); return { d: describe(l.model, findingsOf(l)), at: l.at }; }
     let isDir = false;
-    try { isDir = statSync(p).isDirectory(); } catch { fail(`no such file or folder: ${p}`); }
-    if (isDir) { const m = read(folderSource(p)); return describe(m, check(m)); }
-    try { const d = JSON.parse(readFileSync(p, "utf8")); if (typeof d?.format === "string" && d.body) return d; } catch { /* below */ }
-    return fail(`${p} is not a description (operbe describe's output)`);
+    try { isDir = statSync(s.path).isDirectory(); } catch { fail(`no such file or folder: ${s.path}`, false); }
+    if (isDir) { const l = await load(s.path); return { d: describe(l.model, findingsOf(l)) }; }
+    try { const d = JSON.parse(readFileSync(s.path, "utf8")); if (typeof d?.format === "string" && d.body) return { d }; } catch { /* below */ }
+    return fail(`${s.path} is not a description (operbe describe's output)`, false);
   };
-  const [a, b] = [side(roots[0]), side(roots[1])];
+  const a = await side(sides[0]), b = await side(sides[1]);
   let changes: Change[] = [];
-  try { changes = diff(a, b); } catch (e) { fail((e as Error).message); }
-  if (flags.has("--json")) console.log(JSON.stringify({ from: a.digest, to: b.digest, changes }, null, 2));
-  else { for (const c of changes) console.log(`${c.level} ${c.kind} ${c.record}${c.field ? ` ${c.field}` : ""}: ${c.message}`); console.log(diffSummary(changes)); }
+  try { changes = diff(a.d, b.d); } catch (e) { fail((e as Error).message); }
+  if (flags.has("--json")) {
+    // jj ids, when a side came from a revision, sit beside the digests.
+    const at = { ...(a.at ? { from: a.at } : {}), ...(b.at ? { to: b.at } : {}) };
+    console.log(JSON.stringify({ from: a.d.digest, to: b.d.digest, ...(a.at || b.at ? { at } : {}), changes }, null, 2));
+  } else {
+    for (const x of [a.at, b.at]) if (x) console.error(`operbe: --at ${x.rev} is commit ${x.commit}, change ${x.change}`);
+    for (const c of changes) console.log(`${c.level} ${c.kind} ${c.record}${c.field ? ` ${c.field}` : ""}: ${c.message}`);
+    console.log(diffSummary(changes));
+  }
   const worst = failOn === "warning" ? ["breaking", "warning"] : failOn === "breaking" ? ["breaking"] : [];
   process.exitCode = changes.some((c) => worst.includes(c.level)) ? 1 : 0;
 }
-// Never process.exit() once output is written: it cuts off what a pipe hasn't taken yet (64 KB).
-else report();
 
 // check and reconcile: findings, printed one per line or as JSON; exit 1 on errors.
-function report() {
-  const m = read(folderSource(roots[0] ?? "."));
+else {
+  const l = await load(positional[0] ?? ".", values["--at"]);
+  tellAt(l);
+  const m = l.model;
   let findings: Finding[];
-  if (cmd === "check") findings = check(m);
+  if (cmd === "check") findings = findingsOf(l);
   else {
     const kind = values["--kind"];
     if (kind !== "operation" && kind !== "client-action") fail("--kind must be operation or client-action");
     if (kind === "client-action" && !values["--ui"]) fail("--ui is needed for client actions");
     const from = values["--names"] ?? fail("--names <file|-> is needed");
     let text = "";
-    try { text = readFileSync(from === "-" ? 0 : from, "utf8"); } catch (e) { fail(`can't read names from ${from}: ${(e as Error).message}`); }
+    try { text = readFileSync(from === "-" ? 0 : from, "utf8"); } catch (e) { fail(`can't read names from ${from}: ${(e as Error).message}`, false); }
     // Names: a JSON array of strings, or one name per line.
     let names: string[] = [];
     if (text.trim().startsWith("[")) {
       try { names = JSON.parse(text); } catch { fail(`names in ${from} start with '[' but aren't a JSON array`); }
       if (!Array.isArray(names) || names.some((n) => typeof n !== "string")) fail(`names in ${from} must be a JSON array of strings`);
-    } else names = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    } else names = text.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
     findings = reconcile(m, { kind: kind as "operation" | "client-action", ui: values["--ui"], via: values["--via"], names });
   }
   findings = sortFindings(findings);
@@ -103,6 +138,5 @@ function report() {
   const c = cmd === "check" ? counts(m, findings) : { ...counts(m, findings), behaviors: null, clientActions: null };
   if (flags.has("--json")) console.log(JSON.stringify({ findings, counts: c }, null, 2));
   else { for (const f of findings) console.log(formatFinding(f)); console.log(summary(c)); }
-  // exitCode, not exit(): exit() would cut off output still queued for a pipe (anything past 64 KB).
   process.exitCode = c.errors ? 1 : 0;
 }

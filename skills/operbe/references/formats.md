@@ -370,14 +370,18 @@ Two descriptions of different formats can't be compared.
 | Exit code | Meaning |
 |---|---|
 | 0 | no errors (gaps never fail) |
-| 1 | the project has errors |
-| 2 | the command was wrong: an unknown command or option |
+| 1 | the project has errors (`check`, `reconcile`), or a change at the `--fail-on` level (`diff`) |
+| 2 | the command couldn't run: an unknown command or option, a file that can't be read, or (with `--at`) jj missing or a revision that doesn't name exactly one commit |
 
 `operbe check` prints one line per finding, `file:line: level rule: message` (the line is left out when the problem is something missing), then a summary line such as `0 errors · 18 gaps · behaviors 0/240 firm · client actions 0/162 firm`. Firm counts leave retired records out. With `--json` it prints `{"findings": [...], "counts": {...}}`, each finding being `{rule, level, file, line?, record?, field?, message}`. Rule ids are stable: a rule keeps its id, and an id is never reused.
 
 `operbe describe [root]` prints the description (§7) as JCS on one line; `--pretty` indents it for people; `--body` prints exactly the bytes the digest is over, with no newline, so `operbe describe --body | shasum -a 256` gives the digest. It exits 0 whenever it could describe, errors or not: `check` is what fails. `operbe schema` prints the description's JSON Schema.
 
 `operbe diff <a> <b>` compares two sides; each is a description file (`operbe describe`'s output) or a project folder, which it describes. It prints one line per change, `level kind record field: message`, then `2 breaking · 1 warning · 14 info`. `--json` prints `{"from": digest, "to": digest, "changes": [...]}`. `--fail-on breaking` exits 1 when there is a breaking change, `--fail-on warning` when there is a breaking change or a warning; without it, diff exits 0. A side that isn't a description, or two different formats, exits 2.
+
+**`--at <rev>`** (`check`, `describe`, and `diff`, where each `--at` is one side) reads the project as it was at a jj revision instead of from the folder. It needs jj on PATH and a jj repo (for a git repo: `jj git init --colocate`); the project may be a subfolder of the repo. The revision must name exactly one commit. It never touches the working copy (`--ignore-working-copy`), so it writes no jj operation. A file with a conflict at that revision is an error, `operbe/conflict`. The output is exactly what the same command prints for a plain checkout of that commit; the jj ids go beside it: to stderr (`operbe: --at main is commit …, change …`), and in `diff --json` as `at.from` and `at.to`. They never go into the description. For `diff`, `--at` sides read the project at `--root` (default: the current folder). jj missing, not a jj repo, or a revision naming no commit or several: exit 2.
+
+In TypeScript, `import { jjSource } from "operbe/jj"` gives `{source, commit, change, findings}` for a revision. The core (`operbe`) never loads it, so it never needs jj.
 
 `operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|->` compares the records with the names the code has. The names are a JSON array of strings or one per line; `-` reads them from standard input. A record answers for the names its `--via` field lists (`chugg.op: room.send`), or else for its own name. Client actions need `--ui`, and only those that apply to that UI and aren't retired take part. Names are compared exactly: `*.archive` is a name, not a pattern.
 

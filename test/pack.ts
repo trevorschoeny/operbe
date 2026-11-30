@@ -68,7 +68,8 @@ try {
   assert.equal(npx("schema").stdout, readFileSync(join(dir, "node_modules/operbe/schema/description.schema.json"), "utf8"));
 
   writeFileSync(join(dir, "use.js"), `import { read, check, folderSource } from "operbe";
-    console.log(check(read(folderSource(${JSON.stringify(example)}))).length);`);
+    console.log(check(read(folderSource(${JSON.stringify(example)}))).length);
+    const jj = await import("operbe/jj"); if (typeof jj.jjSource !== "function") throw new Error("operbe/jj");`);
   assert.match(execFileSync("node", ["use.js"], { cwd: dir, encoding: "utf8" }), /^\d+\n$/);
   console.log(`pack: ok (${tgz})`);
 } finally { rmSync(dir, { recursive: true, force: true }); }
