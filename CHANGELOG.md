@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0-rc.2 (2026-11-30)
+Fixes from Chugg Lead's independent review of rc.1, and from testing on fake repos.
+- **Keys from files never touch JS objects' prototypes.** Every map built from a project's text has no prototype, so a header such as `constructor.keys: x` can't overwrite `Object.keys` in the host process.
+- **diff judges by the old side.** Declared diff rules come from side `a`; a declaration that loosens is `architecture.loosened` (at least a warning, breaking if the rule was); rough softens only a record that was rough before, and firm → rough is `<kind>.demoted` (warning).
+- **The digest never changes silently:** profile sections and `ext` fields are reported, and `description.changed` (warning) catches the rest.
+- **Description files are checked:** format, findings, and the digest recomputed from the body (`parseDescription`); bodies are compared as JCS, so key order is no change.
+- **A root with no `operbe.md`, or no such folder, exits 2** on every command.
+- **check bounds `form`** to a safe integer.
+- Known deviations may wrap onto several lines; several with one name are numbered. A removed or unknown `risk`, and a behavior's `applies-to` or `operations` changing, are warnings.
+- A byte-order mark is dropped; `## ` in a code fence is text; `\|` is a pipe in a coverage cell; a profile can't make operbe read outside the project (`operbe/path`); a `when` field nobody has and a field declared twice are `operbe/declaration` errors; finding messages hold no line numbers.
+- reconcile: a record with a `--via` field answers only for the names it lists.
+- rename.ts (Chugg): leaves unclosed headers and byte-order-marked files alone and counts them; never overwrites an existing `chugg/architecture.md`.
+
 ## 1.0.0-rc.1 (2026-11-30)
 operbe becomes an npm package, `operbe`: one TypeScript core (read, check, reconcile, describe, diff), the `operbe` command, and the skill. `check.py` is gone.
 - **The command:** `operbe check | index | new | describe | diff | reconcile | schema`, with `--at <rev>` (jj) on check, describe, index and diff. Output and exit codes are API (formats.md, "The command line").

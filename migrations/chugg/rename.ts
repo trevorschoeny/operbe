@@ -8,9 +8,10 @@
 //   3. Quotes come off header values (`chugg.op: "*.copy"` -> `chugg.op: *.copy`); the v1
 //      grammar has none, and a quoted name would never match the graph's.
 //   4. `approve: yes, to widen` becomes `chugg.approve: yes  # only to widen` (C4).
-//   5. chugg/architecture.md is written from the draft beside this script.
+//   5. chugg/architecture.md is written from the draft beside this script, if Spec has none yet:
+//      once Chugg edits its declaration, running this again must not undo that.
 // Running it twice changes nothing the second time. It never touches section text.
-import { copyFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,12 +24,17 @@ const RENAME: Record<string, string[]> = {
 const tally: Record<string, number> = {};
 const count = (what: string) => { tally[what] = (tally[what] ?? 0) + 1; };
 
-// Edit each header line of a file with `edit`; the rest of the file is left byte for byte.
+// Edit each header line of a file with `edit`; the rest of the file is left byte for byte. A file
+// whose header isn't closed by a second `---` is left alone (its prose would read as header lines),
+// and so is one starting with a byte-order mark; both are counted, for a person to look at.
 function editHeader(path: string, edit: (line: string) => string) {
   const text = readFileSync(path, "utf8");
+  if (text.startsWith("\uFEFF")) { count("skipped: starts with a byte-order mark"); return; }
   const lines = text.split("\n");
   if (lines[0].replace(/\r$/, "") !== "---") return;
-  for (let i = 1; i < lines.length && lines[i].replace(/\r$/, "") !== "---"; i++) lines[i] = edit(lines[i]);
+  const end = lines.findIndex((l, i) => i > 0 && l.replace(/\r$/, "") === "---");
+  if (end < 0) { count("skipped: header not closed by ---"); return; }
+  for (let i = 1; i < end; i++) lines[i] = edit(lines[i]);
   const out = lines.join("\n");
   if (out !== text) writeFileSync(path, out);
 }
@@ -49,7 +55,11 @@ editHeader(join(root, "operbe.md"), (l) => (/^operbe: *0\.2\b/.test(l) ? (count(
   const p = join(root, "operbe.md"), text = readFileSync(p, "utf8");
   const header = text.slice(0, text.indexOf("\n---", 3));
   const line = header.match(/^architectures: *\[([^\]]*)\]/m);
-  if (!line) { writeFileSync(p, text.replace(/^(uis:.*)$/m, "$1\narchitectures: [chugg]")); count("profile architectures added"); }
+  if (!line) {
+    const out = text.replace(/^(uis:.*)$/m, "$1\narchitectures: [chugg]");
+    if (out === text) count("profile: no uis line to add architectures after; add it by hand");
+    else { writeFileSync(p, out); count("profile architectures added"); }
+  }
   else if (!line[1].split(",").map((x) => x.trim()).includes("chugg")) {
     writeFileSync(p, text.replace(line[0], `architectures: [${[...line[1].split(",").map((x) => x.trim()).filter(Boolean), "chugg"].join(", ")}]`)); count("profile architectures: chugg added");
   }
@@ -64,6 +74,7 @@ for (const [dir, fields] of Object.entries(RENAME)) {
   });
 }
 for (const f of readdirSync(join(root, "client-actions")).filter((f) => f.endsWith(".md"))) editHeader(join(root, "client-actions", f), unquote);
-copyFileSync(join(dirname(fileURLToPath(import.meta.url)), "architecture.md"), join(root, "chugg/architecture.md"));
+const decl = join(root, "chugg/architecture.md"), wrote = !existsSync(decl);
+if (wrote) copyFileSync(join(dirname(fileURLToPath(import.meta.url)), "architecture.md"), decl);
 for (const [k, n] of Object.entries(tally).sort()) console.log(`${String(n).padStart(4)}  ${k}`);
-console.log("wrote chugg/architecture.md");
+console.log(wrote ? "wrote chugg/architecture.md" : "kept chugg/architecture.md as it is");

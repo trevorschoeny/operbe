@@ -34,7 +34,8 @@ const VERSION = "1";                                             // the profile'
 // Lists the way check.py printed them (Python's list form), so messages match.
 const py = (xs: string[]) => `[${xs.map((x) => `'${x}'`).join(", ")}]`;
 const sorted = (xs: string[]) => [...xs].sort();
-const whole = (v: string) => /^[0-9]+$/.test(v);
+// A form is a whole number a description can hold: digits, and no bigger than a safe integer.
+export const whole = (v: string) => /^[0-9]+$/.test(v) && Number.isSafeInteger(Number(v));
 const items = (text: string) => [...text.matchAll(/^- ([^:\n]+):/gm)].map((m) => m[1].trim());   // "- name: ..." list items
 const sends = (cls: string | undefined) => cls === "change" || cls === "signal";
 
@@ -123,9 +124,17 @@ export function check(m: Model): Finding[] {
   const { operations: opsDir, behaviors: behDir, clientActions: actDir } = m.folders;
   for (const d of [opsDir, behDir]) if (m.absent.includes(d)) err(p, "operbe/folder-missing", `the folder '${d.split("/").pop()}' it names does not exist`, d === opsDir ? "operations" : "behaviors");
   let actions = actDir !== null;
-  if (actDir === "") { err(p, "operbe/client-actions-folder", "client-actions is empty; name the folder, or remove the line", "client-actions"); actions = false; }
+  if (actDir === "") { if (!m.findings.some((f) => f.rule === "operbe/path" && f.field === "client-actions")) err(p, "operbe/client-actions-folder", "client-actions is empty; name the folder, or remove the line", "client-actions"); actions = false; }
   else if (actDir !== null && (actDir === opsDir || actDir === behDir)) { err(p, "operbe/client-actions-folder", "client-actions must be a folder of its own", "client-actions"); actions = false; }
   else if (actDir !== null && m.absent.includes(actDir)) { err(p, "operbe/folder-missing", `the folder '${actDir.split("/").pop()}' it names does not exist`, "client-actions"); actions = false; }
+
+  // The declarations themselves: a `when <field>` names a field the record kind can carry.
+  for (const a of m.architectures) for (const d of a.fields) {
+    if (typeof d.required !== "object") continue;
+    const w = d.required.when;
+    if (!KNOWN[d.on].includes(w) && !m.architectures.some((x) => x.fields.some((f) => f.field === w && f.on === d.on)))
+      out.push({ rule: "operbe/declaration", level: "error", file: a.file, line: d.line, message: `'when ${w}' names a field a ${d.on} doesn't have` });
+  }
 
   // 1. Operations.
   const ops = new Map<string, string>();                         // name -> class
@@ -296,7 +305,7 @@ export interface Counts {
 export function counts(m: Model, findings: Finding[]): Counts {
   const tally = (rs: Rec[]) => {
     const t = { firm: 0, rough: 0, retired: 0 };
-    for (const r of rs) { const s = str(r, "status"); if (s in t) t[s as keyof typeof t]++; }
+    for (const r of rs) { const s = str(r, "status"); if (Object.hasOwn(t, s)) t[s as keyof typeof t]++; }
     return t;
   };
   return {

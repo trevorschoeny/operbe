@@ -9,7 +9,7 @@
 // Each command sets process.exitCode and returns.
 import { readFileSync, statSync } from "node:fs";
 import { check, counts, summary } from "./check.ts";
-import { bodyBytes, describe, type Description } from "./describe.ts";
+import { bodyBytes, describe, parseDescription, type Description } from "./describe.ts";
 import { diff, diffSummary, type Change } from "./diff.ts";
 import { formatFinding, sortFindings, type Finding } from "./findings.ts";
 import { renderIndex } from "./indexes.ts";
@@ -28,7 +28,9 @@ const USAGE = `usage: operbe check [root] [--at <rev>] [--json]
        operbe index [root] [--at <rev>]
        operbe new operation|client-action <name> [root]
        operbe new behavior "<behavior name>" [root]
-       operbe schema`;
+       operbe schema
+--at reads a jj revision without snapshotting the working copy: --at @ is the last snapshot,
+not unsaved edits since (run any jj command first to snapshot them).`;
 // Usage mistakes print the usage; trouble with a file, jj or a revision prints only what went wrong.
 const fail = (msg: string, usage = true): never => { console.error(usage ? `${msg}\n${USAGE}` : `operbe: ${msg}`); process.exit(2); };
 
@@ -65,14 +67,24 @@ if (cmd === "diff" ? sides.length !== 2 : positional.length > most) fail(cmd ===
 
 // The project, from its folder or (with --at) from a jj revision. jj is loaded only here, so the
 // core and every command without --at run where jj isn't installed.
+// A root with no operbe.md is a mistake in the command (a typo'd path), not an empty project: exit 2,
+// so it never gets a digest. Only a diff side at a revision may have none: the commit before a
+// project adopted operbe, whose every record is then added.
 interface Loaded { model: Model; findings: Finding[]; at?: { rev: string; commit: string; change: string } }
-async function load(root: string, rev?: string): Promise<Loaded> {
-  if (rev === undefined) return { model: read(folderSource(root)), findings: [] };
-  const { jjSource, JjError } = await import("./jj.ts");
-  try {
-    const j = jjSource(root, rev);
-    return { model: read(j.source), findings: j.findings, at: { rev: j.rev, commit: j.commit, change: j.change } };
-  } catch (e) { if (e instanceof JjError) fail(e.message, false); throw e; }
+async function load(root: string, rev?: string, empty = false): Promise<Loaded> {
+  let l: Loaded;
+  if (rev === undefined) {
+    if (!existsSync(root)) fail(`no such folder: ${root}`, false);
+    l = { model: read(folderSource(root)), findings: [] };
+  } else {
+    const { jjSource, JjError } = await import("./jj.ts");
+    try {
+      const j = jjSource(root, rev);
+      l = { model: read(j.source), findings: j.findings, at: { rev: j.rev, commit: j.commit, change: j.change } };
+    } catch (e) { if (e instanceof JjError) fail(e.message, false); throw e; }
+  }
+  if (!l.model.profile && !empty) fail(`${root} has no operbe.md${rev === undefined ? "" : ` at ${rev}`}; is it the project's root?`, false);
+  return l;
 }
 // The jj ids go beside the output (stderr), never into it: describe --at prints exactly what
 // describe prints for a plain checkout of that commit.
@@ -135,12 +147,14 @@ else if (cmd === "diff") {
   if (failOn !== undefined && failOn !== "breaking" && failOn !== "warning") fail("--fail-on must be breaking or warning");
   // A side is a description file (what describe printed), a project folder, or a revision.
   const side = async (s: { path: string } | { at: string }): Promise<{ d: Description; at?: Loaded["at"] }> => {
-    if ("at" in s) { const l = await load(values["--root"] ?? ".", s.at); return { d: describe(l.model, findingsOf(l)), at: l.at }; }
+    if ("at" in s) { const l = await load(values["--root"] ?? ".", s.at, true); return { d: describe(l.model, findingsOf(l)), at: l.at }; }
     let isDir = false;
     try { isDir = statSync(s.path).isDirectory(); } catch { fail(`no such file or folder: ${s.path}`, false); }
     if (isDir) { const l = await load(s.path); return { d: describe(l.model, findingsOf(l)) }; }
-    try { const d = JSON.parse(readFileSync(s.path, "utf8")); if (typeof d?.format === "string" && d.body) return { d }; } catch { /* below */ }
-    return fail(`${s.path} is not a description (operbe describe's output)`, false);
+    let text = "";
+    try { text = readFileSync(s.path, "utf8"); } catch (e) { fail(`can't read ${s.path}: ${(e as Error).message}`, false); }
+    try { return { d: parseDescription(text) }; }
+    catch (e) { return fail(`${s.path} is not a description operbe can trust (${(e as Error).message})`, false); }
   };
   const a = await side(sides[0]), b = await side(sides[1]);
   let changes: Change[] = [];

@@ -24,7 +24,11 @@ try {
   assert.match(ok.stdout, /^0 errors · \d+ gaps · behaviors \d+\/\d+ firm · client actions \d+\/\d+ firm$/m);
   const json = JSON.parse(npx("check", example, "--json").stdout);
   assert.equal(json.counts.errors, 0);
-  assert.equal(npx("check", dir).status, 1);                                  // no operbe.md: an error, not a crash
+  // A root with no operbe.md, or no such folder, is a mistake in the command: exit 2, never a digest (review 6).
+  for (const c of ["check", "describe", "index"]) assert.equal(npx(c, dir).status, 2, c);
+  const missing = npx("describe", join(dir, "does-not-exist"));
+  assert.equal(missing.status, 2); assert.equal(missing.stdout, ""); assert.match(missing.stderr, /no such folder/);
+  assert.equal(npx("diff", dir, example).status, 2);
   assert.equal(npx("nonsense").status, 2);
 
   // reconcile: names on stdin, one per line or a JSON array (M1: JSON in, JSON out).
@@ -64,6 +68,17 @@ try {
   writeFileSync(join(dir, "a.json"), npx("describe", join(diffCase, "a")).stdout);
   assert.equal(npx("diff", join(dir, "a.json"), join(diffCase, "b"), "--fail-on", "breaking").status, 1);   // a description file as a side
   assert.equal(npx("diff", join(dir, "package.json"), join(diffCase, "b")).status, 2);                         // not a description
+  // A description file is trusted only as far as it checks out (review 5): a body edited after
+  // describing, another format, or no findings list all exit 2 with the reason.
+  const desc = JSON.parse(readFileSync(join(dir, "a.json"), "utf8"));
+  const bad = (name: string, d: unknown, why: RegExp) => {
+    writeFileSync(join(dir, name), JSON.stringify(d));
+    const r = npx("diff", join(dir, name), join(diffCase, "b"));
+    assert.equal(r.status, 2, name); assert.match(r.stderr, why, name);
+  };
+  bad("tampered.json", { ...desc, body: { ...desc.body, profile: { ...desc.body.profile, operbe: "2" } } }, /body hashes to/);
+  bad("format.json", { ...desc, format: "operbe.description/9" }, /this build reads/);
+  bad("nofindings.json", { ...desc, findings: undefined }, /no findings/);
 
   assert.equal(npx("schema").stdout, readFileSync(join(dir, "node_modules/operbe/schema/description.schema.json"), "utf8"));
 

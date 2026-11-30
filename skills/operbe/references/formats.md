@@ -29,7 +29,8 @@ The header is the lines between a first line `---` and the next line `---`. Each
 - **A key** is lowercase words joined by hyphens (`taken-back-by`). An architecture's field takes its prefix: one lowercase label and a dot (`chugg.op`). Unprefixed keys are operbe's own; `operbe.` is reserved.
 - **A comment** starts at ` #` followed by a space or the line's end, and runs to the end of the line.
 - **Nothing else.** No quotes (a value is taken as written), no indentation, no value over several lines.
-- Line endings may be LF or CRLF; they are read as LF. Text should be Unicode NFC.
+- Line endings may be LF or CRLF; they are read as LF. A byte-order mark at the start of a file is dropped. Text should be Unicode NFC.
+- **Sections** start at a `## ` line, except inside a fenced code block (```` ``` ```` or `~~~`).
 
 Each of these is an error, reported with its line, and is never silently read some other way:
 
@@ -43,6 +44,7 @@ Each of these is an error, reported with its line, and is never silently read so
 | `operbe/not-nfc` | a line that isn't Unicode NFC |
 | `operbe/unknown-field` | an unprefixed key that operbe doesn't define for that kind of file |
 | `operbe/undeclared-architecture` | a prefixed key whose architecture isn't listed in the profile's `architectures` |
+| `operbe/path` | a profile folder with `..` or an absolute path, or a UI or architecture name with a slash or starting with a dot: it would be read from outside the project, so it isn't read |
 
 ## Where things live
 
@@ -76,7 +78,7 @@ What this project chose where operbe leaves the choice open.
 Rules of operbe this project doesn't yet follow, one per line. This list may only shrink.
 ```
 
-Start each deviation with the backticked name it is about, e.g. `` `*.make-when` (Chugg Graph) takes … ``. That name is the deviation's key: `operbe diff` matches deviations across two versions by it, so rewording one is a change, not a removal plus an addition. A line with no leading backticked name, or one whose name starts another line too, is matched by its whole text.
+Each deviation is one bullet (`- `), and may wrap onto the lines after it. Start each deviation with the backticked name it is about, e.g. `` `*.make-when` (Chugg Graph) takes … ``. That name is the deviation's key: `operbe diff` matches deviations across two versions by it, so rewording one is a change, not a removal plus an addition. When several deviations start with the same name, they are matched in order (`` `foo` ``, then `` `foo` #2 ``). A deviation with no leading backticked name is matched by its whole text.
 
 | Field | Rule |
 |---|---|
@@ -320,7 +322,8 @@ How it is normalized:
 - **Unknown unprefixed fields are left out** (check reports them). An architecture's field goes under `ext.<arch>.<rest of the key>`, as written: `chugg.op` is `ext.chugg.op`.
 - **Sections** are a list of `{title, text}` in written order; text has LF line endings and is trimmed.
 - **Records are keyed by name** (id for behaviors), never by file path. A record file with no header is left out.
-- **Coverage rows** are those whose first cell is a behavior id or client action name, with four cells; the first row for an id counts.
+- **Coverage rows** are those whose first cell is a behavior id or client action name, with four cells; the first row for an id counts. `\|` is a pipe inside a cell.
+- **`form`** is an integer when it is a whole number no bigger than 2^53 − 1; otherwise it stays text (and check reports it).
 - **Unicode stays as written.** Text that isn't NFC is reported (`operbe/not-nfc`), not changed.
 - **Bytes:** RFC 8785: object keys sorted by UTF-16 code units, no whitespace, integers only, UTF-8.
 
@@ -342,23 +345,29 @@ The JSON Schema is `schema/description.schema.json` in the package, and `operbe 
 |---|---|
 | `operation.removed` | breaking. A rename is a removal plus an addition: names are identities. |
 | `operation.effect-changed` | breaking, with the effect `before` and `after`. A class change that changes the effect. |
-| `operation.field-changed` | `safe-to-repeat` yes → no, and a higher `risk`: breaking. `needs`, `taken-back-by`, `many-at-once`, and a class change that keeps the effect: warning. Anything else: info. |
+| `operation.field-changed` | `safe-to-repeat` yes → no, and a higher `risk`: breaking. A `risk` removed or not one operbe knows, `needs`, `taken-back-by`, `many-at-once`, and a class change that keeps the effect: warning. Anything else: info. |
 | `operation.section-changed` | `Holds only if`: warning. Other sections: info. |
 | `client-action.removed` | breaking (assistants call it by name) |
 | `client-action.field-changed` | `class`: breaking. `operations`, `behaviors`, `available-when`: warning. |
 | `client-action.retired` | warning |
 | `behavior.removed` | warning (retire a behavior instead; ids are never reused) |
+| `behavior.field-changed` | `applies-to`, `operations`: warning. Anything else: info. |
+| `<kind>.demoted` | warning: a firm behavior or client action made rough again; UIs built it as firm |
 | `<kind>.form-up` | warning: UIs built against the old form are stale |
 | `coverage.worse` | warning: a lower value (honours, limited, differs, not-here, then no row), unless the record itself left |
 | `profile.deviation-added` | breaking: Known deviations, matched by key (§1), may only shrink |
 | `profile.deviation-changed` | warning: a deviation with the same key was reworded; check it did not widen |
 | `profile.ui-removed` | warning |
+| `architecture.loosened` | a declaration that lowers a diff rule's level or removes the rule, relaxes a field's `required`, widens its `values` or drops it: warning, and breaking when the rule lowered was breaking |
+| `description.changed` | warning: the bodies differ and no other kind says how (a reordered list, say). The digest never changes silently. |
 | `finding.appeared` | an error: warning. A gap: info. |
-| `<kind>.added`, `coverage.better`, `finding.resolved`, and everything else | info |
+| `<kind>.added`, `coverage.better`, `finding.resolved`, `architecture.changed`, `profile.field-changed`, `profile.section-changed`, and everything else | info |
 
-**An architecture's fields** (`ext`) are ranked by its declared diff rules (§6): `<kind>.field-added`, `-removed` or `-changed` at the declared level. A field no rule covers is `<kind>.field-unclassified`, at info, and is never dropped.
+**Judged by the old side.** Every change is ranked by side `a`, the contract callers and UIs were built against, so a change can't loosen the rule that judges it.
 
-**Rough records.** A behavior or client action that is `rough` on either side is still being worked out, so all its changes, its own fields, its architecture fields and its coverage, are reported at `info` and never count as worse. Operations have no status, so this never softens an operation's change: `operation.effect-changed` is always breaking.
+**An architecture's fields** (`ext`) are ranked by `a`'s declared diff rules (§6): `<kind>.field-added`, `-removed` or `-changed` at the declared level. A field no rule in `a` covers is `<kind>.field-unclassified`, at info, and is never dropped.
+
+**Rough records.** A behavior or client action that is `rough` in `a` is still being worked out, so all its changes, its own fields, its architecture fields and its coverage, are reported at `info` and never count as worse. One that was firm keeps its levels when it is made rough, and the demotion is a warning. Operations have no status, so this never softens an operation's change: `operation.effect-changed` is always breaking.
 
 Two descriptions of different formats can't be compared.
 
@@ -370,15 +379,15 @@ Two descriptions of different formats can't be compared.
 |---|---|
 | 0 | no errors (gaps never fail) |
 | 1 | the project has errors (`check`, `reconcile`), or a change at the `--fail-on` level (`diff`) |
-| 2 | the command couldn't run: an unknown command or option, a file that can't be read, or (with `--at`) jj missing or a revision that doesn't name exactly one commit |
+| 2 | the command couldn't run: an unknown command or option, a file that can't be read, a root with no `operbe.md` (or no such folder), a description file that doesn't check out, or (with `--at`) jj missing or a revision that doesn't name exactly one commit |
 
 `operbe check` prints one line per finding, `file:line: level rule: message` (the line is left out when the problem is something missing), then a summary line such as `0 errors · 18 gaps · behaviors 0/240 firm · client actions 0/162 firm`. Firm counts leave retired records out. With `--json` it prints `{"findings": [...], "counts": {...}}`, each finding being `{rule, level, file, line?, record?, field?, message}`. Rule ids are stable: a rule keeps its id, and an id is never reused.
 
 `operbe describe [root]` prints the description (§7) as JCS on one line; `--pretty` indents it for people; `--body` prints exactly the bytes the digest is over, with no newline, so `operbe describe --body | shasum -a 256` gives the digest. It exits 0 whenever it could describe, errors or not: `check` is what fails. `operbe schema` prints the description's JSON Schema.
 
-`operbe diff <a> <b>` compares two sides; each is a description file (`operbe describe`'s output) or a project folder, which it describes. It prints one line per change, `level kind record field: message`, then `2 breaking · 1 warning · 14 info`. `--json` prints `{"from": digest, "to": digest, "changes": [...]}`. `--fail-on breaking` exits 1 when there is a breaking change, `--fail-on warning` when there is a breaking change or a warning; without it, diff exits 0. A side that isn't a description, or two different formats, exits 2.
+`operbe diff <a> <b>` compares two sides; each is a description file (`operbe describe`'s output) or a project folder, which it describes. It prints one line per change, `level kind record field: message`, then `2 breaking · 1 warning · 14 info`. `--json` prints `{"from": digest, "to": digest, "changes": [...]}`. A description file is trusted only as far as it checks out: its `format` must be this one, it must have a `findings` list, and its `digest` must be the hash of its `body`, recomputed on load (in TypeScript, `parseDescription`); otherwise diff exits 2 and says why. A `--at` side whose revision has no `operbe.md` (the commit before a project adopted operbe) describes as empty, so everything in the other side is added. `--fail-on breaking` exits 1 when there is a breaking change, `--fail-on warning` when there is a breaking change or a warning; without it, diff exits 0. A side that isn't a description, or two different formats, exits 2.
 
-**`--at <rev>`** (`check`, `describe`, `index`, and `diff`, where each `--at` is one side) reads the project as it was at a jj revision instead of from the folder. It needs jj on PATH and a jj repo (for a git repo: `jj git init --colocate`); the project may be a subfolder of the repo. The revision must name exactly one commit. It never touches the working copy (`--ignore-working-copy`), so it writes no jj operation. A file with a conflict at that revision is an error, `operbe/conflict`. The output is exactly what the same command prints for a plain checkout of that commit; the jj ids go beside it: to stderr (`operbe: --at main is commit …, change …`), and in `diff --json` as `at.from` and `at.to`. They never go into the description. For `diff`, `--at` sides read the project at `--root` (default: the current folder). jj missing, not a jj repo, or a revision naming no commit or several: exit 2.
+**`--at <rev>`** (`check`, `describe`, `index`, and `diff`, where each `--at` is one side) reads the project as it was at a jj revision instead of from the folder. It needs jj on PATH and a jj repo (for a git repo: `jj git init --colocate`); the project may be a subfolder of the repo. The revision must name exactly one commit. It never touches the working copy (`--ignore-working-copy`), so it writes no jj operation; so `--at @` is the working copy as jj last snapshotted it, not edits made since (any jj command, `jj st` say, snapshots them). It reads only what jj tracks: an ignored or untracked file in the folder is read by `describe .` and not by `describe --at @`. A file with a conflict at that revision is an error, `operbe/conflict`. The output is exactly what the same command prints for a plain checkout of that commit; the jj ids go beside it: to stderr (`operbe: --at main is commit …, change …`), and in `diff --json` as `at.from` and `at.to`. They never go into the description. For `diff`, `--at` sides read the project at `--root` (default: the current folder). jj missing, not a jj repo, or a revision naming no commit or several: exit 2.
 
 In TypeScript, `import { jjSource } from "operbe/jj"` gives `{source, commit, change, findings}` for a revision. The core (`operbe`) never loads it, so it never needs jj.
 

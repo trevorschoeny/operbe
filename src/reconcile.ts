@@ -48,7 +48,8 @@ export function reconcile(m: Model, q: ReconcileQuery): Finding[] {
   }
   const byName = new Map(records.map((r) => [nameOf(r), r]));
   for (const n of [...code].sort()) {
-    const r = owner.get(n) ?? byName.get(n);
+    // A record that lists its names in --via answers for those only, never for its own name too.
+    const r = owner.get(n) ?? (byName.get(n) && !claimedAny.has(byName.get(n)!) ? byName.get(n) : undefined);
     if (r) matched.add(r);
     else say(null, "error", "operbe/reconcile-unlisted", `'${n}' is in the code${q.ui ? ` (${q.ui})` : ""}, but no ${q.kind} record ${q.via ? `names it in ${q.via} or ` : ""}has that name`);
   }

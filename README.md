@@ -2,7 +2,7 @@
 
 operbe is the operations and behaviors method: a software development method for any project with a server and one or more front ends.
 
-Version 1.0.0-rc.1. Everything in it is experimental until it has been proven on two projects.
+Version 1.0.0-rc.2. Everything in it is experimental until it has been proven on two projects.
 
 ## What it is
 
