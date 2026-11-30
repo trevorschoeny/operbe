@@ -15,7 +15,8 @@ import { check, folderSource, read } from "../dist/index.js";
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const py = join(repo, "skills/operbe/scripts/check.py"), example = join(repo, "skills/operbe/example");
 const V1_ONLY = new Set(["operbe/unknown-field", "operbe/comment-cuts-value", "operbe/header-line", "operbe/duplicate-key",
-  "operbe/list-syntax", "operbe/quoted-value", "operbe/not-nfc", "operbe/duplicate-section", "operbe/no-profile"]);
+  "operbe/list-syntax", "operbe/quoted-value", "operbe/not-nfc", "operbe/duplicate-section", "operbe/no-profile",
+  "operbe/version", "operbe/query-repeat", "operbe/undeclared-field", "operbe/declaration"]);
 
 // check.py's lines in v1's terms: "level file: message". It prefixed some gaps with a UI's name or
 // "client actions" instead of a file; v1 names the coverage file or the behavior's file.

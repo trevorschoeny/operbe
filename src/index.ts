@@ -7,3 +7,7 @@ export type { Model, Rec, Field, Section, Value, Kind, CoverageLine } from "./re
 export { read, parseRecord } from "./read.ts";
 export type { Counts } from "./check.ts";
 export { check, counts, summary } from "./check.ts";
+export type { Architecture, DeclaredField, DiffRule, Required, RecordKind } from "./read.ts";
+export { parseArchitecture } from "./read.ts";
+export type { ReconcileQuery } from "./reconcile.ts";
+export { reconcile } from "./reconcile.ts";

@@ -10,7 +10,9 @@ import type { Source } from "./source.ts";
 export type Value = string | string[];
 export interface Field { value: Value; line: number }
 export interface Section { title: string; text: string; line: number }
-export type Kind = "profile" | "operation" | "behavior" | "client-action";
+export type Kind = "profile" | "operation" | "behavior" | "client-action" | "architecture";
+export const RECORD_KINDS = ["operation", "behavior", "client-action"] as const;
+export type RecordKind = (typeof RECORD_KINDS)[number];
 
 // One record file, as written.
 export interface Rec {
@@ -34,8 +36,17 @@ export interface Model {
   behaviors: Rec[];
   clientActions: Rec[];
   coverage: Record<string, { file: string; lines: CoverageLine[] | null }>;   // per UI; lines null: no file yet
+  architectures: Architecture[];      // the declarations found; an architecture with no file has none
   findings: Finding[];                // what read itself found (the grammar)
 }
+
+// --- Architecture declarations (formats.md, "Architecture declarations") --------------------------
+// `<arch>/architecture.md`: a record file whose `## Fields` and `## Diff rules` sections each hold
+// one table. A row that can't be read is a finding and is left out; the rest still apply.
+export type Required = "yes" | "no" | { when: string; is: string[] };   // when <field> is <value | [a, b]>
+export interface DeclaredField { field: string; on: RecordKind; required: Required; values: string[] | null; line: number }
+export interface DiffRule { field: string; change: "added" | "removed" | "changed"; level: "breaking" | "warning" | "info"; line: number }
+export interface Architecture { name: string; file: string; fields: DeclaredField[]; diffRules: DiffRule[] }
 
 // --- The header grammar -------------------------------------------------------------------------
 // key: value          a key is lowercase words joined by hyphens, optionally prefixed `arch.`
@@ -116,7 +127,7 @@ const folder = (v: string) => v.split("/").filter((p) => p && p !== ".").join("/
 // --- The project ---------------------------------------------------------------------------------
 export function read(src: Source): Model {
   const findings: Finding[] = [];
-  const empty: Model = { profile: null, uis: [], folders: { operations: "operations", behaviors: "behaviors", clientActions: null }, absent: [], operations: [], behaviors: [], clientActions: [], coverage: {}, findings };
+  const empty: Model = { profile: null, uis: [], folders: { operations: "operations", behaviors: "behaviors", clientActions: null }, absent: [], operations: [], behaviors: [], clientActions: [], coverage: {}, architectures: [], findings };
   const raw = src.read("operbe.md");
   if (raw === null) {
     findings.push({ rule: "operbe/no-profile", level: "error", file: "operbe.md", message: "operbe.md not found; see references/adopting.md" });
@@ -147,12 +158,67 @@ export function read(src: Source): Model {
     coverage[ui] = { file, lines: lines?.map((l, i) => ({ line: i + 1, cells: l.trim().replace(/^\|+|\|+$/g, "").split("|").map((c) => c.trim()) })) ?? null };
   }
 
+  const architectures = list(profile, "architectures").flatMap((name) => {
+    const file = `${name}/architecture.md`, text = src.read(file);
+    if (text === null) return [];                                  // no declaration: operbe stays hands-off
+    const { arch, findings: f } = parseArchitecture(text, file, name);
+    findings.push(...f);
+    return [arch];
+  });
+
   return {
-    profile, uis, findings, coverage,
+    profile, uis, findings, coverage, architectures,
     folders: { operations: ops, behaviors: behs, clientActions: acts },
     absent: [ops, behs, ...(acts ? [acts] : [])].filter((d) => src.list(d) === null),
     operations: records(ops, "operation"),
     behaviors: records(behs, "behavior", (f) => f.startsWith("B-")),
     clientActions: acts ? records(acts, "client-action", (f) => f !== "INDEX.md" && f !== "README.md") : [],
   };
+}
+
+// "[a, b]" -> ["a", "b"]; anything else -> null.
+const cellList = (c: string) => (/^\[.*\]$/.test(c) ? c.slice(1, -1).split(",").map((x) => x.trim()).filter(Boolean) : null);
+
+export function parseArchitecture(raw: string, file: string, name: string): { arch: Architecture; findings: Finding[] } {
+  const { rec, findings } = parseRecord(raw, file, "architecture");
+  const arch: Architecture = { name, file, fields: [], diffRules: [] };
+  const bad = (line: number, message: string) => findings.push({ rule: "operbe/declaration", level: "error", file, line, message });
+  if (!rec.readable) return { arch, findings };
+  if (str(rec, "architecture") !== name) bad(rec.fields.architecture?.line ?? 1, `architecture must be '${name}', the folder it is in`);
+  if (str(rec, "format") !== "1") bad(rec.fields.format?.line ?? 1, "format must be 1, the declaration format this build reads");
+
+  // The tables, by section, with each row's line. The first row names the columns; a |---| row is skipped.
+  const tables: Record<string, { line: number; row: Record<string, string> }[]> = {};
+  let title = "", cols: string[] | null = null;
+  raw.replace(/\r\n?/g, "\n").split("\n").forEach((l, i) => {
+    const h = l.match(/^## +(.+)$/);
+    if (h) { title = h[1].trim(); cols = null; return; }
+    if (!l.trim().startsWith("|")) return;
+    const cells = l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+    if (!cols) { cols = cells; return; }
+    if (cells.every((c) => /^:?-+:?$/.test(c))) return;
+    (tables[title] ??= []).push({ line: i + 1, row: Object.fromEntries(cols.map((c, k) => [c, cells[k] ?? ""])) });
+  });
+
+  for (const { line, row } of tables["Fields"] ?? []) {
+    const { field, on, required, values } = row;
+    if (!field?.startsWith(`${name}.`)) { bad(line, `field '${field ?? ""}' must start with '${name}.'`); continue; }
+    if (!(RECORD_KINDS as readonly string[]).includes(on)) { bad(line, `on must be one of ${RECORD_KINDS.join(", ")}`); continue; }
+    let req: Required;
+    const when = required?.match(/^when (\S+) is (.+)$/);
+    if (required === "yes" || required === "no") req = required;
+    else if (when) req = { when: when[1], is: cellList(when[2]) ?? [when[2]] };
+    else { bad(line, "required must be yes, no, 'when <field> is <value>' or 'when <field> is [a, b]'"); continue; }
+    const vs = values ? cellList(values) : null;
+    if (values && !vs) { bad(line, "values must be a list: [a, b]"); continue; }
+    arch.fields.push({ field, on: on as RecordKind, required: req, values: vs, line });
+  }
+  for (const { line, row } of tables["Diff rules"] ?? []) {
+    const { field, change, level } = row;
+    if (!arch.fields.some((f) => f.field === field)) { bad(line, `diff rule for '${field}', which isn't declared under Fields`); continue; }
+    if (!["added", "removed", "changed"].includes(change)) { bad(line, "change must be added, removed or changed"); continue; }
+    if (!["breaking", "warning", "info"].includes(level)) { bad(line, "level must be breaking, warning or info"); continue; }
+    arch.diffRules.push({ field, change: change as DiffRule["change"], level: level as DiffRule["level"], line });
+  }
+  return { arch, findings };
 }

@@ -1,6 +1,7 @@
 // The header grammar and its traps, each a finding on the right line. Run: node test/read.ts (after build).
 import assert from "node:assert/strict";
-import { check, counts, parseRecord, read, summary, type Source } from "../dist/index.js";
+import { check, counts, parseRecord, read, summary } from "../dist/index.js";
+import { mem } from "./mem.ts";
 
 const parse = (header: string) => parseRecord(`---\n${header}\n---\n\n## Sentence\nHi.\n`, "operations/x.md", "operation");
 const rules = (header: string) => parse(header).findings.map((f) => `${f.line} ${f.rule}`);
@@ -27,10 +28,6 @@ assert.equal(parseRecord("no header", "f.md", "operation").rec.readable, false);
 assert.equal(parseRecord("---\r\na: 1\r\n---\r\n", "f.md", "operation").rec.fields.a.value, "1");   // CRLF reads as LF
 
 // A project in memory: read never throws, and the summary counts statuses.
-const mem = (files: Record<string, string>): Source => ({
-  read: (p) => files[p] ?? null,
-  list: (d) => { const names = Object.keys(files).filter((p) => p.startsWith(d + "/") && !p.slice(d.length + 1).includes("/")).map((p) => p.slice(d.length + 1)).sort(); return names.length ? names : null; },
-});
 assert.deepEqual(check(read(mem({}))).map((f) => f.rule), ["operbe/no-profile"]);
 const m = read(mem({
   "operbe.md": "---\noperbe: 1\noperations: operations\nbehaviors: behaviors\nuis: []\naprove: yes\nchugg.op: x\n---\n## Decisions\n## Known deviations\n",
@@ -40,4 +37,7 @@ const m = read(mem({
 const f = check(m);
 assert.deepEqual(f.map((x) => `${x.file}:${x.line} ${x.rule}`), ["operbe.md:6 operbe/unknown-field", "operbe.md:7 operbe/undeclared-architecture"]);
 assert.equal(summary(counts(m, f)), "2 errors · 0 gaps · behaviors 0/1 firm");
+// The version this build reads, and a query that isn't safe to repeat.
+const v = read(mem({ "operbe.md": "---\noperbe: 0.2\noperations: o\nbehaviors: b\nuis: []\n---\n## Decisions\n## Known deviations\n", "o/look-thing.md": "---\nname: look-thing\nclass: query\nneeds: nothing\nsafe-to-repeat: no\ntaken-back-by: nothing\nrisk: reads\nmany-at-once: none\n---\n## Sentence\nS.\n## Holds only if\nAlways.\n", "b/x": "" }));
+assert.deepEqual(check(v).map((x) => `${x.file}:${x.line} ${x.rule}`), ["operbe.md:2 operbe/version", "o/look-thing.md:5 operbe/query-repeat"]);
 console.log("read: ok");

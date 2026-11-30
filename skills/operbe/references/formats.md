@@ -63,7 +63,7 @@ A project may move the folders; it says where in `operbe.md`.
 
 ```
 ---
-operbe: 0.2
+operbe: 1
 operations: operations            # folder of operation records
 behaviors: behaviors              # folder of behavior records
 client-actions: client-actions    # folder of client action records; leave the line out if the project keeps none

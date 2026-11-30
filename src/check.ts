@@ -4,7 +4,7 @@
 //
 // A host adds its own rules by concatenating: `[...check(m), ...myRules(m)]`. Nothing here loads code.
 import type { Finding } from "./findings.ts";
-import { list, section, str, type Model, type Rec } from "./read.ts";
+import { list, section, str, type DeclaredField, type Model, type Rec } from "./read.ts";
 
 const CLASSES = ["query", "change", "signal"];
 const REASONS = ["side-effect", "different-right", "together", "restricted-state", "intent"];
@@ -27,7 +27,9 @@ const KNOWN: Record<Rec["kind"], string[]> = {
   "operation": ["name", "class", "named-because", "needs", "safe-to-repeat", "taken-back-by", "risk", "many-at-once"],
   "behavior": ["id", "name", "status", "form", "applies-to", "operations", "replaced-by", "client-actions"],
   "client-action": ["name", "class", "status", "form", "behaviors", "operations", "show-because", "local", "available-when", "applies-to", "replaced-by"],
+  "architecture": ["architecture", "format"],
 };
+const VERSION = "1";                                             // the profile's `operbe:` this build reads
 
 // Lists the way check.py printed them (Python's list form), so messages match.
 const py = (xs: string[]) => `[${xs.map((x) => `'${x}'`).join(", ")}]`;
@@ -83,12 +85,38 @@ export function check(m: Model): Finding[] {
       const dot = k.indexOf(".");
       if (dot < 0) { if (!KNOWN[r.kind].includes(k)) err(r, "operbe/unknown-field", `'${k}' is not an operbe field; an architecture's field takes its prefix ('chugg.${k}')`, k); }
       else if (!archs.includes(k.slice(0, dot))) err(r, "operbe/undeclared-architecture", `'${k}' belongs to an architecture '${k.slice(0, dot)}' that operbe.md doesn't declare under 'architectures'`, k);
+      else {
+        const decl = m.architectures.find((a) => a.name === k.slice(0, dot));
+        if (decl && !decl.fields.some((f) => f.field === k && f.on === r.kind)) err(r, "operbe/undeclared-field", `'${k}' isn't declared for a ${r.kind} in ${decl.file}`, k);
+      }
+    }
+    declaredOk(r);
+  };
+  // What an architecture's declaration asks of each record: its required fields, and their values.
+  // Findings carry the architecture's own rule ids (`chugg/field-missing`). A rough record that
+  // lacks a required field gets a gap, not an error: it is still being worked out.
+  const applies = (d: DeclaredField, r: Rec) => {
+    if (d.required === "yes" || d.required === "no") return d.required === "yes";
+    const v = r.fields[d.required.when]?.value ?? "";
+    return (Array.isArray(v) ? v : [v]).some((x) => (d.required as { is: string[] }).is.includes(x));
+  };
+  const declaredOk = (r: Rec) => {
+    for (const a of m.architectures) for (const d of a.fields) {
+      if (d.on !== r.kind) continue;
+      const v = r.fields[d.field]?.value;
+      if (v === undefined || v === "") {
+        if (!applies(d, r)) continue;
+        const why = typeof d.required === "object" ? ` when ${d.required.when} is ${d.required.is.length > 1 ? `[${d.required.is.join(", ")}]` : d.required.is[0]}` : "";
+        (str(r, "status") === "rough" ? gap : err)(r, `${a.name}/field-missing`, `missing '${d.field}', which ${a.file} requires${why}`, d.field);
+      } else if (d.values) for (const x of Array.isArray(v) ? v : [v]) if (!d.values.includes(x))
+        err(r, `${a.name}/field-value`, `${d.field} '${x}' must be one of [${d.values.join(", ")}]`, d.field);
     }
   };
 
   // 0. The profile.
   if (readable(p)) {
     need(p, ["operbe", "operations", "behaviors", "uis"]);
+    if ("operbe" in p.fields && str(p, "operbe") !== VERSION) err(p, "operbe/version", `this build of operbe reads 'operbe: ${VERSION}'; this project says '${str(p, "operbe")}'`, "operbe");
     for (const t of ["Decisions", "Known deviations"]) if (!p.sections.some((s) => s.title === t)) err(p, "operbe/section-missing", `missing section '${t}'`);
     fieldsOk(p);
   }
@@ -119,6 +147,7 @@ export function check(m: Model): Finding[] {
     if (because && cls !== "change") err(o, "operbe/named-because", "only a change can be named-because", "named-because");
     if (!["yes", "no"].includes(str(o, "safe-to-repeat"))) err(o, "operbe/safe-to-repeat", "safe-to-repeat must be yes or no", "safe-to-repeat");
     if (!RISKS.includes(str(o, "risk"))) err(o, "operbe/risk", `risk must be one of ${py(sorted(RISKS))}`, "risk");
+    if (cls === "query" && str(o, "safe-to-repeat") === "no") err(o, "operbe/query-repeat", "a query is always safe to repeat", "safe-to-repeat");
     if (cls === "query" && str(o, "risk") !== "reads") err(o, "operbe/risk", "a query's risk is always 'reads'", "risk");
     if (!BATCH.includes(str(o, "many-at-once"))) err(o, "operbe/many-at-once", `many-at-once must be one of ${py(sorted(BATCH))}`, "many-at-once");
     needSections(o, ["Sentence", "Holds only if"]);
@@ -260,7 +289,7 @@ export function check(m: Model): Finding[] {
 // Retired records don't count: `firm` out of everything still wanted.
 export interface Counts {
   errors: number; gaps: number;
-  behaviors: { firm: number; rough: number; retired: number };
+  behaviors: { firm: number; rough: number; retired: number } | null;     // null: not counted (reconcile)
   clientActions: { firm: number; rough: number; retired: number } | null;   // null: the project keeps none
 }
 export function counts(m: Model, findings: Finding[]): Counts {
@@ -280,5 +309,5 @@ export function counts(m: Model, findings: Finding[]): Counts {
 export function summary(c: Counts): string {
   const firm = (t: { firm: number; rough: number }) => `${t.firm}/${t.firm + t.rough} firm`;
   const n = (k: number, w: string) => `${k} ${w}${k === 1 ? "" : "s"}`;
-  return [n(c.errors, "error"), n(c.gaps, "gap"), `behaviors ${firm(c.behaviors)}`, ...(c.clientActions ? [`client actions ${firm(c.clientActions)}`] : [])].join(" · ");
+  return [n(c.errors, "error"), n(c.gaps, "gap"), ...(c.behaviors ? [`behaviors ${firm(c.behaviors)}`] : []), ...(c.clientActions ? [`client actions ${firm(c.clientActions)}`] : [])].join(" · ");
 }

@@ -15,6 +15,7 @@ try {
   writeFileSync(join(dir, "package.json"), '{"name":"consumer","private":true,"type":"module"}');
   execFileSync("npm", ["install", "--silent", "--no-audit", "--no-fund", join(dir, tgz)], { cwd: dir });
   const npx = (...args: string[]) => spawnSync("npx", ["--no-install", "operbe", ...args], { cwd: dir, encoding: "utf8" });
+  const npxIn = (input: string, ...args: string[]) => spawnSync("npx", ["--no-install", "operbe", ...args], { cwd: dir, encoding: "utf8", input });
   const example = join(dir, "node_modules/operbe/skills/operbe/example");     // the skill ships inside
 
   const ok = npx("check", example);
@@ -24,6 +25,14 @@ try {
   assert.equal(json.counts.errors, 0);
   assert.equal(npx("check", dir).status, 1);                                  // no operbe.md: an error, not a crash
   assert.equal(npx("nonsense").status, 2);
+
+  // reconcile: names on stdin, one per line or a JSON array (M1: JSON in, JSON out).
+  const ops = ["archive-conversation", "unarchive-conversation", "set-conversation-title", "list-conversations"];
+  assert.equal(npxIn(ops.join("\n"), "reconcile", example, "--kind", "operation", "--names", "-").status, 0);
+  const r = npxIn(JSON.stringify([...ops.slice(1), "delete-everything"]), "reconcile", example, "--kind", "operation", "--names", "-", "--json");
+  assert.equal(r.status, 1);
+  assert.deepEqual(JSON.parse(r.stdout).findings.map((f: any) => f.rule).sort(), ["operbe/reconcile-unbuilt", "operbe/reconcile-unlisted"]);
+  assert.equal(npx("reconcile", example, "--kind", "client-action", "--names", "-").status, 2);   // no --ui
 
   // Big output over a pipe arrives whole (it once stopped at 64 KB).
   const big = join(dir, "big");
