@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.0-rc.3 (2026-12-02)
+The model, made clear (Trevor, 2026-12-02). Breaking for projects on rc.2; `operbe check` names each old name it finds (`operbe/renamed`). Description format `operbe.description/1` is kept, and freezes at 1.0.0.
+- **Front ends are everything that acts for a person:** native apps, the web, a command line a person types into, an assistant over MCP, an API's Actions. The profile's `uis` is now `front-ends`, and every front end keeps a coverage file.
+- **Behaviors are every front end's contract**, not UIs' only. They describe front ends (their actions and screens); actions call operations. The lists are two relationships, never a line. A behavior's `operations` is the operations whose outcome it describes; an action's is the operations it calls.
+- **Client actions are actions**, everywhere: the folder `actions/`, the profile's `actions:`, a behavior's `actions: none`, the description's `actions`, diff kinds `action.*`, `operbe new action`, `reconcile --kind action --front-end <name>` (was `--ui`).
+- **Groups:** the profile's `groups:` names sets of front ends, one indented `name: [a, b]` line each (`screens: [phone, desktop, web]`); `applies-to` takes `all`, a group, or a list of front ends and groups. This is the header grammar's one indented field.
+- **The two sets a surface offers:** Actions ("Use Actions to act for a person", `…/actions/<name>`; such a surface is a front end) and Operations ("Use Operations to build your own front end", `…/operations/<name>`). The profile's `operations-offered-on` names the surfaces that offer Operations. An MCP server offers Actions by default.
+- **New rules:** `operbe/action-wider` (error: an action applies wider than the behaviors that describe it), `operbe/action-missing` (gap: a behavior, a show included, describes no action, or none on a front end it applies to), `operbe/groups`, `operbe/renamed`; an empty coverage file is a gap. Nothing is inferred: opting out is `applies-to`, `actions: none` or `not-here`. `operbe/not-carried` (inferred from a behavior's operations) is gone.
+- **Renamed rule ids:** `operbe/client-actions-folder` is `operbe/actions-folder`; `operbe/coverage-ui` is `operbe/coverage-front-end`.
+- **diff:** `profile.ui-added`/`-removed` are `profile.front-end-added`/`-removed`; new `profile.group-changed` (warning; a new group is info) and `coverage.file-added`/`-removed` (info, for a coverage file with no lines).
+- **The skill** is rewritten to these words: a "How the three lists relate" section, `references/actions.md` (was `client-actions.md`), writing for every front end (behaviors.md §6), and the example now has an MCP front end and a `screens` group. A test (`test/words.ts`) fails on chain phrasing in the method's text.
+- **Chugg:** `migrations/chugg/rename.ts` takes the Spec from rc.2 (or 0.2) to rc.3.
+
+What a project on rc.2 does: rename the folder `client-actions/` to `actions/`; in `operbe.md`, write `front-ends:` for `uis:` and `actions:` for `client-actions:`, and add `groups:` if any behavior is about a screen; on behaviors, write `actions: none` for `client-actions: none`; run `npx operbe check` and work through the new `action-missing` gaps.
+
 ## 1.0.0-rc.2 (2026-11-30)
 Fixes from Chugg Lead's independent review of rc.1, and from testing on fake repos.
 - **Keys from files never touch JS objects' prototypes.** Every map built from a project's text has no prototype, so a header such as `constructor.keys: x` can't overwrite `Object.keys` in the host process.
