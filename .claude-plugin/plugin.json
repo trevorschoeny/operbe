@@ -1,7 +1,7 @@
 {
   "name": "operbe",
-  "version": "1.0.0-rc.2",
-  "description": "operbe, the operations and behaviors method. A software development method for projects with a server and front ends (UI, MCP, command line, API): one list of operations that every front end uses, one list of behaviors that every UI is built from and checked against, and optionally one catalogue of client actions that a command palette, shortcuts and an AI assistant use to work the UI.",
+  "version": "1.0.0-rc.3",
+  "description": "operbe, the operations and behaviors method. A software development method for projects with a server and front ends (native apps, web, a command line, an MCP server, an API's Actions): one list of operations, called by every front end's actions; one list of behaviors, the parity contract that describes every front end's actions and screens; and a list of actions, what each front end does for a person.",
   "author": {
     "name": "Trevor Schoeny"
   },

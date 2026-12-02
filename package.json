@@ -1,7 +1,7 @@
 {
   "name": "operbe",
-  "version": "1.0.0-rc.2",
-  "description": "operbe, the operations and behaviors method: read, check, reconcile, describe and diff a project's operations, behaviors and client actions.",
+  "version": "1.0.0-rc.3",
+  "description": "operbe, the operations and behaviors method: read, check, reconcile, describe and diff a project's operations, behaviors and actions, for every front end it names.",
   "license": "MIT",
   "author": "Trevor Schoeny",
   "repository": "https://github.com/trevorschoeny/operbe",

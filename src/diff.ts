@@ -56,7 +56,7 @@ function coreLevel(what: "operation" | "behavior" | "action", field: string, bef
     default: return "info";
   }
   if (what === "action") switch (field) {
-    case "class": return "breaking";                                               // a show may now send a change
+    case "class": return "breaking";                                               // a show may now call a change
     case "operations": case "available-when": case "behaviors": return "warning";
     default: return "info";
   }
@@ -166,10 +166,11 @@ export function diff(a: Description, b: Description): Change[] {
   const fa: string[] = P["front-ends"] ?? [], fb: string[] = Q["front-ends"] ?? [];
   for (const fe of fa) if (!fb.includes(fe)) add({ kind: "profile.front-end-removed", record: "profile", field: fe, level: "warning", message: `front end '${fe}' was removed` });
   for (const fe of fb) if (!fa.includes(fe)) add({ kind: "profile.front-end-added", record: "profile", field: fe, level: "info", message: `front end '${fe}' was added` });
-  // A group's front ends are what every behavior naming it applies to: a change to one is a warning.
+  // A group's front ends are what every behavior naming it applies to: changing or removing one is a
+  // warning. A new group is info: nothing could name it before (found on fake repos).
   const ga: Obj = P.groups ?? {}, gb: Obj = Q.groups ?? {};
   for (const g of [...new Set([...Object.keys(ga), ...Object.keys(gb)])].sort()) if (!same(own(ga, g), own(gb, g)))
-    add({ kind: "profile.group-changed", record: "profile", field: g, before: own(ga, g), after: own(gb, g), level: "warning", message: `group '${g}': ${show(own(ga, g))} -> ${show(own(gb, g))}` });
+    add({ kind: "profile.group-changed", record: "profile", field: g, before: own(ga, g), after: own(gb, g), level: own(ga, g) === undefined ? "info" : "warning", message: `group '${g}': ${show(own(ga, g))} -> ${show(own(gb, g))}` });
   const pe = extFields(P), qe = extFields(Q);
   for (const f of [...new Set([...pe.keys(), ...qe.keys()])].sort()) if (!same(pe.get(f), qe.get(f)))
     add({ kind: "profile.field-changed", record: "profile", field: f, before: pe.get(f), after: qe.get(f), level: "info", message: `${show(pe.get(f))} -> ${show(qe.get(f))}` });

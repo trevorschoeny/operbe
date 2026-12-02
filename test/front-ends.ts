@@ -114,6 +114,10 @@ has(lines(files()), "gap operbe/action-missing B-0004: B-0004 'Rename a conversa
   const wider = edit(files(), "operbe.md", (t) => t.replace("front-ends: [phone, desktop, mcp]", "front-ends: [phone, desktop, mcp, web]").replace("screens: [phone, desktop]", "screens: [phone, desktop, web]"));
   assert.deepEqual(kinds(files(), wider), ["info profile.front-end-added web", "warning profile.group-changed screens"]);
   assert.deepEqual(kinds(wider, files()), ["warning profile.front-end-removed web", "warning profile.group-changed screens"]);
+  // A new group is info: nothing could name it before. Found on fake repos (adopting showed a warning).
+  const noGroup = edit(files(), "operbe.md", (t) => t.replace("groups:\n  screens: [phone, desktop]\n", "").replace("applies-to: screens", "applies-to: [phone, desktop]"));
+  edit(noGroup, "behaviors/B-0003.md", (t) => t.replace("applies-to: screens", "applies-to: [phone, desktop]"));
+  assert.deepEqual(kinds(noGroup, files()), ["info profile.group-changed screens"]);
 }
 
 // reconcile: actions by front end, a group counting as its front ends.

@@ -29,7 +29,7 @@ const withArch = (fs: Record<string, string>, decl: string) => {
 };
 
 // 1. Keys from a file never reach Object's prototype: `constructor.*`, `prototype.*`, a record,
-// a section and a UI named after one, through read -> check -> describe -> diff.
+// a section and a front end named after one, through read -> check -> describe -> diff.
 {
   const fs = files();
   edit(fs, "behaviors/B-0001.md", (t) => t.replace("form: 1\n", "form: 1\nconstructor.keys: x\nconstructor.assign: y\nprototype.x: z\nconstructor: q\n"));

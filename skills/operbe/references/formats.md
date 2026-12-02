@@ -375,7 +375,7 @@ The JSON Schema is `schema/description.schema.json` in the package, and `operbe 
 | `profile.deviation-added` | breaking: Known deviations, matched by key (§1), may only shrink |
 | `profile.deviation-changed` | warning: a deviation with the same key was reworded; check it did not widen |
 | `profile.front-end-removed` | warning |
-| `profile.group-changed` | warning: a group's front ends changed, so what its behaviors apply to changed |
+| `profile.group-changed` | warning: a group's front ends changed or it was removed, so what its behaviors apply to changed. A new group is info. |
 | `architecture.loosened` | a declaration that lowers a diff rule's level or removes the rule, relaxes a field's `required`, widens its `values` or drops it: warning, and breaking when the rule lowered was breaking |
 | `description.changed` | warning: the bodies differ and no other kind says how (a reordered list, say). The digest never changes silently. |
 | `finding.appeared` | an error: warning. A gap: info. |

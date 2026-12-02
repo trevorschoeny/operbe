@@ -243,7 +243,7 @@ export function check(m: Model): Finding[] {
       for (const o of used) if (!ops.has(o)) err(a, "operbe/unknown-reference", `operation '${o}' is not in the operation list`, "operations");
       const sent = used.filter((o) => sends(ops.get(o)));       // the changes and signals it calls
       const local = str(a, "local") === "yes", because = str(a, "show-because").trim();
-      // The class must not lie: a show sends only queries, unless the project decided the change is
+      // The class must not lie: a show calls only queries, unless the project decided the change is
       // a consequence the person already agreed to, and says so in show-because.
       if (cls === "show" && sent.length && !because) err(a, "operbe/show-sends", `a show may call only queries, but lists ${py(sent)}; if the project decided this change is already agreed to, say why in 'show-because'`, "operations");
       if (a.fields["show-because"]?.value && !(cls === "show" && sent.length)) err(a, "operbe/show-because", "'show-because' is only for a show that lists a change", "show-because");
