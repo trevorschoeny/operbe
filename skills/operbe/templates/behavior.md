@@ -4,7 +4,7 @@ name:
 status: rough
 form: 1
 applies-to: all
-operations: []
+operations: []                # the operations whose outcome it describes
 replaced-by:
 ---
 

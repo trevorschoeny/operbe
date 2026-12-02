@@ -7,7 +7,7 @@
 - 1. The profile: `operbe.md`
 - 2. An operation
 - 3. A behavior
-- 4. A client action
+- 4. An action
 - 5. Coverage
 - 6. Architecture declarations
 - 7. The description
@@ -45,7 +45,8 @@ Each of these is an error, reported with its line, and is never silently read so
 | `operbe/unknown-field` | an unprefixed key that operbe doesn't define for that kind of file |
 | `operbe/undeclared-architecture` | a prefixed key whose architecture isn't listed in the profile's `architectures` |
 | `operbe/conflict` | a file with conflict markers (a line starting `<<<<<<<`), from a merge left unresolved |
-| `operbe/path` | a profile folder with `..` or an absolute path, or a UI or architecture name with a slash or starting with a dot: it would be read from outside the project, so it isn't read |
+| `operbe/path` | a profile folder with `..` or an absolute path, or a front end or architecture name with a slash or starting with a dot: it would be read from outside the project, so it isn't read |
+| `operbe/renamed` | a name from before 1.0.0-rc.3: `uis` (now `front-ends`), `client-actions` in the profile or on a behavior (now `actions`), or a `client-actions/` folder (now `actions/`). The message names the new one. |
 
 ## Where things live
 
@@ -55,8 +56,8 @@ By default, at the project's root:
 operbe.md                    the project's profile
 operations/<name>.md         one file per operation
 behaviors/<id>.md            one file per behavior
-behaviors/coverage/<ui>.md   one file per UI
-client-actions/<name>.md     one file per client action (optional list)
+behaviors/coverage/<fe>.md   one file per front end
+actions/<name>.md            one file per action (optional list)
 ```
 
 A project may move the folders; it says where in `operbe.md`.
@@ -68,8 +69,10 @@ A project may move the folders; it says where in `operbe.md`.
 operbe: 1
 operations: operations            # folder of operation records
 behaviors: behaviors              # folder of behavior records
-client-actions: client-actions    # folder of client action records; leave the line out if the project keeps none
-uis: [phone, desktop]             # the project's UIs; [] if it has none
+actions: actions                  # folder of action records; leave the line out if the project keeps none
+front-ends: [phone, desktop, mcp] # everything that acts for a person
+screens: [phone, desktop]         # a group of front ends, named by its key
+operations-offered-on: [api]      # surfaces that offer the Operations set; leave the line out if none
 ---
 
 ## Decisions
@@ -85,8 +88,10 @@ Each deviation is one bullet (`- `), and may wrap onto the lines after it. Start
 |---|---|
 | `operbe` | The version of the method the project follows: `1`. A build of operbe reports any version it doesn't read. |
 | `operations`, `behaviors` | Folders, relative to this file. |
-| `client-actions` | Optional. A folder, relative to this file. A project without the line keeps no client actions, and nothing about them is checked. |
-| `uis` | Names of the project's UIs. Other front ends are not listed: they have no behaviors. |
+| `actions` | Optional. A folder, relative to this file. A project without the line keeps no actions, and nothing about them is checked. |
+| `front-ends` | Names of the project's front ends: everything that acts for a person, whether it has a screen (a native app, the web app) or not (a command line, an MCP server, an API that offers Actions). Behaviors describe each one, and each keeps a coverage file. `[]` if there are none yet. |
+| a group | Any other unprefixed field whose value is a list names a group of front ends: `screens: [phone, desktop, web]`. Every item is a name from `front-ends`. A group's name is not a front end's name, and not `all`. |
+| `operations-offered-on` | Optional. A list of the surfaces (an API, an MCP server) that offer the project's Operations set to outsiders (`actions.md`, section 10). The names are the project's own; a surface that also offers Actions is a front end, listed under `front-ends` by the same name. |
 | `architectures` | Optional. A list of the architectures whose prefixed fields the project's records carry, e.g. `[chugg]`. |
 | Decisions | Required section; may be empty. |
 | Known deviations | Required section; may be empty. |
@@ -139,8 +144,8 @@ id: B-0031
 name: Profile bubble
 status: firm                  # rough | firm | retired
 form: 1
-applies-to: all               # all, or [phone, desktop]
-operations: []                # names from the operation list
+applies-to: all               # all, a group, or [phone, desktop]
+operations: []                # the operations whose outcome it describes
 replaced-by:                  # an id; only when retired
 ---
 
@@ -159,23 +164,23 @@ replaced-by:                  # an id; only when retired
 |---|---|
 | `id` | `B-` and a number. Permanent, never reused. Same as the file name. |
 | `name` | Short and unique. |
-| `status` | `rough` (still being worked out), `firm` (at least one real UI has built it and it reads the same to everyone) or `retired` (no longer wanted). |
+| `status` | `rough` (still being worked out), `firm` (at least one real front end has built it and it reads the same to everyone) or `retired` (no longer wanted). |
 | `form` | A whole number, 1 or more. It goes up when the meaning changes, and stays put for wording fixes. |
-| `applies-to` | `all`, or a list of names from the profile's `uis`. |
-| `operations` | Names that exist in the operation list. May be empty. |
+| `applies-to` | `all`, a group's name, or a list of front ends and groups from the profile. |
+| `operations` | The operations whose outcome it describes: names that exist in the operation list. A reference, not a step. May be empty. |
 | `replaced-by` | Required when `retired`; otherwise empty. |
-| `client-actions` | Optional. `none` says no client action carries this behavior out, because there is nothing to call or because the designer chose not to offer it; a comment on the line says which. The check then doesn't report it. |
+| `actions` | Optional. `none` says this behavior describes no action, because there is nothing to ask for (a placement, a look, a gesture) or because the designer chose not to offer it; a comment on the line says which. The check then doesn't look for its actions. |
 | Statement | Required. |
 | Examples | Required. At least two, each a list item. A `rough` behavior may have fewer. |
 | Changes | Required. One list item per form, newest first. |
 
-Optional sections, only under these names: **Flow**, **Appears when**, **Usable when**, **Undo**, **Differs on**. No other sections.
+Optional sections, only under these names: **Flow**, **Appears when**, **Usable when**, **Undo**, **Differs on** (a front end where the same rule takes another form). No other sections.
 
 Order: Statement, then any optional sections, then Examples, then Changes.
 
-## 4. A client action: `client-actions/<name>.md`
+## 4. An action: `actions/<name>.md`
 
-Only in a project whose profile has a `client-actions` line. The file name is the action's name.
+Only in a project whose profile has an `actions` line. The file name is the action's name.
 
 ```
 ---
@@ -183,11 +188,11 @@ name: archive-conversation
 class: do                     # show | prepare | do
 status: firm                  # rough | firm | retired
 form: 1
-behaviors: [B-0001]           # the behaviors it carries out; at least one
-operations: [archive-conversation]
+behaviors: [B-0001]           # the behaviors that describe it; at least one
+operations: [archive-conversation]   # the operations it calls
 available-when: the conversation is not already archived and I may change it
-applies-to: all               # all, or [phone, desktop]
-replaced-by:                  # a client action's name; only when retired
+applies-to: all               # all, a group, or [phone, desktop]
+replaced-by:                  # an action's name; only when retired
 ---
 
 ## Sentence
@@ -204,16 +209,16 @@ Archive {conversation}.
 
 | Field | Rule |
 |---|---|
-| `name` | Lowercase words joined by hyphens: a verb, then the thing. Unique among client actions, and never changed. It may be the same as an operation's name. |
+| `name` | Lowercase words joined by hyphens: a verb, then the thing. Unique among actions, and never changed. It may be the same as an operation's name. |
 | `class` | Exactly one of `show`, `prepare`, `do`. |
 | `status` | `rough`, `firm` or `retired`, with the same meanings as for a behavior. |
 | `form` | A whole number, 1 or more. It goes up when the class, the inputs, the operations, the condition or the results change in meaning. |
-| `behaviors` | A list of ids that exist and are not retired. At least one. |
-| `operations` | A list of names from the operation list. A `show` lists only queries. A `do` lists at least one change or signal, unless it is local. |
+| `behaviors` | The behaviors that describe it: a list of ids that exist, are not retired, and don't say `actions: none`. At least one. |
+| `operations` | The operations it calls: a list of names from the operation list. A `show` lists only queries. A `do` lists at least one change or signal, unless it is local. |
 | `show-because` | Only on a `show` that lists a change: why the project decided this change is a consequence the person has already agreed to, naming the decision in `operbe.md`. Without it, a `show` lists only queries. |
 | `local` | Optional. `yes` on a `do` that commits something on the device alone and so lists no change. |
 | `available-when` | The condition in words, or `always`. "I" is the person at the screen. |
-| `applies-to` | `all`, or a list of names from the profile's `uis`. |
+| `applies-to` | `all`, a group's name, or a list of front ends and groups from the profile. No wider than the behaviors that describe it. |
 | `replaced-by` | Required when `retired`; otherwise empty. |
 | Sentence | Required. One sentence, every input in `{braces}`. |
 | Inputs | Required when the sentence has inputs. One list item for each, starting with the name in the braces and a colon: what it is, how a caller names it, the values allowed if they are few, and whether it is needed. |
@@ -223,9 +228,19 @@ Optional section: **Unavailable**, the reasons it can't run, in the behavior's o
 
 Order: Sentence, Inputs, Unavailable, Result.
 
-## 5. Coverage: `behaviors/coverage/<ui>.md`
+Behaviors and actions are checked against each other (`actions.md`, section 9). Nothing is inferred from a behavior's operations or its wording; opting out is only what the records say (`applies-to`, `actions: none`, `not-here`):
 
-One file per UI, named as in the profile.
+| Rule | Level | When |
+|---|---|---|
+| `operbe/action-wider` | error | an action applies to a front end that no behavior describing it applies to |
+| `operbe/action-missing` | gap | a behavior that isn't retired and doesn't say `actions: none` describes no action; or describes some, but none that applies to a front end the behavior applies to (one gap per front end) |
+| `operbe/behavior-not-callable` | error | an action names a behavior that says `actions: none` |
+
+A project with no `actions` line keeps no actions, and none of these apply.
+
+## 5. Coverage: `behaviors/coverage/<fe>.md`
+
+One file per front end, named as in the profile. A front end with no coverage file, or one with no lines, has built nothing yet: a gap (`operbe/coverage-missing`).
 
 ```
 # Coverage: phone
@@ -240,9 +255,9 @@ One file per UI, named as in the profile.
 
 | Column | Rule |
 |---|---|
-| `id` | A behavior that applies to this UI, or the name of a client action that does. At most one line each. Any other line is ignored. |
-| `value` | `honours`, `differs`, `limited` or `not-here`. A behavior with no line in the file hasn't been built on this UI yet. A `rough` behavior may have lines. |
-| `form` | For `honours`, `differs` and `limited`: the form the UI was built against. |
+| `id` | A behavior that applies to this front end, or the name of an action that does. At most one line each. Any other line is ignored. |
+| `value` | `honours`, `differs`, `limited` or `not-here`. A behavior with no line in the file hasn't been built on this front end yet. A `rough` behavior may have lines. |
+| `form` | For `honours`, `differs` and `limited`: the form the front end was built against. |
 | `note` | Required for `differs`, `limited` and `not-here`. |
 
 ## 6. Architecture declarations: `<arch>/architecture.md`
@@ -273,7 +288,7 @@ format: 1
 | Column | Rule |
 |---|---|
 | `field` | With its prefix. |
-| `on` | `operation`, `behavior` or `client-action`. |
+| `on` | `operation`, `behavior` or `action`. |
 | `required` | `yes`, `no`, `when <field> is <value>` or `when <field> is [a, b]`. `<field>` may be operbe's (`class`, `named-because`, `status`) or the architecture's. |
 | `values` | Optional. A list of the values allowed; with none, the value is free text. A list field's every item must be one of them. |
 | Diff rules: `change` | `added`, `removed` or `changed`. |
@@ -310,11 +325,11 @@ Anything a table can't say is a check in code, which the host runs itself.
 
 | Part | What it holds |
 |---|---|
-| `profile` | `operbe`, `uis`, `architectures` and `sections` (folders are where things are, not what they are, so they are left out). |
+| `profile` | `operbe`, `front-ends`, `groups` (by name, each a list of front ends, as written), `operations-offered-on`, `architectures` and `sections` (folders are where things are, not what they are, so they are left out). |
 | `operations` | By name. Each operation's header fields, `sections`, `ext`, and `effect`: `reads` for a query, `changes` for a change, `passes` for a signal. |
 | `behaviors` | By id. Header fields, `sections`, `ext`. |
-| `client-actions` | By name. Header fields, `sections`, `ext`. Absent when the profile has no `client-actions` line. |
-| `coverage` | By UI, then by behavior id or client action name: `{value, form?, note?}`. A UI with no coverage file is absent. |
+| `actions` | By name. Header fields, `sections`, `ext`. Absent when the profile has no `actions` line. |
+| `coverage` | By front end, then by behavior id or action name: `{value, form?, note?}`. A front end with no coverage file is absent. |
 | `architectures` | By name, each declaration: `fields` sorted by (field, on), `diff-rules` sorted by (field, change). |
 
 How it is normalized:
@@ -323,22 +338,22 @@ How it is normalized:
 - **Unknown unprefixed fields are left out** (check reports them). An architecture's field goes under `ext.<arch>.<rest of the key>`, as written: `chugg.op` is `ext.chugg.op`.
 - **Sections** are a list of `{title, text}` in written order; text has LF line endings and is trimmed.
 - **Records are keyed by name** (id for behaviors), never by file path. A record file with no header is left out.
-- **Coverage rows** are those whose first cell is a behavior id or client action name, with four cells; the first row for an id counts. `\|` is a pipe inside a cell.
+- **Coverage rows** are those whose first cell is a behavior id or action name, with four cells; the first row for an id counts. `\|` is a pipe inside a cell.
 - **`form`** is an integer when it is a whole number no bigger than 2^53 − 1; otherwise it stays text (and check reports it).
 - **Unicode stays as written.** Text that isn't NFC is reported (`operbe/not-nfc`), not changed.
 - **Bytes:** RFC 8785: object keys sorted by UTF-16 code units, no whitespace, integers only, UTF-8.
 
-**`derived`**: `tool` (the build), `used-by` (which behaviors and client actions name each operation), `statuses` (firm, rough, retired per kind), `coverage` (per UI: honours, differs, limited, not-here, and unbuilt for applying, unretired behaviors with no row), and per client action its `class`, the highest `risk` among its operations (reads < changes < changes-rights < destroys) and `irreversible` (one of its changes or signals has `taken-back-by: nothing`).
+**`derived`**: `tool` (the build), `used-by` (which behaviors describe each operation's outcome, and which actions call it), `statuses` (firm, rough, retired per kind), `coverage` (per front end: honours, differs, limited, not-here, and unbuilt for applying, unretired behaviors with no row; a group in `applies-to` counts as its front ends), and per action its `class`, the highest `risk` among the operations it calls (reads < changes < changes-rights < destroys) and `irreversible` (one of its changes or signals has `taken-back-by: nothing`).
 
 The JSON Schema is `schema/description.schema.json` in the package, and `operbe schema` prints it. The `conformance/` folder holds project folders with the exact body bytes and digest each must give.
 
 ## 8. Diff
 
-`diff(a, b)` compares two descriptions (never the files), so the sides may come from anywhere: two commits, a release and a working copy. Each change is `{kind, record, field?, before?, after?, level, message}`. `record` always names the record (an operation's or client action's name, a behavior's id, `profile`, an architecture's name). The levels:
+`diff(a, b)` compares two descriptions (never the files), so the sides may come from anywhere: two commits, a release and a working copy. Each change is `{kind, record, field?, before?, after?, level, message}`. `record` always names the record (an operation's or action's name, a behavior's id, `profile`, an architecture's name). The levels:
 
 | Level | Meaning |
 |---|---|
-| `breaking` | a caller, a UI or an assistant built against `a` may now be wrong |
+| `breaking` | a caller or a front end built against `a` may now be wrong |
 | `warning` | worth a look before it merges |
 | `info` | recorded, nothing more |
 
@@ -348,27 +363,28 @@ The JSON Schema is `schema/description.schema.json` in the package, and `operbe 
 | `operation.effect-changed` | breaking, with the effect `before` and `after`. A class change that changes the effect. |
 | `operation.field-changed` | `safe-to-repeat` yes → no, and a higher `risk`: breaking. A `risk` removed or not one operbe knows, `needs`, `taken-back-by`, `many-at-once`, and a class change that keeps the effect: warning. Anything else: info. |
 | `operation.section-changed` | `Holds only if`: warning. Other sections: info. |
-| `client-action.removed` | breaking (assistants call it by name) |
-| `client-action.field-changed` | `class`: breaking. `operations`, `behaviors`, `available-when`: warning. |
-| `client-action.retired` | warning |
+| `action.removed` | breaking (callers ask for it by name) |
+| `action.field-changed` | `class`: breaking. `operations`, `behaviors`, `available-when`: warning. |
+| `action.retired` | warning |
 | `behavior.removed` | warning (retire a behavior instead; ids are never reused) |
 | `behavior.field-changed` | `applies-to`, `operations`: warning. Anything else: info. |
-| `<kind>.demoted` | warning: a firm behavior or client action made rough again; UIs built it as firm |
-| `<kind>.form-up` | warning: UIs built against the old form are stale |
+| `<kind>.demoted` | warning: a firm behavior or action made rough again; front ends built it as firm |
+| `<kind>.form-up` | warning: front ends built against the old form are stale |
 | `coverage.worse` | warning: a lower value (honours, limited, differs, not-here, then no row), unless the record itself left |
 | `profile.deviation-added` | breaking: Known deviations, matched by key (§1), may only shrink |
 | `profile.deviation-changed` | warning: a deviation with the same key was reworded; check it did not widen |
-| `profile.ui-removed` | warning |
+| `profile.front-end-removed` | warning |
+| `profile.group-changed` | warning: a group's front ends changed, so what its behaviors apply to changed |
 | `architecture.loosened` | a declaration that lowers a diff rule's level or removes the rule, relaxes a field's `required`, widens its `values` or drops it: warning, and breaking when the rule lowered was breaking |
 | `description.changed` | warning: the bodies differ and no other kind says how (a reordered list, say). The digest never changes silently. |
 | `finding.appeared` | an error: warning. A gap: info. |
 | `<kind>.added`, `coverage.better`, `finding.resolved`, `architecture.changed`, `profile.field-changed`, `profile.section-changed`, and everything else | info |
 
-**Judged by the old side.** Every change is ranked by side `a`, the contract callers and UIs were built against, so a change can't loosen the rule that judges it.
+**Judged by the old side.** Every change is ranked by side `a`, the contract callers and front ends were built against, so a change can't loosen the rule that judges it.
 
 **An architecture's fields** (`ext`) are ranked by `a`'s declared diff rules (§6): `<kind>.field-added`, `-removed` or `-changed` at the declared level. A field no rule in `a` covers is `<kind>.field-unclassified`, at info, and is never dropped.
 
-**Rough records.** A behavior or client action that is `rough` in `a` is still being worked out, so all its changes, its own fields, its architecture fields and its coverage, are reported at `info` and never count as worse. One that was firm keeps its levels when it is made rough, and the demotion is a warning. Operations have no status, so this never softens an operation's change: `operation.effect-changed` is always breaking.
+**Rough records.** A behavior or action that is `rough` in `a` is still being worked out, so all its changes, its own fields, its architecture fields and its coverage, are reported at `info` and never count as worse. One that was firm keeps its levels when it is made rough, and the demotion is a warning. Operations have no status, so this never softens an operation's change: `operation.effect-changed` is always breaking.
 
 Two descriptions of different formats can't be compared.
 
@@ -382,7 +398,7 @@ Two descriptions of different formats can't be compared.
 | 1 | the project has errors (`check`, `reconcile`), or a change at the `--fail-on` level (`diff`) |
 | 2 | the command couldn't run: an unknown command or option, a file that can't be read, a root with no `operbe.md` (or no such folder), a description file that doesn't check out, or (with `--at`) jj missing or a revision that doesn't name exactly one commit |
 
-`operbe check` prints one line per finding, `file:line: level rule: message` (the line is left out when the problem is something missing), then a summary line such as `0 errors · 18 gaps · behaviors 0/240 firm · client actions 0/162 firm`. Firm counts leave retired records out. With `--json` it prints `{"findings": [...], "counts": {...}}`, each finding being `{rule, level, file, line?, record?, field?, message}`. Rule ids are stable: a rule keeps its id, and an id is never reused.
+`operbe check` prints one line per finding, `file:line: level rule: message` (the line is left out when the problem is something missing), then a summary line such as `0 errors · 18 gaps · behaviors 0/240 firm · actions 0/162 firm`. Firm counts leave retired records out. With `--json` it prints `{"findings": [...], "counts": {...}}`, each finding being `{rule, level, file, line?, record?, field?, message}`. Rule ids are stable: a rule keeps its id, and an id is never reused.
 
 `operbe describe [root]` prints the description (§7) as JCS on one line; `--pretty` indents it for people; `--body` prints exactly the bytes the digest is over, with no newline, so `operbe describe --body | shasum -a 256` gives the digest. It exits 0 whenever it could describe, errors or not: `check` is what fails. `operbe schema` prints the description's JSON Schema.
 
@@ -392,11 +408,11 @@ Two descriptions of different formats can't be compared.
 
 In TypeScript, `import { jjSource } from "operbe/jj"` gives `{source, commit, change, findings}` for a revision. The core (`operbe`) never loads it, so it never needs jj.
 
-`operbe index [root]` prints the behavior index (id, name, status, form), the coverage table (behavior by UI) and, where the project keeps client actions, the client action index (name, class, status, behaviors, each UI). They are never committed: a project from operbe 0.2 deletes its `behaviors/INDEX.md`, `behaviors/COVERAGE.md` and `client-actions/INDEX.md`.
+`operbe index [root]` prints the behavior index (id, name, status, form), the coverage table (behavior by front end) and, where the project keeps actions, the action index (name, class, status, behaviors, each front end). They are never committed: a project from operbe 0.2 deletes its generated `INDEX.md` and `COVERAGE.md` files.
 
-`operbe new operation|client-action <name> [root]` and `operbe new behavior "<behavior name>" [root]` write a record from its template into the folder the profile names. A behavior gets the next free `B-` number in this working copy; if a parallel change took the same number, the merge conflicts and the one not yet merged is renumbered (an id isn't published until it lands). It refuses a name that is taken or malformed (exit 2).
+`operbe new operation|action <name> [root]` and `operbe new behavior "<behavior name>" [root]` write a record from its template into the folder the profile names. A behavior gets the next free `B-` number in this working copy; if a parallel change took the same number, the merge conflicts and the one not yet merged is renumbered (an id isn't published until it lands). It refuses a name that is taken or malformed (exit 2).
 
-`operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|->` compares the records with the names the code has. The names are a JSON array of strings or one per line; `-` reads them from standard input. A record answers for the names its `--via` field lists (`chugg.op: room.send`), or else for its own name. Client actions need `--ui`, and only those that apply to that UI and aren't retired take part. Names are compared exactly: `*.archive` is a name, not a pattern.
+`operbe reconcile [root] --kind operation|action [--front-end <name>] [--via <field>] --names <file|->` compares the records with the names the code has. The names are a JSON array of strings or one per line; `-` reads them from standard input. A record answers for the names its `--via` field lists (`chugg.op: room.send`), or else for its own name. Actions need `--front-end`, and only those that apply to that front end and aren't retired take part. Names are compared exactly: `*.archive` is a name, not a pattern.
 
 | Rule | Level | When |
 |---|---|---|

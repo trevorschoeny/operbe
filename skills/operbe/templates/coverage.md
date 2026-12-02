@@ -1,4 +1,4 @@
-# Coverage: <ui>
+# Coverage: <front end>
 
 | id | value | form | note |
 |---|---|---|---|

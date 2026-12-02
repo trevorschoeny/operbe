@@ -19,7 +19,7 @@
 
 An **operation** is anything that passes through the server membrane. If a front end needs the server to do something or tell it something, that is an operation. If nothing crosses, there is no operation.
 
-A project has one set of operations, defined once. The UI, the MCP server, the command line, tests and scripts all use that same set, and no front end gets a private way in.
+A project has one set of operations, defined once. Every front end reaches it through its actions, and tests, scripts and outside builders use the same set (see `actions.md`, section 10). No front end gets a private way in.
 
 An operation is one intent, done completely or not at all, and the server may refuse it.
 
@@ -81,7 +81,7 @@ There is also a one-sentence test. Every operation can be said in one plain sent
 - Policy. Who may, when, in what order and with what defaults are settings and rules around operations.
 - A step. A flow having a step doesn't make the step an operation.
 - A mode. A flag that changes what an operation means is really a second operation.
-- Something shaped for one front end. If only one front end would ever want it, it belongs in that front end.
+- Something shaped for one front end. If only one front end would ever want it, it belongs in that front end, as an action.
 
 ## 7. What every operation declares
 
@@ -100,29 +100,28 @@ There is also a one-sentence test. Every operation can be said in one plain sent
 
 A project may add facts of its own, but it keeps these. The exact record form is in `formats.md`.
 
-These facts are stated once, on the operation, and every front end reads them from there. How a front end presents an operation (a button, a command, a tool) is that front end's business.
+These facts are stated once, on the operation, and everything that calls it reads them from there: each front end's actions, and outside builders using the Operations set.
 
 ## 8. Rules that hold everywhere
 
 1. The operation protects itself. It checks who may call it every time. When a front end hides or labels something, that is presentation and protects nothing.
 2. Changing who may do what is always its own operation. It is never a side effect of another one.
 3. Doing many at once is a separate operation from doing one.
-4. Front ends stay thin. A front end may group, rename or reshape operations for its users, but it adds no rules of its own.
+4. Front ends stay thin. A front end's actions may group or reshape operations for a person, but they add no rules of their own.
 5. Add late. When in doubt, leave an operation out: adding one later is safe, and changing or removing one is not.
-6. Where a project keeps client actions, every change records who asked: the person, or an assistant for them. How that is carried is the project's choice.
+6. Where a project keeps actions, every change records who asked: the person, or an assistant for them. How that is carried is the project's choice.
 
-## 9. Operations and behaviors
+## 9. Operations, actions and behaviors
 
-A project with a UI also has behaviors (see `behaviors.md`), which say what the designer wants the experience to be. The two are different things with different owners.
+Operations are called by actions, and described by behaviors (see `behaviors.md` and `actions.md`). The three are different things with different owners.
 
-| | Operation | Behavior |
-|---|---|---|
-| Says | what the system can do | what the experience is |
-| Is | code | documentation |
-| Lives | at the membrane | on the UI side |
-| Used by | every front end | UIs only |
+| | Operation | Action | Behavior |
+|---|---|---|---|
+| Says | what the server can do | what a front end does for a person | what must hold for the person |
+| Is | code at the server | code in a front end | documentation |
+| Related | called by actions | calls operations | describes actions and screens |
 
-A behavior may end in no operation, in one, or in several. An operation may serve many behaviors, or none if it is only used from the command line. The two lists are worked out together (see `tandem.md`).
+An action may call no operation, one, or several. An operation may be called by many actions, or by none if it is only offered to outside builders in the Operations set. A behavior's `operations` names the operations whose outcome it describes; that is a reference, not a step. The lists are worked out together (see `tandem.md`).
 
 ## 10. Checklist for adding an operation
 
