@@ -7,11 +7,12 @@
 import type { Finding } from "./findings.ts";
 import type { Source } from "./source.ts";
 
-export type Value = string | string[];
+// A header value: text, a list, or (only the profile's `groups`) a map of lists.
+export type Value = string | string[] | Record<string, string[]>;
 export interface Field { value: Value; line: number }
 export interface Section { title: string; text: string; line: number }
-export type Kind = "profile" | "operation" | "behavior" | "client-action" | "architecture";
-export const RECORD_KINDS = ["operation", "behavior", "client-action"] as const;
+export type Kind = "profile" | "operation" | "behavior" | "action" | "architecture";
+export const RECORD_KINDS = ["operation", "behavior", "action"] as const;
 export type RecordKind = (typeof RECORD_KINDS)[number];
 
 // One record file, as written.
@@ -29,13 +30,14 @@ export interface CoverageLine { line: number; cells: string[] }
 
 export interface Model {
   profile: Rec | null;                // null: there is no operbe.md
-  uis: string[];
-  folders: { operations: string; behaviors: string; clientActions: string | null };  // null: the project keeps no client actions; "": the line is empty
+  frontEnds: string[];                // everything that acts for a person, as the profile names them
+  groups: Record<string, string[]>;   // the profile's named groups of front ends, as written
+  folders: { operations: string; behaviors: string; actions: string | null };  // null: the project keeps no actions; "": the line is empty
   absent: string[];                   // folders the profile names that don't exist
   operations: Rec[];
   behaviors: Rec[];
-  clientActions: Rec[];
-  coverage: Record<string, { file: string; lines: CoverageLine[] | null }>;   // per UI; lines null: no file yet
+  actions: Rec[];
+  coverage: Record<string, { file: string; lines: CoverageLine[] | null }>;   // per front end; lines null: no file yet
   architectures: Architecture[];      // the declarations found; an architecture with no file has none
   findings: Finding[];                // what read itself found (the grammar)
 }
@@ -52,7 +54,8 @@ export interface Architecture { name: string; file: string; fields: DeclaredFiel
 // key: value          a key is lowercase words joined by hyphens, optionally prefixed `arch.`
 // key: [a, b]         a list; items are split on commas and trimmed, so an item can't hold a comma
 // key: value  # note  " #" then a space (or the line's end) starts a comment
-// Nothing else: no quotes, no indentation, no multi-line values.
+// Nothing else: no quotes, no multi-line values, and no indentation, except in the profile's
+// `groups`: the line `groups:` and then one indented `name: [a, b]` line per group.
 const KEY = /^[a-z0-9][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)*$/;
 const QUOTED = /^".*"$|^'.*'$/;
 
@@ -78,23 +81,28 @@ export function parseRecord(raw: string, file: string, kind: Kind): { rec: Rec; 
   if (end < 0) return { rec, findings };                         // check reports operbe/no-header
   rec.readable = true;
 
+  let groups: Record<string, string[]> | null = null as Record<string, string[]> | null;           // set while reading the profile's indented groups
   for (let i = 1; i < end; i++) {
-    const n = i + 1, line = lines[i];
-    if (!line.trim()) continue;
+    const n = i + 1, raw = lines[i];
+    if (!raw.trim()) continue;
+    const indented = /^\s/.test(raw);
+    if (!indented) groups = null;
+    const line: string = indented && groups ? raw.trimStart() : raw;
     // The comment. " #x" is a trap: it reads as part of the value but would cut it off here.
-    let body = line;
+    let body: string = line;
     const hash = line.indexOf(" #");
     if (hash >= 0) {
       const after = line[hash + 2];
       if (after !== undefined && after !== " ") say("operbe/comment-cuts-value", n, `' #' starts a comment, so the value is cut off at '${line.slice(hash + 1)}'; put a space after '#' if it is a comment`);
       body = line.slice(0, hash);
     }
-    const colon = body.indexOf(":");
-    const key = colon < 0 ? "" : body.slice(0, colon);
+    const colon: number = body.indexOf(":");
+    const key: string = colon < 0 ? "" : body.slice(0, colon);
     if (!KEY.test(key)) { say("operbe/header-line", n, "a header line is 'key: value', the key in lowercase words joined by hyphens"); continue; }
-    if (key in rec.fields) { say("operbe/duplicate-key", n, `'${key}' is already set above; this line is ignored`, key); continue; }
+    const into: Record<string, unknown> = indented && groups ? groups : rec.fields;
+    if (key in into) { say("operbe/duplicate-key", n, `'${key}' is already set above; this line is ignored`, key); continue; }
     const text = body.slice(colon + 1).trim();
-    let value: Value = text;
+    let value: string | string[] = text;
     if (text.startsWith("[")) {
       if (!text.endsWith("]")) say("operbe/list-syntax", n, "a list starts with '[' and ends with ']'", key);
       else {
@@ -104,7 +112,10 @@ export function parseRecord(raw: string, file: string, kind: Kind): { rec: Rec; 
         if (value.some((x) => /^"|"$/.test(x))) say("operbe/quoted-value", n, "quotes aren't part of the header grammar, and a list item can't hold a comma; write the items bare", key);
       }
     } else if (QUOTED.test(text)) say("operbe/quoted-value", n, "quotes aren't part of the header grammar and would be kept as written; write the value bare", key);
+    if (groups && into === groups) { groups[key] = Array.isArray(value) ? value : [value]; continue; }   // check says a group must be a list
     rec.fields[key] = { value, line: n };
+    // The profile's `groups:` with nothing after it opens the map its indented lines fill.
+    if (kind === "profile" && key === "groups" && value === "") rec.fields[key].value = groups = dict();
   }
 
   // Sections: each starts at a "## " line and runs to the next one. Text before the first belongs to none.
@@ -129,12 +140,14 @@ export function parseRecord(raw: string, file: string, kind: Kind): { rec: Rec; 
 // --- Field access, shared with check --------------------------------------------------------------
 export const str = (r: Rec | null, k: string): string => { const v = r?.fields[k]?.value; return typeof v === "string" ? v : ""; };
 export const list = (r: Rec | null, k: string): string[] => { const v = r?.fields[k]?.value; return Array.isArray(v) ? v : []; };
+// A value's items: a list as it is, text as one item (none if empty), a map as none.
+export const items = (v: Value | undefined): string[] => (Array.isArray(v) ? v : typeof v === "string" && v ? [v] : []);
 export const section = (r: Rec, title: string): string => r.sections.find((s) => s.title === title)?.text ?? "";
 
 // Project-relative folder from a profile value: "./ops/" -> "ops". null: it would leave the project
 // ("..", or an absolute path), which read refuses: a profile can't make operbe read outside its root.
 const folder = (v: string) => (/^[/\\]|^[a-zA-Z]:|(^|[/\\])\.\.([/\\]|$)/.test(v) ? null : v.split("/").filter((p) => p && p !== ".").join("/"));
-// A UI or architecture name becomes one path segment, so it is a plain name: no slash, no dot first.
+// A front end or architecture name becomes one path segment, so it is a plain name: no slash, no dot first.
 const SEGMENT = /^[^/\\.][^/\\]*$/;
 
 // --- The project ---------------------------------------------------------------------------------
@@ -148,7 +161,7 @@ export function read(src: Source): Model {
     if (i >= 0) findings.push({ rule: "operbe/conflict", level: "error", file, line: i + 1, message: "this file has conflict markers; resolve the conflict, and check again" });
     return text;
   };
-  const empty: Model = { profile: null, uis: [], folders: { operations: "operations", behaviors: "behaviors", clientActions: null }, absent: [], operations: [], behaviors: [], clientActions: [], coverage: {}, architectures: [], findings };
+  const empty: Model = { profile: null, frontEnds: [], groups: dict(), folders: { operations: "operations", behaviors: "behaviors", actions: null }, absent: [], operations: [], behaviors: [], actions: [], coverage: {}, architectures: [], findings };
   const raw = get("operbe.md");
   if (raw === null) {
     findings.push({ rule: "operbe/no-profile", level: "error", file: "operbe.md", message: "operbe.md not found; see references/adopting.md" });
@@ -165,21 +178,29 @@ export function read(src: Source): Model {
   const outside = (field: string, what: string) => findings.push({ rule: "operbe/path", level: "error", file: "operbe.md", line: profile.fields[field]?.line, field, message: `${what} would be read from outside the project; name something inside it` });
   const dirOf = (field: string) => { const d = folder(str(profile, field)); if (d === null) outside(field, `'${str(profile, field)}'`); return d; };
   const named = (field: string) => list(profile, field).filter((n) => SEGMENT.test(n) || (outside(field, `'${n}'`), false));
-  const uis = named("uis");
+  // A profile still on rc.2's names (`uis`, `client-actions`) is read by them, so check reports the
+  // rename once (operbe/renamed) instead of everything that follows from reading nothing.
+  const frontEnds = named("front-ends" in profile.fields ? "front-ends" : "uis");
+  const g = profile.fields.groups?.value;
+  const groups = g && typeof g === "object" && !Array.isArray(g) ? g : dict<string[]>();
   const ops = dirOf("operations") || "operations";
   const behs = dirOf("behaviors") || "behaviors";
-  const acts = "client-actions" in profile.fields ? dirOf("client-actions") ?? "" : null;
+  const actsField = "actions" in profile.fields ? "actions" : "client-actions" in profile.fields ? "client-actions" : null;
+  const acts = actsField ? dirOf(actsField) ?? "" : null;
+  // The folder's name before rc.3, still on disk and not what the profile names: rename it.
+  if (acts !== "client-actions" && src.list("client-actions") !== null)
+    findings.push({ rule: "operbe/renamed", level: "error", file: "client-actions", message: "the folder 'client-actions' was renamed 'actions' in operbe 1.0.0-rc.3; rename it, and write 'actions: actions' in operbe.md" });
 
   // Every .md file in a folder, except the generated files of operbe ≤ 0.2 and a README.
   const records = (dir: string, kind: Kind, keep: (f: string) => boolean = () => true) =>
     (src.list(dir) ?? []).filter((f) => f.endsWith(".md") && keep(f)).map((f) => load(`${dir}/${f}`, kind)).filter((r) => r !== null);
 
   const coverage: Model["coverage"] = dict();
-  for (const ui of uis) {
-    const file = `${behs}/coverage/${ui}.md`, text = get(file);
+  for (const fe of frontEnds) {
+    const file = `${behs}/coverage/${fe}.md`, text = get(file);
     const lines = text === null ? null : linesOf(text);
     if (lines?.at(-1) === "") lines.pop();
-    coverage[ui] = { file, lines: lines?.map((l, i) => ({ line: i + 1, cells: cellsOf(l) })) ?? null };
+    coverage[fe] = { file, lines: lines?.map((l, i) => ({ line: i + 1, cells: cellsOf(l) })) ?? null };
   }
 
   const architectures = named("architectures").flatMap((name) => {
@@ -191,12 +212,12 @@ export function read(src: Source): Model {
   });
 
   return {
-    profile, uis, findings, coverage, architectures,
-    folders: { operations: ops, behaviors: behs, clientActions: acts },
+    profile, frontEnds, groups, findings, coverage, architectures,
+    folders: { operations: ops, behaviors: behs, actions: acts },
     absent: [ops, behs, ...(acts ? [acts] : [])].filter((d) => src.list(d) === null),
     operations: records(ops, "operation"),
     behaviors: records(behs, "behavior", (f) => f.startsWith("B-")),
-    clientActions: acts ? records(acts, "client-action", (f) => f !== "INDEX.md" && f !== "README.md") : [],
+    actions: acts ? records(acts, "action", (f) => f !== "INDEX.md" && f !== "README.md") : [],
   };
 }
 

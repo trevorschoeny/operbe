@@ -30,7 +30,7 @@ assert.equal(parseRecord("---\r\na: 1\r\n---\r\n", "f.md", "operation").rec.fiel
 // A project in memory: read never throws, and the summary counts statuses.
 assert.deepEqual(check(read(mem({}))).map((f) => f.rule), ["operbe/no-profile"]);
 const m = read(mem({
-  "operbe.md": "---\noperbe: 1\noperations: operations\nbehaviors: behaviors\nuis: []\naprove: yes\nchugg.op: x\n---\n## Decisions\n## Known deviations\n",
+  "operbe.md": "---\noperbe: 1\noperations: operations\nbehaviors: behaviors\nfront-ends: []\naprove: yes\nchugg.op: x\n---\n## Decisions\n## Known deviations\n",
   "operations/send-thing.md": "---\nname: send-thing\nclass: query\n---\n",
   "behaviors/B-1.md": "---\nid: B-1\nname: One\nstatus: rough\nform: 1\napplies-to: all\noperations: [send-thing]\n---\n## Statement\nS.\n## Examples\n- a\n## Changes\n- form 1\n",
 }));
@@ -38,6 +38,6 @@ const f = check(m);
 assert.deepEqual(f.map((x) => `${x.file}:${x.line} ${x.rule}`), ["operbe.md:6 operbe/unknown-field", "operbe.md:7 operbe/undeclared-architecture"]);
 assert.equal(summary(counts(m, f)), "2 errors · 0 gaps · behaviors 0/1 firm");
 // The version this build reads, and a query that isn't safe to repeat.
-const v = read(mem({ "operbe.md": "---\noperbe: 0.2\noperations: o\nbehaviors: b\nuis: []\n---\n## Decisions\n## Known deviations\n", "o/look-thing.md": "---\nname: look-thing\nclass: query\nneeds: nothing\nsafe-to-repeat: no\ntaken-back-by: nothing\nrisk: reads\nmany-at-once: none\n---\n## Sentence\nS.\n## Holds only if\nAlways.\n", "b/x": "" }));
+const v = read(mem({ "operbe.md": "---\noperbe: 0.2\noperations: o\nbehaviors: b\nfront-ends: []\n---\n## Decisions\n## Known deviations\n", "o/look-thing.md": "---\nname: look-thing\nclass: query\nneeds: nothing\nsafe-to-repeat: no\ntaken-back-by: nothing\nrisk: reads\nmany-at-once: none\n---\n## Sentence\nS.\n## Holds only if\nAlways.\n", "b/x": "" }));
 assert.deepEqual(check(v).map((x) => `${x.file}:${x.line} ${x.rule}`), ["operbe.md:2 operbe/version", "o/look-thing.md:5 operbe/query-repeat"]);
 console.log("read: ok");

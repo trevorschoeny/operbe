@@ -10,7 +10,7 @@ metadata:
 
 operbe has each project keep three lists, for the front ends it names.
 
-A **front end** is anything that acts for a person: a native app, the web app, a command line a person types into, an assistant working over MCP, an API's Actions. The project's profile names each one.
+A **front end** is anything that acts for a person: a native app, the web app, a command line a person types into, an assistant working over MCP, an API's Actions. The project's profile names each one in `front-ends`, and may name groups of them in `groups` (such as `screens`, the ones with a screen).
 
 **Operations** are everything that crosses the server membrane. There is one set, defined once, and it is code at the server.
 

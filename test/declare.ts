@@ -7,7 +7,7 @@ const op = (name: string, cls: string, extra = "") =>
   `---\nname: ${name}\nclass: ${cls}\nneeds: nothing\nsafe-to-repeat: yes\ntaken-back-by: nothing\nrisk: ${cls === "query" ? "reads" : "changes"}\nmany-at-once: none\n${extra}---\n## Sentence\nS.\n## Holds only if\nAlways.\n`;
 const beh = (id: string, status: string, extra = "") =>
   `---\nid: ${id}\nname: N${id}\nstatus: ${status}\nform: 1\napplies-to: all\noperations: []\n${extra}---\n## Statement\nS.\n## Examples\n- a\n- b\n## Changes\n- form 1\n`;
-const profile = "---\noperbe: 1\noperations: operations\nbehaviors: behaviors\nuis: []\narchitectures: [acme, loose]\n---\n## Decisions\n## Known deviations\n";
+const profile = "---\noperbe: 1\noperations: operations\nbehaviors: behaviors\nfront-ends: []\narchitectures: [acme, loose]\n---\n## Decisions\n## Known deviations\n";
 const declaration = `---
 architecture: acme
 format: 1
@@ -74,5 +74,5 @@ assert.deepEqual(direct, []);
 assert.deepEqual(reconcile(m, { kind: "operation", names: ["send-thing", "POST /notes"] }).map((f) => f.rule).sort(),
   ["operbe/reconcile-unbuilt", "operbe/reconcile-unbuilt", "operbe/reconcile-unlisted"]);
 assert.match(reconcile(m, { kind: "operation", names: ["POST /notes"] }).find((f) => f.level === "error")!.message, /'POST \/notes' is in the code/);
-assert.throws(() => reconcile(m, { kind: "client-action", names: [] }), /needs `ui`/);
+assert.throws(() => reconcile(m, { kind: "action", names: [] }), /needs `frontEnd`/);
 console.log("declare: ok");

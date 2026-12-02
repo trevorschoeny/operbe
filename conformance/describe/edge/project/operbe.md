@@ -2,7 +2,7 @@
 operbe: 1          # the version
 operations: operations
 behaviors: behaviors
-uis: [web]
+front-ends: [web]
 architectures: [acme]
 ---
 

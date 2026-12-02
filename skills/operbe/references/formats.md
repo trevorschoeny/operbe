@@ -28,7 +28,7 @@ The header is the lines between a first line `---` and the next line `---`. Each
 
 - **A key** is lowercase words joined by hyphens (`taken-back-by`). An architecture's field takes its prefix: one lowercase label and a dot (`chugg.op`). Unprefixed keys are operbe's own; `operbe.` is reserved.
 - **A comment** starts at ` #` followed by a space or the line's end, and runs to the end of the line.
-- **Nothing else.** No quotes (a value is taken as written), no indentation, no value over several lines.
+- **Nothing else.** No quotes (a value is taken as written), no value over several lines, and no indentation, with one exception: the profile's `groups` is the line `groups:` followed by indented `name: [a, b]` lines, one per group. An indented line anywhere else is a header-line error.
 - Line endings may be LF or CRLF; they are read as LF. A byte-order mark at the start of a file is dropped. Text should be Unicode NFC.
 - **Sections** start at a `## ` line, except inside a fenced code block (```` ``` ```` or `~~~`).
 
@@ -71,7 +71,8 @@ operations: operations            # folder of operation records
 behaviors: behaviors              # folder of behavior records
 actions: actions                  # folder of action records; leave the line out if the project keeps none
 front-ends: [phone, desktop, mcp] # everything that acts for a person
-screens: [phone, desktop]         # a group of front ends, named by its key
+groups:                           # named groups of front ends, one indented line each
+  screens: [phone, desktop]
 operations-offered-on: [api]      # surfaces that offer the Operations set; leave the line out if none
 ---
 
@@ -90,7 +91,7 @@ Each deviation is one bullet (`- `), and may wrap onto the lines after it. Start
 | `operations`, `behaviors` | Folders, relative to this file. |
 | `actions` | Optional. A folder, relative to this file. A project without the line keeps no actions, and nothing about them is checked. |
 | `front-ends` | Names of the project's front ends: everything that acts for a person, whether it has a screen (a native app, the web app) or not (a command line, an MCP server, an API that offers Actions). Behaviors describe each one, and each keeps a coverage file. `[]` if there are none yet. |
-| a group | Any other unprefixed field whose value is a list names a group of front ends: `screens: [phone, desktop, web]`. Every item is a name from `front-ends`. A group's name is not a front end's name, and not `all`. |
+| `groups` | Optional. Named groups of front ends: the line `groups:`, then one indented `name: [a, b]` line per group, such as `  screens: [phone, desktop, web]`. Every item is a name from `front-ends`. A group's name is not a front end's name, and not `all`. A behavior or action may name a group in `applies-to`. Anything else about groups is an `operbe/groups` error. |
 | `operations-offered-on` | Optional. A list of the surfaces (an API, an MCP server) that offer the project's Operations set to outsiders (`actions.md`, section 10). The names are the project's own; a surface that also offers Actions is a front end, listed under `front-ends` by the same name. |
 | `architectures` | Optional. A list of the architectures whose prefixed fields the project's records carry, e.g. `[chugg]`. |
 | Decisions | Required section; may be empty. |

@@ -2,8 +2,8 @@
 operbe: 1
 operations: operations
 behaviors: behaviors
-client-actions: client-actions
-uis: [phone, desktop]
+actions: actions
+front-ends: [phone, desktop]
 ---
 
 ## Decisions

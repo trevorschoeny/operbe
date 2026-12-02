@@ -31,8 +31,20 @@
             "operbe": {
               "type": "string"
             },
-            "uis": {
+            "front-ends": {
+              "description": "Everything that acts for a person.",
               "$ref": "#/$defs/names"
+            },
+            "groups": {
+              "description": "Named groups of front ends, as written.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/names"
+              }
+            },
+            "operations-offered-on": {
+              "description": "The surfaces that offer the Operations set to outsiders.",
+              "$ref": "#/$defs/value"
             },
             "architectures": {
               "$ref": "#/$defs/names"
@@ -57,14 +69,14 @@
             "$ref": "#/$defs/behavior"
           }
         },
-        "client-actions": {
+        "actions": {
           "type": "object",
           "additionalProperties": {
-            "$ref": "#/$defs/client-action"
+            "$ref": "#/$defs/action"
           }
         },
         "coverage": {
-          "description": "UI -> behavior id or client action name -> its row. A UI with no coverage file is absent.",
+          "description": "Front end -> behavior id or action name -> its row. A front end with no coverage file is absent.",
           "type": "object",
           "additionalProperties": {
             "type": "object",
@@ -119,7 +131,7 @@
                       "enum": [
                         "operation",
                         "behavior",
-                        "client-action"
+                        "action"
                       ]
                     },
                     "required": {
@@ -202,9 +214,11 @@
             "type": "object",
             "properties": {
               "behaviors": {
+                "description": "The behaviors that describe its outcome.",
                 "$ref": "#/$defs/names"
               },
-              "client-actions": {
+              "actions": {
+                "description": "The actions that call it.",
                 "$ref": "#/$defs/names"
               }
             }
@@ -222,7 +236,7 @@
             "$ref": "#/$defs/counts"
           }
         },
-        "client-actions": {
+        "actions": {
           "type": "object",
           "additionalProperties": {
             "type": "object",
@@ -423,17 +437,18 @@
           "$ref": "#/$defs/value"
         },
         "operations": {
+          "description": "The operations whose outcome it describes.",
           "$ref": "#/$defs/value"
         },
         "replaced-by": {
           "type": "string"
         },
-        "client-actions": {
+        "actions": {
           "type": "string"
         }
       }
     },
-    "client-action": {
+    "action": {
       "type": "object",
       "allOf": [
         {
@@ -455,9 +470,11 @@
           ]
         },
         "behaviors": {
+          "description": "The behaviors that describe it.",
           "$ref": "#/$defs/value"
         },
         "operations": {
+          "description": "The operations it calls.",
           "$ref": "#/$defs/value"
         },
         "show-because": {

@@ -75,7 +75,7 @@ Some things are not behaviors:
 
 A behavior that applies to `all` is worded so that it holds with no screen. Say what happens for the person ("it leaves the active conversations, and can be brought back"), not what they see or touch ("the row slides away").
 
-Layout, motion and gestures go in a behavior of their own that applies only to the front ends with a screen. A project names that set once in its profile, as a group such as `screens: [phone, desktop, web]`, and such a behavior says `applies-to: screens`.
+Layout, motion and gestures go in a behavior of their own that applies only to the front ends with a screen. A project names that set once in its profile's `groups`, for example `screens: [phone, desktop, web]`, and such a behavior says `applies-to: screens`.
 
 The split test: **would this make sense with no screen?** "Archived conversations are marked as archived wherever they appear" would; an assistant should say so too. "Archived rows are dimmed" wouldn't; it is a `screens` behavior.
 

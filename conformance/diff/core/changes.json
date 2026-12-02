@@ -88,10 +88,10 @@
     "message": "[set-conversation-title] -> [set-conversation-name]"
   },
   {
-    "kind": "client-action.removed",
+    "kind": "action.removed",
     "record": "start-retitle",
     "level": "breaking",
-    "message": "client-action 'start-retitle' was removed"
+    "message": "action 'start-retitle' was removed"
   },
   {
     "kind": "coverage.worse",
@@ -130,6 +130,36 @@
   },
   {
     "kind": "finding.appeared",
+    "record": "show-conversations",
+    "field": "operbe/show-sends",
+    "after": {
+      "rule": "operbe/show-sends",
+      "level": "error",
+      "file": "actions/show-conversations.md",
+      "line": 7,
+      "record": "show-conversations",
+      "field": "operations",
+      "message": "a show may call only queries, but lists ['list-conversations']; if the project decided this change is already agreed to, say why in 'show-because'"
+    },
+    "level": "warning",
+    "message": "error operbe/show-sends: a show may call only queries, but lists ['list-conversations']; if the project decided this change is already agreed to, say why in 'show-because'"
+  },
+  {
+    "kind": "finding.appeared",
+    "record": "B-0004",
+    "field": "operbe/action-missing",
+    "after": {
+      "rule": "operbe/action-missing",
+      "level": "gap",
+      "file": "behaviors/B-0004.md",
+      "record": "B-0004",
+      "message": "B-0004 'Rename a conversation' describes no action; name it in an action's behaviors, or mark it 'actions: none'"
+    },
+    "level": "info",
+    "message": "gap operbe/action-missing: B-0004 'Rename a conversation' describes no action; name it in an action's behaviors, or mark it 'actions: none'"
+  },
+  {
+    "kind": "finding.appeared",
     "record": "B-0002",
     "field": "operbe/coverage-stale",
     "after": {
@@ -153,26 +183,24 @@
       "file": "behaviors/coverage/phone.md",
       "line": 10,
       "record": "start-retitle",
-      "message": "start-retitle is not a behavior or a client action"
+      "message": "start-retitle is not a behavior or an action"
     },
     "level": "warning",
-    "message": "error operbe/unknown-reference: start-retitle is not a behavior or a client action"
+    "message": "error operbe/unknown-reference: start-retitle is not a behavior or an action"
   },
   {
-    "kind": "finding.appeared",
-    "record": "show-conversations",
-    "field": "operbe/show-sends",
-    "after": {
-      "rule": "operbe/show-sends",
-      "level": "error",
-      "file": "client-actions/show-conversations.md",
-      "line": 7,
-      "record": "show-conversations",
-      "field": "operations",
-      "message": "a show may send only queries, but lists ['list-conversations']; if the project decided this change is already agreed to, say why in 'show-because'"
+    "kind": "finding.resolved",
+    "record": "B-0004",
+    "field": "operbe/action-missing",
+    "before": {
+      "rule": "operbe/action-missing",
+      "level": "gap",
+      "file": "behaviors/B-0004.md",
+      "record": "B-0004",
+      "message": "B-0004 'Rename a conversation' describes no action on desktop"
     },
-    "level": "warning",
-    "message": "error operbe/show-sends: a show may send only queries, but lists ['list-conversations']; if the project decided this change is already agreed to, say why in 'show-because'"
+    "level": "info",
+    "message": "gap operbe/action-missing: B-0004 'Rename a conversation' describes no action on desktop"
   },
   {
     "kind": "finding.resolved",

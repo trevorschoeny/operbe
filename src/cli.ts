@@ -24,9 +24,9 @@ const USAGE = `usage: operbe check [root] [--at <rev>] [--json]
        operbe describe [root] [--at <rev>] [--body | --pretty]
        operbe diff <side> <side> [--root <root>] [--fail-on breaking|warning] [--json]
              a side is a description file, a project folder, or --at <rev> (the project at --root, default .)
-       operbe reconcile [root] --kind operation|client-action [--ui <ui>] [--via <field>] --names <file|-> [--json]
+       operbe reconcile [root] --kind operation|action [--front-end <name>] [--via <field>] --names <file|-> [--json]
        operbe index [root] [--at <rev>]
-       operbe new operation|client-action <name> [root]
+       operbe new operation|action <name> [root]
        operbe new behavior "<behavior name>" [root]
        operbe schema
 --at reads a jj revision without snapshotting the working copy: --at @ is the last snapshot,
@@ -39,7 +39,7 @@ const OPTIONS: Record<string, { flags: string[]; values: string[] }> = {
   check: { flags: ["--json"], values: ["--at"] },
   describe: { flags: ["--body", "--pretty"], values: ["--at"] },
   diff: { flags: ["--json"], values: ["--fail-on", "--root", "--at"] },
-  reconcile: { flags: ["--json"], values: ["--kind", "--ui", "--via", "--names"] },
+  reconcile: { flags: ["--json"], values: ["--kind", "--front-end", "--via", "--names"] },
   schema: { flags: [], values: [] },
   index: { flags: [], values: ["--at"] },
   new: { flags: [], values: [] },
@@ -60,7 +60,7 @@ for (let i = 0; i < args.length; i++) {
     if (a === "--at") { if (cmd !== "diff" && values[a]) fail("--at may be given once"); sides.push({ at: v }); }
     values[a] = v;
   }
-  else fail(`unknown option '${a}'`);
+  else fail(a === "--ui" ? "--ui was renamed --front-end in operbe 1.0.0-rc.3" : `unknown option '${a}'`);
 }
 const most = cmd === "new" ? 3 : 1;
 if (cmd === "diff" ? sides.length !== 2 : positional.length > most) fail(cmd === "diff" ? "diff takes two sides" : "one project root at most");
@@ -93,7 +93,7 @@ const findingsOf = (l: Loaded) => [...l.findings, ...check(l.model)];
 
 if (cmd === "schema") process.stdout.write(readFileSync(new URL("../schema/description.schema.json", import.meta.url), "utf8"));
 
-// index: the behavior index, the coverage table and the client action index, printed (never committed).
+// index: the behavior index, the coverage table and the action index, printed (never committed).
 else if (cmd === "index") {
   const l = await load(positional[0] ?? ".", values["--at"]);
   tellAt(l);
@@ -105,13 +105,14 @@ else if (cmd === "index") {
 // and the one not yet merged is renumbered.
 else if (cmd === "new") {
   const [kind, name, root = "."] = positional;
-  if (kind !== "operation" && kind !== "behavior" && kind !== "client-action") fail("new makes an operation, a behavior or a client-action");
+  if (kind === "client-action") fail("client-action was renamed action in operbe 1.0.0-rc.3: operbe new action <name>");
+  if (kind !== "operation" && kind !== "behavior" && kind !== "action") fail("new makes an operation, a behavior or an action");
   if (!name) fail(`new ${kind} needs a name`);
   if (kind !== "behavior" && !/^[a-z0-9]+(-[a-z0-9]+)+$/.test(name)) fail(`'${name}': a name is lowercase words joined by hyphens, a verb then the thing`, false);
   const m = read(folderSource(root));
   if (!m.profile) fail(`${root} has no operbe.md`, false);
-  const folder = kind === "operation" ? m.folders.operations : kind === "behavior" ? m.folders.behaviors : m.folders.clientActions;
-  if (!folder) fail("this project keeps no client actions (operbe.md has no client-actions line)", false);
+  const folder = kind === "operation" ? m.folders.operations : kind === "behavior" ? m.folders.behaviors : m.folders.actions;
+  if (!folder) fail("this project keeps no actions (operbe.md has no actions line)", false);
   let template = readFileSync(new URL(`../skills/operbe/templates/${kind}.md`, import.meta.url), "utf8");
   let stem = name;
   if (kind === "behavior") {
@@ -181,8 +182,9 @@ else {
   if (cmd === "check") findings = findingsOf(l);
   else {
     const kind = values["--kind"];
-    if (kind !== "operation" && kind !== "client-action") fail("--kind must be operation or client-action");
-    if (kind === "client-action" && !values["--ui"]) fail("--ui is needed for client actions");
+    if (kind === "client-action") fail("--kind client-action was renamed --kind action in operbe 1.0.0-rc.3");
+    if (kind !== "operation" && kind !== "action") fail("--kind must be operation or action");
+    if (kind === "action" && !values["--front-end"]) fail("--front-end is needed for actions");
     const from = values["--names"] ?? fail("--names <file|-> is needed");
     let text = "";
     try { text = readFileSync(from === "-" ? 0 : from, "utf8"); } catch (e) { fail(`can't read names from ${from}: ${(e as Error).message}`, false); }
@@ -192,11 +194,11 @@ else {
       try { names = JSON.parse(text); } catch { fail(`names in ${from} start with '[' but aren't a JSON array`); }
       if (!Array.isArray(names) || names.some((n) => typeof n !== "string")) fail(`names in ${from} must be a JSON array of strings`);
     } else names = text.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
-    findings = reconcile(m, { kind: kind as "operation" | "client-action", ui: values["--ui"], via: values["--via"], names });
+    findings = reconcile(m, { kind: kind as "operation" | "action", frontEnd: values["--front-end"], via: values["--via"], names });
   }
   findings = sortFindings(findings);
   // reconcile reports only its own findings, so its summary has no status counts.
-  const c = cmd === "check" ? counts(m, findings) : { ...counts(m, findings), behaviors: null, clientActions: null };
+  const c = cmd === "check" ? counts(m, findings) : { ...counts(m, findings), behaviors: null, actions: null };
   if (flags.has("--json")) console.log(JSON.stringify({ findings, counts: c }, null, 2));
   else { for (const f of findings) console.log(formatFinding(f)); console.log(summary(c)); }
   process.exitCode = c.errors ? 1 : 0;

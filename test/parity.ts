@@ -1,11 +1,12 @@
 // Parity: v1's check against operbe 0.2's check.py, on the example and on broken copies of it.
-// For every rule the two share, both must report the same findings (order aside). Rules new in v1
-// (the grammar traps, unknown fields) are left out of the comparison.
+// For every rule the two share, both must report the same findings (order aside).
 //
-// check.py left the skill in v1. Its output for every world is frozen in
-// test/fixtures/parity-0.2.json, made with `node test/parity.ts --freeze <path to check.py>`
-// (from git history: `git show 885f99a:skills/operbe/scripts/check.py`). Run: node test/parity.ts
-import { spawnSync } from "node:child_process";
+// check.py left the skill in v1; its output for every world is frozen in test/fixtures/parity-0.2.json.
+// rc.3 renamed things (one word per concept: front ends, actions), so the worlds are built from
+// test/fixtures/parity-example, the rc.2 example carried mechanically to rc.3's names, and 0.2's
+// messages are read through WORDS below: the same findings, in rc.3's words. Rules new since 0.2
+// are left out, and so is the rule rc.3 removed (not-carried: nothing is inferred from operations).
+// Run: node test/parity.ts
 import { cpSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -13,41 +14,45 @@ import { fileURLToPath } from "node:url";
 import { check, folderSource, read } from "../dist/index.js";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
-const example = join(repo, "conformance/describe/example/project");
-const fixture = join(repo, "test/fixtures/parity-0.2.json");
-const freeze = process.argv.indexOf("--freeze"), py = freeze >= 0 ? process.argv[freeze + 1] : null;
-const frozen: Record<string, string[]> = py ? {} : JSON.parse(readFileSync(fixture, "utf8"));
-const V1_ONLY = new Set(["operbe/unknown-field", "operbe/comment-cuts-value", "operbe/header-line", "operbe/duplicate-key",
+const example = join(repo, "test/fixtures/parity-example");
+const frozen: Record<string, string[]> = JSON.parse(readFileSync(join(repo, "test/fixtures/parity-0.2.json"), "utf8"));
+const NEWER = new Set(["operbe/unknown-field", "operbe/comment-cuts-value", "operbe/header-line", "operbe/duplicate-key",
   "operbe/list-syntax", "operbe/quoted-value", "operbe/not-nfc", "operbe/duplicate-section", "operbe/no-profile",
-  "operbe/version", "operbe/query-repeat", "operbe/undeclared-field", "operbe/declaration"]);
-
-// check.py's lines in v1's terms: "level file: message". It prefixed some gaps with a UI's name or
-// "client actions" instead of a file; v1 names the coverage file or the behavior's file.
-function runOld(root: string): string[] {
-  const r = spawnSync("python3", [py!, root], { encoding: "utf8" });
-  const behDir = /^behaviors: *(\S+)/m.exec(readFileSync(join(root, "operbe.md"), "utf8"))?.[1] ?? "behaviors";
-  const uis = /^uis: *\[(.*)\]/m.exec(readFileSync(join(root, "operbe.md"), "utf8"))?.[1].split(",").map((x) => x.trim()) ?? [];
-  return (r.stdout + r.stderr).split("\n").flatMap((l) => {
-    const e = l.match(/^  ERROR: (.*)$/), g = l.match(/^  gap: +(.*)$/);
-    if (e) return [`error ${e[1]}`];
-    if (!g) return [];
-    const [where, ...rest] = g[1].split(": "), msg = rest.join(": ");
-    if (where === "client actions") return [`gap ?: ${msg}`];      // v1 names the behavior's file
-    // v1 changed this rule: a UI the profile doesn't list gets one error (applies-to), no gaps besides.
-    if (!where.includes("/")) return uis.includes(where) ? [`gap ${behDir}/coverage/${where}.md: ${msg}`] : [];
-    return [`gap ${g[1]}`];
-  }).sort();
-}
-const now = (root: string) => check(read(folderSource(root))).filter((f) => !V1_ONLY.has(f.rule)).map((f) => `${f.level} ${f.rule === "operbe/not-carried" ? "?" : f.file}: ${f.message}`).sort();
+  "operbe/version", "operbe/query-repeat", "operbe/undeclared-field", "operbe/declaration",
+  "operbe/action-missing", "operbe/action-wider", "operbe/renamed", "operbe/groups"]);
+// 0.2's words -> rc.3's, applied to each frozen line in order.
+const WORDS: [RegExp, string][] = [
+  [/^(\w+) client-actions\//, "$1 actions/"],
+  [/ or a client action$/, " or an action"],
+  [/which is not a UI in operbe\.md/, "which is not a front end or a group in operbe.md"],
+  [/applies-to must be 'all' or a list of UIs/, "applies-to must be 'all', a group, or a list of front ends"],
+  [/client action '([^']+)' is built, but (B-\d+) which it carries out has no coverage line/, "action '$1' is built, but $2, which describes it, has no coverage line"],
+  [/client action '/, "action '"],
+  [/a client action must name at least one behavior it carries out/, "an action must name at least one behavior that describes it"],
+  [/a retired client action/, "a retired action"],
+  [/is not a client action/, "is not an action"],
+  [/missing header field 'uis'/, "missing header field 'front-ends'"],
+  [/says 'client-actions: none', but this action carries it out/, "says 'actions: none', but this action names it"],
+  [/client-actions (is empty|must be)/, "actions $1"],
+  [/a show may send only queries/, "a show may call only queries"],
+  [/a do must list at least one operation/, "a do must call at least one operation"],
+  [/a prepare that lists (.*); make sure nobody else can see or is bound by what it sends/, "a prepare that calls $1; make sure nobody else can see or is bound by what it leaves"],
+  [/no coverage file for this UI yet/, "no coverage file for this front end yet"],
+];
+const inRc3 = (l: string) => WORDS.reduce((x, [re, to]) => x.replace(re, to), l);
+const label = (l: string) => l.replace(/^client-actions\//, "actions/");
+const was = (l: string) => frozen[Object.keys(frozen).find((k) => label(k) === l) ?? ""];
+const old = (l: string) => was(l)?.filter((x) => !x.startsWith("gap ?: ")).map(inRc3).sort();   // "?": not-carried
+const now = (root: string) => check(read(folderSource(root))).filter((f) => !NEWER.has(f.rule) && f.message !== "this front end's coverage file has no lines yet")
+  .map((f) => `${f.level} ${f.file}: ${f.message}`).sort();
 
 let same = 0, differ = 0;
-function compare(label: string, root: string) {
-  if (py) { frozen[label] = runOld(root); return same++; }
-  const a = frozen[label], b = now(root);
-  if (!a) { differ++; return console.log(`NO FROZEN OUTPUT for ${label}`); }
+function compare(name: string, root: string) {
+  const a = old(name), b = now(root);
+  if (!a) { differ++; return console.log(`NO FROZEN OUTPUT for ${name}`); }
   if (JSON.stringify(a) === JSON.stringify(b)) return same++;
   differ++;
-  console.log(`DIFFERS ${label}`);
+  console.log(`DIFFERS ${name}`);
   for (const x of a.filter((x) => !b.includes(x))) console.log(`  only check.py: ${x}`);
   for (const x of b.filter((x) => !a.includes(x))) console.log(`  only v1:       ${x}`);
 }
@@ -77,7 +82,7 @@ const edits: Record<string, (t: string) => string | null> = {
   "applies-to ghost ui": (t) => t.replace(/^applies-to: .*$/m, "applies-to: [watch]"),
   "applies-to phone": (t) => t.replace(/^applies-to: .*$/m, "applies-to: [phone]"),
   "replaced-by set": (t) => t.replace(/^replaced-by:.*$/m, "replaced-by: B-0001"),
-  "client-actions none": (t) => (/^id: B-/m.test(t) ? t.replace(/^---\n/, "---\nclient-actions: none\n") : null),
+  "client-actions none": (t) => (/^id: B-/m.test(t) ? t.replace(/^---\n/, "---\nactions: none\n") : null),   // 0.2's names for the worlds
   "show-because": (t) => t.replace(/^---\n/, "---\nshow-because: decided\n"),
   "local yes": (t) => t.replace(/^---\n/, "---\nlocal: yes\n"),
   "class show": (t) => t.replace(/^class: (do|prepare)$/m, "class: show"),
@@ -105,9 +110,9 @@ const edits: Record<string, (t: string) => string | null> = {
   "coverage differs": (t) => t.replace(/\| honours \| 1 \| *\|/, "| differs | 1 | slower |"),
   "profile no decisions": (t) => t.replace(/## Decisions/, "## Choices"),
   "profile ghost folder": (t) => t.replace(/^operations: operations/m, "operations: ops"),
-  "profile empty client-actions": (t) => t.replace(/^client-actions: .*$/m, "client-actions:"),
-  "profile same folder": (t) => t.replace(/^client-actions: .*$/m, "client-actions: behaviors"),
-  "profile no client-actions": (t) => t.replace(/^client-actions: .*\n/m, ""),
+  "profile empty client-actions": (t) => t.replace(/^actions: .*$/m, "actions:"),
+  "profile same folder": (t) => t.replace(/^actions: .*$/m, "actions: behaviors"),
+  "profile no client-actions": (t) => t.replace(/^actions: .*\n/m, ""),
   "profile declares mycelium": (t) => t.replace(/^---\n/, "---\narchitectures: [mycelium]\n"),
 };
 
@@ -124,12 +129,11 @@ for (const f of files) for (const [name, edit] of Object.entries(edits)) {
   rmSync(d, { recursive: true, force: true });
 }
 // Renamed files: the name and the file name disagree.
-for (const f of files.filter((f) => /^(operations|client-actions|behaviors\/B-)/.test(f))) {
+for (const f of files.filter((f) => /^(operations|actions|behaviors\/B-)/.test(f))) {
   const d = fresh(), to = f.replace(/([^/]+)\.md$/, (_m, s) => (s.startsWith("B-") ? "B-0777" : "renamed-thing") + ".md");
   renameSync(join(d, f), join(d, to)); worlds++;
   compare(`${f}: renamed`, d);
   rmSync(d, { recursive: true, force: true });
 }
-if (py) { writeFileSync(fixture, JSON.stringify(frozen, null, 1) + "\n"); console.log(`parity: froze check.py's output for ${worlds + 1} worlds`); process.exit(0); }
-console.log(`parity: ${same} same, ${differ} differ (the example and ${worlds} broken worlds, against check.py's frozen output)`);
+console.log(`parity: ${same} same, ${differ} differ (the example and ${worlds} broken worlds, against check.py's frozen output, in rc.3's words)`);
 process.exit(differ ? 1 : 0);

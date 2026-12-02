@@ -3,16 +3,16 @@
 // It reads only the descriptions, never the files, so the two sides may come from anywhere: two
 // commits, a release and a working copy. Every change names its record (M3). Levels say what a
 // change can do to someone depending on the old side:
-//   breaking  a caller or a UI built against `a` may now be wrong
+//   breaking  a caller or a front end built against `a` may now be wrong
 //   warning   worth a look before merging
 //   info      recorded, nothing more
 //
-// Every change is judged by the old side, the contract callers and UIs were built against:
+// Every change is judged by the old side, the contract callers and front ends were built against:
 // - an architecture's fields by `a`'s declared diff rules (`## Diff rules`), so a change can't
 //   loosen the rule that judges it; a field no rule covers is `unclassified`, never dropped;
 // - a declaration that loosens (a level lowered, a rule or required field removed, values widened)
 //   is itself at least a warning, and lowering a breaking rule is breaking;
-// - a behavior or client action that was rough in `a` is still being worked out, so its changes
+// - a behavior or action that was rough in `a` is still being worked out, so its changes
 //   are info. One that was firm keeps its levels, and demoting it to rough is a warning.
 // Operations have no status, so this never softens an operation's change.
 // If the two bodies differ and nothing above found how, `description.changed` (warning) says so:
@@ -24,8 +24,8 @@ import { jcs } from "./jcs.ts";
 export type Level = "breaking" | "warning" | "info";
 export interface Change {
   kind: string;            // "<what>.<how>", e.g. operation.removed, behavior.coverage-worse
-  record: string;          // the operation's or client action's name, the behavior's id; "profile" for the profile
-  field?: string;          // the field, section ("section:Sentence"), UI or finding it is about
+  record: string;          // the operation's or action's name, the behavior's id; "profile" for the profile
+  field?: string;          // the field, section ("section:Sentence"), front end, group or finding it is about
   before?: unknown;
   after?: unknown;
   level: Level;
@@ -45,7 +45,7 @@ const COVER = ["honours", "limited", "differs", "not-here"];
 const coverRank = (v: string | undefined) => (v === undefined ? COVER.length : COVER.indexOf(v) < 0 ? COVER.length : COVER.indexOf(v));
 
 // The level of a change to one of operbe's own header fields, before -> after.
-function coreLevel(what: "operation" | "behavior" | "client-action", field: string, before: any, after: any): Level {
+function coreLevel(what: "operation" | "behavior" | "action", field: string, before: any, after: any): Level {
   if (what === "operation") switch (field) {
     case "safe-to-repeat": return before === "yes" ? "breaking" : "info";          // callers may have retried it
     case "risk": {                                                                 // no risk, or one operbe doesn't know, claims nothing
@@ -55,12 +55,12 @@ function coreLevel(what: "operation" | "behavior" | "client-action", field: stri
     case "needs": case "taken-back-by": case "many-at-once": return "warning";
     default: return "info";
   }
-  if (what === "client-action") switch (field) {
+  if (what === "action") switch (field) {
     case "class": return "breaking";                                               // a show may now send a change
     case "operations": case "available-when": case "behaviors": return "warning";
     default: return "info";
   }
-  if (field === "applies-to" || field === "operations") return "warning";         // a UI may no longer owe it; what it sends changed
+  if (field === "applies-to" || field === "operations") return "warning";         // a front end may no longer owe it; the outcome it describes changed
   return "info";
 }
 
@@ -86,7 +86,7 @@ export function diff(a: Description, b: Description): Change[] {
   };
 
   // One kind of record, keyed by name: added, removed, and every field and section changed.
-  function records(what: "operation" | "behavior" | "client-action", ra: Obj, rb: Obj) {
+  function records(what: "operation" | "behavior" | "action", ra: Obj, rb: Obj) {
     for (const name of [...new Set([...Object.keys(ra), ...Object.keys(rb)])].sort()) {
       const x = own(ra, name), y = own(rb, name);
       const rough = x?.status === "rough";                                       // the old side: what was built against it
@@ -105,8 +105,8 @@ export function diff(a: Description, b: Description): Change[] {
         if (what === "operation" && f === "class") continue;                     // reported as the effect, below
         let kind = `${what}.field-changed`, l = coreLevel(what, f, x[f], y[f]);
         if (f === "status" && y[f] === "retired") { kind = `${what}.retired`; l = what === "behavior" ? "info" : "warning"; }
-        if (f === "status" && x[f] === "firm" && y[f] === "rough") { kind = `${what}.demoted`; l = "warning"; }   // UIs built it as firm
-        if (f === "form" && Number(y[f]) > Number(x[f])) { kind = `${what}.form-up`; l = "warning"; }       // UIs built against the old form are stale
+        if (f === "status" && x[f] === "firm" && y[f] === "rough") { kind = `${what}.demoted`; l = "warning"; }   // front ends built it as firm
+        if (f === "form" && Number(y[f]) > Number(x[f])) { kind = `${what}.form-up`; l = "warning"; }       // front ends built against the old form are stale
         add({ kind, record: name, field: f, before: x[f], after: y[f], level: lvl(l), message: `${show(x[f])} -> ${show(y[f])}` });
       }
       // M3: a class change that changes the effect, with before and after, always breaking.
@@ -139,12 +139,12 @@ export function diff(a: Description, b: Description): Change[] {
   }
   records("operation", A.operations ?? {}, B.operations ?? {});
   records("behavior", A.behaviors ?? {}, B.behaviors ?? {});
-  records("client-action", A["client-actions"] ?? {}, B["client-actions"] ?? {});
+  records("action", A.actions ?? {}, B.actions ?? {});
 
-  // Coverage: per UI and id. Worse (a lower value, or the row gone) is a warning, unless the record is rough.
-  const rec = (S: Obj, id: string) => own(S.behaviors, id) ?? own(S["client-actions"], id);
-  for (const ui of [...new Set([...Object.keys(A.coverage ?? {}), ...Object.keys(B.coverage ?? {})])].sort()) {
-    const ca = own(A.coverage, ui) ?? {}, cb = own(B.coverage, ui) ?? {};
+  // Coverage: per front end and id. Worse (a lower value, or the row gone) is a warning, unless the record is rough.
+  const rec = (S: Obj, id: string) => own(S.behaviors, id) ?? own(S.actions, id);
+  for (const fe of [...new Set([...Object.keys(A.coverage ?? {}), ...Object.keys(B.coverage ?? {})])].sort()) {
+    const ca = own(A.coverage, fe) ?? {}, cb = own(B.coverage, fe) ?? {};
     for (const id of [...new Set([...Object.keys(ca), ...Object.keys(cb)])].sort()) {
       const ra = own(ca, id), rb = own(cb, id), x = ra?.value, y = rb?.value;
       if (same(ra, rb)) continue;
@@ -152,19 +152,24 @@ export function diff(a: Description, b: Description): Change[] {
       const gone = y === undefined && !rec(B, id);                                // the record itself left
       const rough = rec(A, id)?.status === "rough";
       add({
-        kind: worse ? "coverage.worse" : better ? "coverage.better" : "coverage.changed", record: id, field: ui, before: ra, after: rb,
+        kind: worse ? "coverage.worse" : better ? "coverage.better" : "coverage.changed", record: id, field: fe, before: ra, after: rb,
         level: worse && !rough && !gone ? "warning" : "info",
         message: `${x ?? "no row"} -> ${y ?? "no row"}`,
       });
     }
   }
 
-  // The profile: its UIs, its known deviations, and every other field and section.
+  // The profile: its front ends, its groups, its known deviations, and every other field and section.
   const P = A.profile ?? {}, Q = B.profile ?? {};
-  for (const f of [...new Set([...Object.keys(P), ...Object.keys(Q)])].filter((k) => !["uis", "sections", "ext"].includes(k)).sort())
+  for (const f of [...new Set([...Object.keys(P), ...Object.keys(Q)])].filter((k) => !["front-ends", "groups", "sections", "ext"].includes(k)).sort())
     if (!same(own(P, f), own(Q, f))) add({ kind: "profile.field-changed", record: "profile", field: f, before: own(P, f), after: own(Q, f), level: "info", message: `${show(own(P, f))} -> ${show(own(Q, f))}` });
-  for (const ui of P.uis ?? []) if (!(Q.uis ?? []).includes(ui)) add({ kind: "profile.ui-removed", record: "profile", field: ui, level: "warning", message: `UI '${ui}' was removed` });
-  for (const ui of Q.uis ?? []) if (!(P.uis ?? []).includes(ui)) add({ kind: "profile.ui-added", record: "profile", field: ui, level: "info", message: `UI '${ui}' was added` });
+  const fa: string[] = P["front-ends"] ?? [], fb: string[] = Q["front-ends"] ?? [];
+  for (const fe of fa) if (!fb.includes(fe)) add({ kind: "profile.front-end-removed", record: "profile", field: fe, level: "warning", message: `front end '${fe}' was removed` });
+  for (const fe of fb) if (!fa.includes(fe)) add({ kind: "profile.front-end-added", record: "profile", field: fe, level: "info", message: `front end '${fe}' was added` });
+  // A group's front ends are what every behavior naming it applies to: a change to one is a warning.
+  const ga: Obj = P.groups ?? {}, gb: Obj = Q.groups ?? {};
+  for (const g of [...new Set([...Object.keys(ga), ...Object.keys(gb)])].sort()) if (!same(own(ga, g), own(gb, g)))
+    add({ kind: "profile.group-changed", record: "profile", field: g, before: own(ga, g), after: own(gb, g), level: "warning", message: `group '${g}': ${show(own(ga, g))} -> ${show(own(gb, g))}` });
   const pe = extFields(P), qe = extFields(Q);
   for (const f of [...new Set([...pe.keys(), ...qe.keys()])].sort()) if (!same(pe.get(f), qe.get(f)))
     add({ kind: "profile.field-changed", record: "profile", field: f, before: pe.get(f), after: qe.get(f), level: "info", message: `${show(pe.get(f))} -> ${show(qe.get(f))}` });
@@ -228,9 +233,9 @@ export function diff(a: Description, b: Description): Change[] {
   // Findings: an error that appears is a warning, a gap that appears is info, one that goes is info.
   // A finding is the same one when rule, file, record, field and message match; its line may move.
   const fkey = (f: Finding) => JSON.stringify([f.rule, f.file, f.record ?? "", f.field ?? "", f.message]);
-  const fa = new Map(a.findings.map((f) => [fkey(f), f])), fb = new Map(b.findings.map((f) => [fkey(f), f]));
-  for (const [k, f] of fb) if (!fa.has(k)) add({ kind: "finding.appeared", record: f.record ?? f.file, field: f.rule, after: f, level: f.level === "error" ? "warning" : "info", message: `${f.level} ${f.rule}: ${f.message}` });
-  for (const [k, f] of fa) if (!fb.has(k)) add({ kind: "finding.resolved", record: f.record ?? f.file, field: f.rule, before: f, level: "info", message: `${f.level} ${f.rule}: ${f.message}` });
+  const xa = new Map(a.findings.map((f) => [fkey(f), f])), xb = new Map(b.findings.map((f) => [fkey(f), f]));
+  for (const [k, f] of xb) if (!xa.has(k)) add({ kind: "finding.appeared", record: f.record ?? f.file, field: f.rule, after: f, level: f.level === "error" ? "warning" : "info", message: `${f.level} ${f.rule}: ${f.message}` });
+  for (const [k, f] of xa) if (!xb.has(k)) add({ kind: "finding.resolved", record: f.record ?? f.file, field: f.rule, before: f, level: "info", message: `${f.level} ${f.rule}: ${f.message}` });
   return out;
 }
 

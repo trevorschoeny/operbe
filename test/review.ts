@@ -23,7 +23,7 @@ const has = (cs: Change[], line: string) => assert.ok(kinds(cs).includes(line), 
 const fails = (cs: Change[]) => cs.some((c) => c.level === "breaking");      // what --fail-on breaking tests
 const archDecl = (lvl: string, extra = "") => `---\narchitecture: acme\nformat: 1\n---\n\n## Fields\n| field | on | required | values |\n|---|---|---|---|\n| acme.door | operation | no | |\n${extra}\n## Diff rules\n| field | change | level |\n|---|---|---|\n| acme.door | changed | ${lvl} |\n`;
 const withArch = (fs: Record<string, string>, decl: string) => {
-  edit(fs, "operbe.md", (t) => t.replace("uis: [phone, desktop]", "uis: [phone, desktop]\narchitectures: [acme]"));
+  edit(fs, "operbe.md", (t) => t.replace("front-ends: [phone, desktop, mcp]", "front-ends: [phone, desktop, mcp]\narchitectures: [acme]"));
   fs["acme/architecture.md"] = decl;
   return fs;
 };
@@ -33,7 +33,7 @@ const withArch = (fs: Record<string, string>, decl: string) => {
 {
   const fs = files();
   edit(fs, "behaviors/B-0001.md", (t) => t.replace("form: 1\n", "form: 1\nconstructor.keys: x\nconstructor.assign: y\nprototype.x: z\nconstructor: q\n"));
-  edit(fs, "operbe.md", (t) => t.replace("uis: [phone, desktop]", "uis: [phone, desktop, __proto__, constructor]") + "\n## __proto__\nA section.\n## constructor\nAnother.\n");
+  edit(fs, "operbe.md", (t) => t.replace("front-ends: [phone, desktop, mcp]", "front-ends: [phone, desktop, mcp, __proto__, constructor]") + "\n## __proto__\nA section.\n## constructor\nAnother.\n");
   fs["operations/constructor.md"] = "---\nname: constructor\nclass: query\n---\n";
   fs["operations/__proto__.md"] = "---\nname: __proto__\nclass: query\n---\n";
   fs["behaviors/coverage/__proto__.md"] = "| B-0001 | honours | 1 | |\n";
@@ -50,7 +50,7 @@ const withArch = (fs: Record<string, string>, decl: string) => {
   assert.equal(back.digest, d.digest);
   const cs = diff(D(files()), back);
   has(cs, "info operation.added constructor"); has(cs, "info operation.added __proto__");
-  has(cs, "info profile.section-changed profile section:__proto__"); has(cs, "info profile.ui-added profile constructor");
+  has(cs, "info profile.section-changed profile section:__proto__"); has(cs, "info profile.front-end-added profile constructor");
   assert.deepEqual(diff(back, back), []);
 }
 
@@ -97,13 +97,13 @@ const withArch = (fs: Record<string, string>, decl: string) => {
     "profile section": [(fs) => edit(fs, "operbe.md", (t) => t + "\n## Notes\nN.\n"), "profile.section-changed"],
     "profile field": [(fs) => edit(fs, "operbe.md", (t) => t.replace("operbe: 1", "operbe: 2")), "profile.field-changed"],
     "profile ext": [(fs) => edit(fs, "operbe.md", (t) => t.replace("operbe: 1", "operbe: 1\nchugg.home: x")), "profile.field-changed"],
-    "uis reordered": [(fs) => edit(fs, "operbe.md", (t) => t.replace("[phone, desktop]", "[desktop, phone]")), "description.changed"],
+    "front ends reordered": [(fs) => edit(fs, "operbe.md", (t) => t.replace("[phone, desktop, mcp]", "[desktop, phone, mcp]")), "description.changed"],
     "sections reordered": [(fs) => edit(fs, "behaviors/B-0001.md", (t) => t.replace(/(## Appears when\n[^\n]*\n\n)(## Usable when\n[^\n]*\n\n)/, "$2$1")), "description.changed"],
     "coverage note": [(fs) => edit(fs, "behaviors/coverage/phone.md", (t) => t.replace("| B-0001 | honours | 1 | |", "| B-0001 | honours | 1 | n |")), "coverage.changed"],
     "coverage file gone": [(fs) => { delete fs["behaviors/coverage/desktop.md"]; }, "coverage.worse"],
     "empty coverage file": [(fs) => { fs["behaviors/coverage/desktop.md"] = "# nothing yet\n"; }, "coverage.worse"],
     "effect": [(fs) => edit(fs, "operations/list-conversations.md", (t) => t.replace("class: query", "class: change")), "operation.effect-changed"],
-    "client actions dropped": [(fs) => { edit(fs, "operbe.md", (t) => t.replace("client-actions: client-actions\n", "")); }, "client-action.removed"],
+    "actions dropped": [(fs) => { edit(fs, "operbe.md", (t) => t.replace("actions: actions\n", "")); }, "action.removed"],
     "architecture": [(fs) => withArch(fs, archDecl("info")), "profile.field-changed"],
   };
   const a = D(files());
@@ -165,8 +165,8 @@ const withArch = (fs: Record<string, string>, decl: string) => {
   const fs = files();
   for (const p of Object.keys(fs)) fs[p] = "﻿" + fs[p];
   assert.equal(D(fs).digest, D(files()).digest);
-  for (const [field, bad] of [["operations", "../elsewhere"], ["behaviors", "/etc"], ["uis", "[phone, ../../x]"], ["architectures", "[../x]"]] as const) {
-    const t = edit(files(), "operbe.md", (t) => (t.includes(`${field}:`) ? t.replace(new RegExp(`^${field}:.*$`, "m"), `${field}: ${bad}`) : t.replace("uis:", `${field}: ${bad}\nuis:`)));
+  for (const [field, bad] of [["operations", "../elsewhere"], ["behaviors", "/etc"], ["front-ends", "[phone, ../../x]"], ["architectures", "[../x]"]] as const) {
+    const t = edit(files(), "operbe.md", (t) => (t.includes(`${field}:`) ? t.replace(new RegExp(`^${field}:.*$`, "m"), `${field}: ${bad}`) : t.replace("front-ends:", `${field}: ${bad}\nfront-ends:`)));
     const reads: string[] = [];
     const src = mem(t), spy = { read: (p: string) => (reads.push(p), src.read(p)), list: (d: string) => (reads.push(d), src.list(d)) };
     const f = check(read(spy));

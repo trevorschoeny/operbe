@@ -4,7 +4,7 @@
 
 ## A new project
 
-1. Copy `templates/operbe.md` to the project's root. Name the front ends: everything that acts for a person, with a screen or without (a command line, an MCP server, an API that offers Actions). If some share a screen, name that group too (`screens: [phone, web]`).
+1. Copy `templates/operbe.md` to the project's root. Name the front ends: everything that acts for a person, with a screen or without (a command line, an MCP server, an API that offers Actions). If several have a screen, name them as a group too, under `groups` (`screens: [phone, web]`).
 2. Create the two folders it names.
 3. Work the first feature through the loop in `tandem.md`. Don't try to list everything up front. The lists grow as the features do.
 4. Run `npx operbe check`.

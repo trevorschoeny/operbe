@@ -6,7 +6,7 @@ export interface Finding {
   level: "error" | "gap";
   file: string;          // project-relative POSIX path
   line?: number;         // 1-based; absent when the problem is something missing
-  record?: string;       // the operation's or client action's name, the behavior's id
+  record?: string;       // the operation's or action's name, the behavior's id
   field?: string;        // the header field it is about
   message: string;
 }

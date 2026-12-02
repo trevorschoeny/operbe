@@ -25,7 +25,7 @@ export interface Description { format: string; body: Obj; digest: string; derive
 
 // A query reads, a change changes, a signal passes: pinned by format/1.
 const EFFECT: Record<string, string> = { query: "reads", change: "changes", signal: "passes" };
-// Risk from lowest to highest, for a client action's rollup.
+// Risk from lowest to highest, for an action's rollup.
 const RISK_ORDER = ["reads", "changes", "changes-rights", "destroys"];
 
 // One record's header and sections, normalized:
@@ -66,21 +66,21 @@ function keyed(rs: Rec[], key: string, extra: (r: Rec, o: Obj) => void = () => {
 export function body(m: Model): Obj {
   if (!m.profile) return {};
   const profile = record(m.profile);
-  for (const k of ["operations", "behaviors", "client-actions"]) delete profile[k];   // folders: where, not what
+  for (const k of ["operations", "behaviors", "actions"]) delete profile[k];   // folders: where, not what
   const behaviorIds = new Set(m.behaviors.map((b) => str(b, "id")));
-  const actionNames = new Set(m.clientActions.map((a) => str(a, "name")));
+  const actionNames = new Set(m.actions.map((a) => str(a, "name")));
 
-  // Coverage: per UI with a file, per row that names a behavior or client action. First row wins.
+  // Coverage: per front end with a file, per row that names a behavior or action. First row wins.
   const coverage = dict<Json>();
-  for (const ui of m.uis) {
-    const lines = m.coverage[ui]?.lines;
+  for (const fe of m.frontEnds) {
+    const lines = m.coverage[fe]?.lines;
     if (!lines) continue;
     const rows = dict<Json>();
     for (const { cells: [id, value, form, note] } of lines) {
       if (note === undefined || Object.hasOwn(rows, id) || !(behaviorIds.has(id) || actionNames.has(id))) continue;
       rows[id] = { value, ...(form ? { form: whole(form) ? Number(form) : form } : {}), ...(note ? { note } : {}) };
     }
-    coverage[ui] = rows;
+    coverage[fe] = rows;
   }
 
   // Declarations: fields sorted by (field, on), diff rules by (field, change); their order means nothing.
@@ -96,7 +96,7 @@ export function body(m: Model): Obj {
     profile,
     operations: keyed(m.operations, "name", (_r, o) => { const e = EFFECT[o.class as string]; if (e) o.effect = e; }),
     behaviors: keyed(m.behaviors, "id"),
-    ...(m.folders.clientActions !== null ? { "client-actions": keyed(m.clientActions, "name") } : {}),
+    ...(m.folders.actions !== null ? { actions: keyed(m.actions, "name") } : {}),
     coverage,
     architectures,
   };
@@ -107,16 +107,20 @@ const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 function derived(b: Obj): Obj {
   const ops = (b.operations ?? {}) as { [k: string]: Obj };
   const behs = (b.behaviors ?? {}) as { [k: string]: Obj };
-  const acts = (b["client-actions"] ?? {}) as { [k: string]: Obj };
-  const uis = ((b.profile as Obj)?.uis ?? []) as string[];
+  const acts = (b.actions ?? {}) as { [k: string]: Obj };
+  const fes = ((b.profile as Obj)?.["front-ends"] ?? []) as string[];
+  const groups = ((b.profile as Obj)?.groups ?? {}) as { [k: string]: Json };
   const names = (v: Json | undefined) => (Array.isArray(v) ? (v as string[]) : []);
+  // applies-to as front ends: `all`, a group, or a list of front ends and groups.
+  const appliesTo = (a: Json | undefined): string[] =>
+    a === "all" ? fes : (typeof a === "string" ? [a] : names(a)).flatMap((n) => (Object.hasOwn(groups, n) ? names(groups[n]) : [n]));
   const sorted = (xs: string[]) => [...xs].sort(cmp);
 
-  // used-by: which behaviors and client actions name each operation.
+  // used-by: which behaviors describe each operation's outcome, and which actions call it.
   const usedBy = dict<Json>();
   for (const op of Object.keys(ops)) usedBy[op] = {
     behaviors: sorted(Object.keys(behs).filter((id) => names(behs[id].operations).includes(op))),
-    "client-actions": sorted(Object.keys(acts).filter((n) => names(acts[n].operations).includes(op))),
+    actions: sorted(Object.keys(acts).filter((n) => names(acts[n].operations).includes(op))),
   };
   // Status counts per kind.
   const statuses = (rs: { [k: string]: Obj }) => {
@@ -124,20 +128,20 @@ function derived(b: Obj): Obj {
     for (const r of Object.values(rs)) if (Object.hasOwn(t, r.status as string)) (t[r.status as string] as number)++;
     return t;
   };
-  // Coverage tallies per UI: each value, and `unbuilt` for applying behaviors with no row.
+  // Coverage tallies per front end: each value, and `unbuilt` for applying behaviors with no row.
   const tallies = dict<Json>();
-  for (const ui of uis) {
-    const rows = ((b.coverage as Obj)[ui] ?? {}) as { [k: string]: Obj };
+  for (const fe of fes) {
+    const rows = ((b.coverage as Obj)[fe] ?? {}) as { [k: string]: Obj };
     const t: Obj = { honours: 0, differs: 0, limited: 0, "not-here": 0, unbuilt: 0 };
     for (const [id, r] of Object.entries(behs)) {
-      const applies = r["applies-to"] === "all" || names(r["applies-to"]).includes(ui);
+      const applies = appliesTo(r["applies-to"]).includes(fe);
       if (!applies || r.status === "retired") continue;
       const v = rows[id]?.value as string | undefined;
       if (v && Object.hasOwn(t, v)) (t[v] as number)++; else if (!v) (t.unbuilt as number)++;
     }
-    tallies[ui] = t;
+    tallies[fe] = t;
   }
-  // Per client action: its class, the highest risk among its operations, and whether any of them
+  // Per action: its class, the highest risk among the operations it calls, and whether any of them
   // can't be taken back (a change or signal with taken-back-by: nothing).
   const rollup = dict<Json>();
   for (const [n, a] of Object.entries(acts)) {
@@ -152,9 +156,9 @@ function derived(b: Obj): Obj {
   return {
     tool: `operbe ${VERSION}`,
     "used-by": usedBy,
-    statuses: { behaviors: statuses(behs), ...(b["client-actions"] ? { "client-actions": statuses(acts) } : {}) },
+    statuses: { behaviors: statuses(behs), ...(b.actions ? { actions: statuses(acts) } : {}) },
     coverage: tallies,
-    "client-actions": rollup,
+    actions: rollup,
   };
 }
 

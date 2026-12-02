@@ -31,7 +31,7 @@ const has = (kind: string, record: string, level: string) => assert.ok(core.some
 has("operation.effect-changed", "list-conversations", "breaking");
 has("operation.removed", "set-conversation-title", "breaking");                 // a rename: removed ...
 has("operation.added", "set-conversation-name", "info");                        // ... plus added
-has("client-action.removed", "start-retitle", "breaking");
+has("action.removed", "start-retitle", "breaking");
 has("behavior.form-up", "B-0002", "warning");
 has("behavior.section-changed", "B-0003", "info");                              // rough: never worse
 has("coverage.worse", "B-0001", "warning");

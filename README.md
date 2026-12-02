@@ -6,32 +6,36 @@ Version 1.0.0-rc.2. Everything in it is experimental until it has been proven on
 
 ## What it is
 
-operbe has every project keep two lists, in the same shape, and offers a third.
+operbe has every project keep three lists, for the front ends it names. A **front end** is anything that acts for a person: a native app, the web app, a command line a person types into, an assistant working over MCP, an API's Actions.
 
-- **Operations** are everything that passes through the server membrane. There is one set, defined once and used by every front end. Operations are code.
-- **Behaviors** are everything the designer wants to hold true in the user interface. They are documentation that every UI is built from and checked against.
-- **Client actions** (optional) are everything a UI can be asked to do on its own screen: by a command palette, a shortcut, or an assistant working the app for a person. They are code in the UI. Each is classed show, prepare or do, and each names the behavior it carries out.
+- **Operations** are everything that passes through the server membrane. There is one set, defined once. Operations are code at the server.
+- **Behaviors** are everything the designer wants to hold true on the front ends. They are the parity contract: every front end, however it is built, is built from them and checked against them. Behaviors are documentation.
+- **Actions** (optional as a list) are what a front end does for a person: show a list, archive a conversation, send a reply. Each is classed show, prepare or do. They are code in the front end, and the only way it reaches the server.
+
+There are two relationships, and they don't form a line: **behaviors describe front ends** (their actions and their screens), and **actions call operations**.
 
 ```
-   people            agents            scripts
-     │                 │                  │
-  ┌──┴───┐        ┌────┴─────┐      ┌─────┴──────┐
-  │  UI  │        │ MCP, API │      │ command    │      front ends
-  └──┬───┘        └────┬─────┘      │ line       │
-     │  ▲              │            └─────┬──────┘
-     │  └ built from   │                  │
-     │    the BEHAVIOR │                  │
-     │    LIST         │                  │
- ════╪═════════════════╪══════════════════╪═════════   the membrane
-     └────────── the OPERATION LIST ──────┘
-                        │
-                     the server
+   people             agents               outside builders
+     │                  │                         │
+  ┌──┴────────┐   ┌─────┴──────┐                   │
+  │ apps, web,│   │ MCP, an    │                   │
+  │ command   │   │ API's      │    front ends     │
+  │ line      │   │ Actions    │  ◀── described by │
+  └──┬────────┘   └─────┬──────┘      the BEHAVIOR │
+     │  actions         │  actions    LIST         │  an API's Operations
+     │  call            │  call                    │
+ ════╪══════════════════╪══════════════════════════╪════   the membrane
+     └────────────── the OPERATION LIST ───────────┘
+                           │
+                        the server
 ```
+
+An API or an MCP server offers two sets under the same names as the records: **Actions** ("Use Actions to act for a person"), which make it a front end, and **Operations** ("Use Operations to build your own front end"), granular, each still checking who may call it. An MCP server offers Actions by default.
 
 ## The one rule
 
 1. Nothing crosses the membrane except an operation.
-2. Nothing the designer cares about in a UI is off the behavior list.
+2. Nothing the designer cares about on a front end is off the behavior list.
 
 The rest of operbe follows from those two halves.
 
@@ -43,7 +47,7 @@ It is not a spec either. A project's two lists are its specs, and operbe is how 
 
 It is not a design system. It doesn't say what a designer should decide, only how a decision is written down and checked.
 
-And it generates nothing. No UI is produced from the behavior list, and nothing reads that list at runtime. Client actions are the exception. They are the UI's own code, and their records say what that code is agreed to do.
+And it generates nothing. No front end is produced from the behavior list, and nothing reads that list at runtime. Actions are code in each front end, and their records say what that code is agreed to do.
 
 ## When to use it
 
@@ -79,9 +83,9 @@ npx operbe new behavior "Pin a conversation" <your project>
 | Part | What it covers | File |
 |---|---|---|
 | Operations | What an operation is, how big, what it declares | `skills/operbe/references/operations.md` |
-| Behaviors | What a behavior is, how it's written, coverage | `skills/operbe/references/behaviors.md` |
-| Client actions | What a UI can be asked to do, the three classes, reaching a screen from outside | `skills/operbe/references/client-actions.md` |
-| In tandem | How the two lists are worked out together, with an example | `skills/operbe/references/tandem.md` |
+| Behaviors | What a behavior is, writing for every front end, coverage | `skills/operbe/references/behaviors.md` |
+| Actions | What a front end does for a person, the three classes, the two sets an API or MCP server offers | `skills/operbe/references/actions.md` |
+| In tandem | How the lists are worked out together, with an example | `skills/operbe/references/tandem.md` |
 | Formats | The exact form of each file | `skills/operbe/references/formats.md` |
 | Adopting | Starting a project, or bringing operbe into one | `skills/operbe/references/adopting.md` |
 | The command | check, index, new, describe, diff, reconcile, schema | `npx operbe` (`src/`) |

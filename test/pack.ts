@@ -21,7 +21,7 @@ try {
 
   const ok = npx("check", example);
   assert.equal(ok.status, 0, ok.stdout + ok.stderr);
-  assert.match(ok.stdout, /^0 errors · \d+ gaps · behaviors \d+\/\d+ firm · client actions \d+\/\d+ firm$/m);
+  assert.match(ok.stdout, /^0 errors · \d+ gaps · behaviors \d+\/\d+ firm · actions \d+\/\d+ firm$/m);
   const json = JSON.parse(npx("check", example, "--json").stdout);
   assert.equal(json.counts.errors, 0);
   // A root with no operbe.md, or no such folder, is a mistake in the command: exit 2, never a digest (review 6).
@@ -37,12 +37,12 @@ try {
   const r = npxIn(JSON.stringify([...ops.slice(1), "delete-everything"]), "reconcile", example, "--kind", "operation", "--names", "-", "--json");
   assert.equal(r.status, 1);
   assert.deepEqual(JSON.parse(r.stdout).findings.map((f: any) => f.rule).sort(), ["operbe/reconcile-unbuilt", "operbe/reconcile-unlisted"]);
-  assert.equal(npx("reconcile", example, "--kind", "client-action", "--names", "-").status, 2);   // no --ui
+  assert.equal(npx("reconcile", example, "--kind", "action", "--names", "-").status, 2);   // no --front-end
 
   // Big output over a pipe arrives whole (it once stopped at 64 KB).
   const big = join(dir, "big");
   mkdirSync(join(big, "operations"), { recursive: true });
-  writeFileSync(join(big, "operbe.md"), "---\noperbe: 1\noperations: operations\nbehaviors: operations\nuis: []\n---\n## Decisions\n## Known deviations\n");
+  writeFileSync(join(big, "operbe.md"), "---\noperbe: 1\noperations: operations\nbehaviors: operations\nfront-ends: []\n---\n## Decisions\n## Known deviations\n");
   for (let i = 0; i < 300; i++) writeFileSync(join(big, "operations", `op-${i}.md`), `---\nname: op-${i}\nclass: odd\n---\n## Sentence\n`);
   const out = npx("check", big, "--json");
   assert.ok(out.stdout.length > 65536, `only ${out.stdout.length} bytes`);
