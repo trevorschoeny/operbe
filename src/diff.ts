@@ -145,6 +145,10 @@ export function diff(a: Description, b: Description): Change[] {
   const rec = (S: Obj, id: string) => own(S.behaviors, id) ?? own(S.actions, id);
   for (const fe of [...new Set([...Object.keys(A.coverage ?? {}), ...Object.keys(B.coverage ?? {})])].sort()) {
     const ca = own(A.coverage, fe) ?? {}, cb = own(B.coverage, fe) ?? {};
+    // A coverage file with no lines appearing or going: its rows (none) say nothing, so say this.
+    // Found on fake repos, where an empty file fell through to description.changed.
+    if ((own(A.coverage, fe) === undefined) !== (own(B.coverage, fe) === undefined) && !Object.keys(ca).length && !Object.keys(cb).length)
+      add({ kind: own(A.coverage, fe) === undefined ? "coverage.file-added" : "coverage.file-removed", record: "profile", field: fe, level: "info", message: `${fe}'s coverage file, with no lines, was ${own(A.coverage, fe) === undefined ? "added" : "removed"}` });
     for (const id of [...new Set([...Object.keys(ca), ...Object.keys(cb)])].sort()) {
       const ra = own(ca, id), rb = own(cb, id), x = ra?.value, y = rb?.value;
       if (same(ra, rb)) continue;

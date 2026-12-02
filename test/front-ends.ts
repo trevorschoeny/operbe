@@ -118,6 +118,10 @@ has(lines(files()), "gap operbe/action-missing B-0004: B-0004 'Rename a conversa
   const noGroup = edit(files(), "operbe.md", (t) => t.replace("groups:\n  screens: [phone, desktop]\n", "").replace("applies-to: screens", "applies-to: [phone, desktop]"));
   edit(noGroup, "behaviors/B-0003.md", (t) => t.replace("applies-to: screens", "applies-to: [phone, desktop]"));
   assert.deepEqual(kinds(noGroup, files()), ["info profile.group-changed screens"]);
+  // An empty coverage file appearing is info, not the catch-all (found on fake repos).
+  const withCli = edit(files(), "operbe.md", (t) => t.replace("front-ends: [phone, desktop, mcp]", "front-ends: [phone, desktop, mcp, cli]"));
+  const covered = { ...withCli, "behaviors/coverage/cli.md": "# Coverage: cli\n\n| id | value | form | note |\n|---|---|---|---|\n" };
+  assert.deepEqual(diff(D(withCli), D(covered)).filter((c) => !c.kind.startsWith("finding.")).map((c) => `${c.level} ${c.kind} ${c.field}`), ["info coverage.file-added cli"]);
 }
 
 // reconcile: actions by front end, a group counting as its front ends.

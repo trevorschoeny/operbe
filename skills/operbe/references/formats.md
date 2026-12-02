@@ -372,6 +372,7 @@ The JSON Schema is `schema/description.schema.json` in the package, and `operbe 
 | `<kind>.demoted` | warning: a firm behavior or action made rough again; front ends built it as firm |
 | `<kind>.form-up` | warning: front ends built against the old form are stale |
 | `coverage.worse` | warning: a lower value (honours, limited, differs, not-here, then no row), unless the record itself left |
+| `coverage.file-added`, `coverage.file-removed` | info: a front end's coverage file with no lines appeared or went (`record` is `profile`, `field` the front end) |
 | `profile.deviation-added` | breaking: Known deviations, matched by key (§1), may only shrink |
 | `profile.deviation-changed` | warning: a deviation with the same key was reworded; check it did not widen |
 | `profile.front-end-removed` | warning |
